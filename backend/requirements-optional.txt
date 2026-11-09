@@ -1,0 +1,5 @@
+# Optional capabilities. ALTAIR degrades gracefully when these are absent:
+# the algorithm catalog marks the corresponding library "unavailable" and the
+# Experiment Agent skips (never fabricates) those runs.
+xgboost>=2.0
+mlflow>=2.14

@@ -1,0 +1,64 @@
+# ALTAIR - development stack.
+#
+#   docker compose up
+#
+# Brings up PostgreSQL, the FastAPI backend and the Next.js frontend.
+# Configure the LLM provider by exporting the ALTAIR_LLM_* variables (or
+# putting them in a .env file next to this one) before starting; with none
+# set, ALTAIR runs fully deterministically.
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: altair
+      POSTGRES_PASSWORD: altair
+      POSTGRES_DB: altair
+    ports:
+      - "5432:5432"
+    volumes:
+      - altair-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U altair -d altair"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build:
+      context: ./backend
+    environment:
+      ALTAIR_DATABASE_URL: postgresql+psycopg://altair:altair@db:5432/altair
+      ALTAIR_DB_FALLBACK_SQLITE: "false"
+      ALTAIR_CORS_ORIGINS: http://localhost:3000
+      ALTAIR_STORAGE_DIR: /data/datasets
+      ALTAIR_SQLITE_PATH: /data/altair.db
+      # Provider-agnostic; unset means deterministic reasoning.
+      ALTAIR_LLM_PROVIDER: ${ALTAIR_LLM_PROVIDER:-none}
+      ALTAIR_LLM_API_KEY: ${ALTAIR_LLM_API_KEY:-}
+      ALTAIR_LLM_MODEL: ${ALTAIR_LLM_MODEL:-}
+      ALTAIR_LLM_BASE_URL: ${ALTAIR_LLM_BASE_URL:-}
+      ALTAIR_MLFLOW_TRACKING_URI: ${ALTAIR_MLFLOW_TRACKING_URI:-}
+    ports:
+      - "8000:8000"
+    volumes:
+      - altair-data:/data
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000/api
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000/api
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  altair-pgdata:
+  altair-data:
