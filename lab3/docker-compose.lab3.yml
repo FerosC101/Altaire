@@ -1,0 +1,33 @@
+# Lab 3 override. Run as a separate Compose project so this never touches any
+# other ALTAIR stack:
+#
+#   docker compose -p altair-lab3 -f docker-compose.yml -f lab3/docker-compose.lab3.yml up -d --build
+#
+# Adds a mock OpenAI-compatible endpoint (lab3/mock_llm/server.py) and gives the
+# backend a few extra, defaulted environment entries so the normal behaviour is
+# unchanged unless a test explicitly sets them before recreating the backend:
+#
+#   ALTAIR_LLM_PROVIDER=openai_compatible \
+#   ALTAIR_LLM_BASE_URL=http://mock-llm:8080 \
+#   ALTAIR_LLM_API_KEY=lab3-dummy-key-not-a-secret \
+#   ALTAIR_LLM_MODEL=mock-model \
+#   docker compose -p altair-lab3 -f docker-compose.yml -f lab3/docker-compose.lab3.yml \
+#     up -d --force-recreate --no-deps backend
+
+services:
+  mock-llm:
+    image: python:3.12-slim
+    command: ["python", "/mock/server.py"]
+    volumes:
+      - ./lab3/mock_llm:/mock:ro
+    ports:
+      - "127.0.0.1:8089:8080"
+
+  backend:
+    environment:
+      ALTAIR_LLM_PROVIDER: ${ALTAIR_LLM_PROVIDER:-none}
+      ALTAIR_LLM_BASE_URL: ${ALTAIR_LLM_BASE_URL:-}
+      ALTAIR_LLM_API_KEY: ${ALTAIR_LLM_API_KEY:-}
+      ALTAIR_LLM_MODEL: ${ALTAIR_LLM_MODEL:-}
+      ALTAIR_LLM_TIMEOUT_SECONDS: ${ALTAIR_LLM_TIMEOUT_SECONDS:-60}
+      ALTAIR_DB_FALLBACK_SQLITE: ${ALTAIR_DB_FALLBACK_SQLITE:-false}
