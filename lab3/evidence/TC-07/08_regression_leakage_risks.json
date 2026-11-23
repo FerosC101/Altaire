@@ -1,0 +1,16 @@
+[
+  {
+    "value": 1.0,
+    "reason": "'leaky_copy' is almost perfectly associated with the target (pearson_r=1.0). This usually means the feature is a copy or a post-outcome derivative of the label.",
+    "feature": "leaky_copy",
+    "severity": "high",
+    "statistic": "pearson_r"
+  },
+  {
+    "value": null,
+    "reason": "Column name 'leaky_copy' suggests a value derived after the outcome is known.",
+    "feature": "leaky_copy",
+    "severity": "medium",
+    "statistic": "name_heuristic"
+  }
+]

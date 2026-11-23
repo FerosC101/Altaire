@@ -1,0 +1,15 @@
+{
+  "client": "clientTC05",
+  "method": "GET",
+  "url": "http://localhost:8000/api/projects",
+  "request_json": null,
+  "request_form_fields": null,
+  "request_file_field": null,
+  "started_at": "2026-11-23T04:20:07.183865+00:00",
+  "finished_at": "2026-11-23T04:20:07.186437+00:00",
+  "status_code": 200,
+  "response_json": {
+    "projects": [],
+    "count": 0
+  }
+}

@@ -1,0 +1,3 @@
+NAME                     IMAGE                  COMMAND                  SERVICE    CREATED          STATUS          PORTS
+altair-lab3-frontend-1   altair-lab3-frontend   "docker-entrypoint.s…"   frontend   13 minutes ago   Up 13 minutes   0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+altair-lab3-mock-llm-1   python:3.12-slim       "python /mock/server…"   mock-llm   13 minutes ago   Up 13 minutes   127.0.0.1:8089->8080/tcp

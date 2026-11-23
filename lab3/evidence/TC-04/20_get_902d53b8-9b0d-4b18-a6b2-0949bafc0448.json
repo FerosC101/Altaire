@@ -1,0 +1,34 @@
+{
+  "client": "clientTC04",
+  "method": "GET",
+  "url": "http://localhost:8000/api/analysis/902d53b8-9b0d-4b18-a6b2-0949bafc0448",
+  "request_json": null,
+  "request_form_fields": null,
+  "request_file_field": null,
+  "started_at": "2026-11-23T04:15:03.248268+00:00",
+  "finished_at": "2026-11-23T04:15:03.261927+00:00",
+  "status_code": 200,
+  "response_json": {
+    "project_id": "902d53b8-9b0d-4b18-a6b2-0949bafc0448",
+    "status": "analyzing",
+    "status_detail": "Iteration 3: Research Agent analysing candidates",
+    "running": true,
+    "iteration": 3,
+    "detected_task": "binary_classification",
+    "task_confidence": 0.96,
+    "progress": 0.1429,
+    "agents_completed": [
+      "algorithm_selector"
+    ],
+    "agents_expected": [
+      "dataset_analyst",
+      "task_classifier",
+      "algorithm_selector",
+      "research_agent",
+      "skeptic_agent",
+      "experiment_agent",
+      "reflection_agent"
+    ],
+    "dataset_status": "profiled"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "client": "clientTC04",
+  "method": "POST",
+  "url": "http://localhost:8000/api/analysis/80b8f19f-4e21-49d5-b836-84d96074331f/start",
+  "request_json": {
+    "force": false
+  },
+  "request_form_fields": null,
+  "request_file_field": null,
+  "started_at": "2026-11-23T04:17:38.272719+00:00",
+  "finished_at": "2026-11-23T04:17:38.276562+00:00",
+  "status_code": 202,
+  "response_json": {
+    "started": true,
+    "status": "analyzing",
+    "message": "Multi-agent analysis started."
+  }
+}

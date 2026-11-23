@@ -1,0 +1,11 @@
+{
+  "client": "clientTC05",
+  "method": "GET",
+  "url": "http://localhost:8000/api/system/status",
+  "request_json": null,
+  "request_form_fields": null,
+  "request_file_field": null,
+  "started_at": "2026-11-23T04:20:04.589412+00:00",
+  "finished_at": "2026-11-23T04:20:04.591605+00:00",
+  "error": "[Errno 61] Connection refused"
+}

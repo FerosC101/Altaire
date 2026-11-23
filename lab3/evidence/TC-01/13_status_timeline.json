@@ -1,0 +1,26 @@
+[
+  {
+    "observed_at": "2026-11-23T04:12:14.368667+00:00",
+    "status": "analyzing",
+    "status_detail": "Starting multi-agent analysis.",
+    "progress": 0.0
+  },
+  {
+    "observed_at": "2026-11-23T04:12:17.374872+00:00",
+    "status": "experimenting",
+    "status_detail": "Iteration 1: Experiment Agent training candidate models",
+    "progress": 0.7143
+  },
+  {
+    "observed_at": "2026-11-23T04:12:20.403921+00:00",
+    "status": "experimenting",
+    "status_detail": "Iteration 3: Experiment Agent training candidate models",
+    "progress": 0.4286
+  },
+  {
+    "observed_at": "2026-11-23T04:12:26.430672+00:00",
+    "status": "complete",
+    "status_detail": "Final recommendation: Logistic Regression (81% confidence)",
+    "progress": 0.7143
+  }
+]

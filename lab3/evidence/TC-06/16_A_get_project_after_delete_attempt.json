@@ -1,0 +1,11 @@
+{
+  "status_code": 404,
+  "body": {
+    "detail": {
+      "code": "not_found",
+      "message": "No project with id 'f8e08f1d-e560-4a32-8964-1e5949eee831'.",
+      "remedy": "Check the identifier, or list the resource collection to find a valid one.",
+      "details": {}
+    }
+  }
+}

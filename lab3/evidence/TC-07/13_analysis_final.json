@@ -1,0 +1,27 @@
+{
+  "project_id": "5998ecf5-3006-4093-a23f-10db531ac187",
+  "status": "complete",
+  "status_detail": "Final recommendation: Lasso Regression (82% confidence)",
+  "running": false,
+  "iteration": 3,
+  "detected_task": "regression",
+  "task_confidence": 0.95,
+  "progress": 0.7143,
+  "agents_completed": [
+    "algorithm_selector",
+    "experiment_agent",
+    "reflection_agent",
+    "research_agent",
+    "skeptic_agent"
+  ],
+  "agents_expected": [
+    "dataset_analyst",
+    "task_classifier",
+    "algorithm_selector",
+    "research_agent",
+    "skeptic_agent",
+    "experiment_agent",
+    "reflection_agent"
+  ],
+  "dataset_status": "profiled"
+}

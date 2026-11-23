@@ -1,0 +1,4 @@
+=== git rev-parse HEAD ===
+407077d4827a3ded022501212fed5a8aa0a1df8d
+=== git status --short ===
+?? lab3/evidence/

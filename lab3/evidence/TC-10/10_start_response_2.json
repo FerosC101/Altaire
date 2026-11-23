@@ -1,0 +1,8 @@
+{
+  "status_code": 202,
+  "body": {
+    "started": true,
+    "status": "analyzing",
+    "message": "Multi-agent analysis started."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "client": "clientTC08",
+  "method": "GET",
+  "url": "http://localhost:8000/api/analysis/3de0b63b-5e03-44f9-9b4b-9ecc6eea8f3d",
+  "request_json": null,
+  "request_form_fields": null,
+  "request_file_field": null,
+  "started_at": "2026-11-23T04:24:11.973847+00:00",
+  "finished_at": "2026-11-23T04:24:11.978997+00:00",
+  "status_code": 200,
+  "response_json": {
+    "project_id": "3de0b63b-5e03-44f9-9b4b-9ecc6eea8f3d",
+    "status": "analyzing",
+    "status_detail": "Starting multi-agent analysis.",
+    "running": true,
+    "iteration": 0,
+    "detected_task": "binary_classification",
+    "task_confidence": 0.96,
+    "progress": 0.0,
+    "agents_completed": [],
+    "agents_expected": [
+      "dataset_analyst",
+      "task_classifier",
+      "algorithm_selector",
+      "research_agent",
+      "skeptic_agent",
+      "experiment_agent",
+      "reflection_agent"
+    ],
+    "dataset_status": "profiled"
+  }
+}

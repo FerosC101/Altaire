@@ -1,0 +1,34 @@
+{
+  "client": "clientTC08",
+  "method": "GET",
+  "url": "http://localhost:8000/api/analysis/3de0b63b-5e03-44f9-9b4b-9ecc6eea8f3d",
+  "request_json": null,
+  "request_form_fields": null,
+  "request_file_field": null,
+  "started_at": "2026-11-23T04:25:17.181450+00:00",
+  "finished_at": "2026-11-23T04:25:17.196242+00:00",
+  "status_code": 200,
+  "response_json": {
+    "project_id": "3de0b63b-5e03-44f9-9b4b-9ecc6eea8f3d",
+    "status": "analyzing",
+    "status_detail": "Dataset Analyst is characterising the dataset",
+    "running": true,
+    "iteration": 1,
+    "detected_task": "binary_classification",
+    "task_confidence": 0.96,
+    "progress": 0.1429,
+    "agents_completed": [
+      "dataset_analyst"
+    ],
+    "agents_expected": [
+      "dataset_analyst",
+      "task_classifier",
+      "algorithm_selector",
+      "research_agent",
+      "skeptic_agent",
+      "experiment_agent",
+      "reflection_agent"
+    ],
+    "dataset_status": "profiled"
+  }
+}

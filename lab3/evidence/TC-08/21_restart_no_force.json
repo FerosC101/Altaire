@@ -1,0 +1,8 @@
+{
+  "status_code": 202,
+  "body": {
+    "started": false,
+    "status": "experimenting",
+    "message": "The project is currently 'experimenting'. Pass force=true to restart."
+  }
+}

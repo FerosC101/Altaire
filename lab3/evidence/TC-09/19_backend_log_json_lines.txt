@@ -1,0 +1,12 @@
+backend-1  | 2026-11-23 04:27:01,879 INFO    altair.agents: [dataset_analyst] LLM returned unusable JSON; keeping deterministic reasoning.
+backend-1  | 2026-11-23 04:27:01,891 INFO    altair.agents: [algorithm_selector] LLM returned unusable JSON; keeping deterministic reasoning.
+backend-1  | 2026-11-23 04:27:01,897 INFO    altair.agents: [research_agent] LLM returned unusable JSON; keeping deterministic reasoning.
+backend-1  | 2026-11-23 04:27:01,904 INFO    altair.agents: [skeptic_agent] LLM returned unusable JSON; keeping deterministic reasoning.
+backend-1  | 2026-11-23 04:27:05,817 INFO    altair.agents: [reflection_agent] LLM returned unusable JSON; keeping deterministic reasoning.
+backend-1  | 2026-11-23 04:27:05,827 INFO    altair.agents: [algorithm_selector] LLM returned unusable JSON; keeping deterministic reasoning.
+backend-1  | 2026-11-23 04:27:05,832 INFO    altair.agents: [research_agent] LLM returned unusable JSON; keeping deterministic reasoning.
+backend-1  | 2026-11-23 04:27:05,838 INFO    altair.agents: [skeptic_agent] LLM returned unusable JSON; keeping deterministic reasoning.
+backend-1  | 2026-11-23 04:27:05,846 INFO    altair.agents: [algorithm_selector] LLM returned unusable JSON; keeping deterministic reasoning.
+backend-1  | 2026-11-23 04:27:05,851 INFO    altair.agents: [research_agent] LLM returned unusable JSON; keeping deterministic reasoning.
+backend-1  | 2026-11-23 04:27:05,858 INFO    altair.agents: [skeptic_agent] LLM returned unusable JSON; keeping deterministic reasoning.
+backend-1  | 2026-11-23 04:27:09,989 INFO    altair.agents: [reflection_agent] LLM returned unusable JSON; keeping deterministic reasoning.

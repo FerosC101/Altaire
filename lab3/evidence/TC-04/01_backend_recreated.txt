@@ -1,0 +1,1 @@
+2026-11-23T04:14:27.970789+00:00 backend recreated with {'ALTAIR_LLM_PROVIDER': 'openai_compatible', 'ALTAIR_LLM_BASE_URL': 'http://mock-llm:9', 'ALTAIR_LLM_API_KEY': 'lab3-dummy-key-not-a-secret', 'ALTAIR_LLM_MODEL': 'mock-model'}

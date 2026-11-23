@@ -1,0 +1,42 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>TC-07</title>
+<style>
+body { font-family: -apple-system, Segoe UI, sans-serif; margin: 24px; background: #fff; color: #111; }
+h1 { font-size: 18px; margin-bottom: 4px; }
+h2 { font-size: 13px; color: #555; font-weight: normal; margin-top: 0; }
+h3 { font-size: 13px; color: #333; margin: 20px 0 4px; }
+pre { background: #f6f6f6; border: 1px solid #ddd; padding: 10px; font-size: 12px;
+       white-space: pre-wrap; word-break: break-word; }
+.meta { font-size: 12px; color: #666; margin-bottom: 16px; }
+</style></head>
+<body>
+<h1>Captured raw output - not edited</h1>
+<h2>Test TC-07: Skeptic verdicts and recommendations per iteration (breast_cancer_leak.csv)</h2>
+<div class="meta">Captured: 2026-11-23 04:22:58 UTC | Baseline commit: 21ab184</div>
+<h3>lab3/evidence/TC-07/14_classification_iterations_db.txt</h3><pre>$ psql -c &quot;SELECT agent_key, iteration, status, output-&gt;&gt;&#x27;verdict&#x27; AS verdict, started_at, finished_at FROM agent_runs WHERE project_id = &#x27;53f31c5f-9c90-464e-a1ac-7fa907587140&#x27; AND agent_key = &#x27;skeptic_agent&#x27; ORDER BY started_at;&quot;
+--- stdout ---
+   agent_key   | iteration |  status  | verdict |          started_at           |          finished_at          
+---------------+-----------+----------+---------+-------------------------------+-------------------------------
+ skeptic_agent |         1 | complete | REJECT  | 2026-11-23 04:22:26.068955+00 | 2026-11-23 04:22:26.069961+00
+ skeptic_agent |         2 | complete | REJECT  | 2026-11-23 04:22:26.082286+00 | 2026-11-23 04:22:26.083297+00
+ skeptic_agent |         3 | complete | REJECT  | 2026-11-23 04:22:26.097156+00 | 2026-11-23 04:22:26.097997+00
+(3 rows)
+
+
+--- stderr ---
+
+--- returncode: 0 ---</pre><h3>lab3/evidence/TC-07/15_classification_recommendations_db.txt</h3><pre>$ psql -c &quot;SELECT iteration, stage, algorithm_name, library, adversarial_verdict, superseded, round(confidence::numeric,3) FROM recommendations WHERE project_id = &#x27;53f31c5f-9c90-464e-a1ac-7fa907587140&#x27; ORDER BY iteration, stage;&quot;
+--- stdout ---
+ iteration |  stage  | algorithm_name |   library    | adversarial_verdict | superseded | round 
+-----------+---------+----------------+--------------+---------------------+------------+-------
+         1 | initial | Decision Tree  | scikit-learn | REJECT              | t          | 0.575
+         2 | initial | Random Forest  | scikit-learn | REJECT              | t          | 0.575
+         3 | final   | Decision Tree  | scikit-learn | REJECT              | f          | 0.738
+         3 | initial | Decision Tree  | scikit-learn | REJECT              | f          | 0.575
+(4 rows)
+
+
+--- stderr ---
+
+--- returncode: 0 ---</pre>
+</body></html>

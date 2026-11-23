@@ -1,0 +1,26 @@
+[
+  {
+    "observed_at": "2026-11-23T04:25:17.196493+00:00",
+    "status": "analyzing",
+    "status_detail": "Dataset Analyst is characterising the dataset",
+    "progress": 0.1429
+  },
+  {
+    "observed_at": "2026-11-23T04:25:20.211716+00:00",
+    "status": "experimenting",
+    "status_detail": "Iteration 1: Experiment Agent training candidate models",
+    "progress": 0.7143
+  },
+  {
+    "observed_at": "2026-11-23T04:25:53.429075+00:00",
+    "status": "experimenting",
+    "status_detail": "Iteration 2: Experiment Agent training candidate models",
+    "progress": 0.4286
+  },
+  {
+    "observed_at": "2026-11-23T04:26:29.685606+00:00",
+    "status": "complete",
+    "status_detail": "Final recommendation: Logistic Regression (85% confidence)",
+    "progress": 0.7143
+  }
+]

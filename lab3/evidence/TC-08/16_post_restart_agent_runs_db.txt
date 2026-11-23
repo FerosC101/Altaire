@@ -1,0 +1,16 @@
+$ psql -c "SELECT agent_key, iteration, status, started_at, finished_at FROM agent_runs WHERE project_id = '3de0b63b-5e03-44f9-9b4b-9ecc6eea8f3d' ORDER BY started_at;"
+--- stdout ---
+     agent_key      | iteration |  status  |          started_at           |          finished_at          
+--------------------+-----------+----------+-------------------------------+-------------------------------
+ dataset_analyst    |         1 | complete | 2026-11-23 04:24:11.978848+00 | 2026-11-23 04:24:11.979779+00
+ task_classifier    |         1 | complete | 2026-11-23 04:24:11.981794+00 | 2026-11-23 04:24:12.040682+00
+ algorithm_selector |         1 | complete | 2026-11-23 04:24:12.042824+00 | 2026-11-23 04:24:12.043675+00
+ research_agent     |         1 | complete | 2026-11-23 04:24:12.044917+00 | 2026-11-23 04:24:12.045595+00
+ skeptic_agent      |         1 | complete | 2026-11-23 04:24:12.048107+00 | 2026-11-23 04:24:12.048673+00
+ experiment_agent   |         1 | running  | 2026-11-23 04:24:12.051444+00 | 
+(6 rows)
+
+
+--- stderr ---
+
+--- returncode: 0 ---

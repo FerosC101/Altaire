@@ -1,0 +1,35 @@
+{
+  "client": "clientTC04",
+  "method": "GET",
+  "url": "http://localhost:8000/api/analysis/80b8f19f-4e21-49d5-b836-84d96074331f",
+  "request_json": null,
+  "request_form_fields": null,
+  "request_file_field": null,
+  "started_at": "2026-11-23T04:17:56.369186+00:00",
+  "finished_at": "2026-11-23T04:17:56.378406+00:00",
+  "status_code": 200,
+  "response_json": {
+    "project_id": "80b8f19f-4e21-49d5-b836-84d96074331f",
+    "status": "analyzing",
+    "status_detail": "Iteration 1: Algorithm Selection Agent generating candidates",
+    "running": true,
+    "iteration": 1,
+    "detected_task": "binary_classification",
+    "task_confidence": 0.96,
+    "progress": 0.2857,
+    "agents_completed": [
+      "dataset_analyst",
+      "task_classifier"
+    ],
+    "agents_expected": [
+      "dataset_analyst",
+      "task_classifier",
+      "algorithm_selector",
+      "research_agent",
+      "skeptic_agent",
+      "experiment_agent",
+      "reflection_agent"
+    ],
+    "dataset_status": "profiled"
+  }
+}

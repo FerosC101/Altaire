@@ -1,0 +1,64 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>TC-02</title>
+<style>
+body { font-family: -apple-system, Segoe UI, sans-serif; margin: 24px; background: #fff; color: #111; }
+h1 { font-size: 18px; margin-bottom: 4px; }
+h2 { font-size: 13px; color: #555; font-weight: normal; margin-top: 0; }
+h3 { font-size: 13px; color: #333; margin: 20px 0 4px; }
+pre { background: #f6f6f6; border: 1px solid #ddd; padding: 10px; font-size: 12px;
+       white-space: pre-wrap; word-break: break-word; }
+.meta { font-size: 12px; color: #666; margin-bottom: 16px; }
+</style></head>
+<body>
+<h1>Captured raw output - not edited</h1>
+<h2>Test TC-02: Invalid file uploads (script.py, header_only.csv)</h2>
+<div class="meta">Captured: 2026-11-23 04:13:54 UTC | Baseline commit: 21ab184</div>
+<h3>lab3/evidence/TC-02/04_upload_script_py.json</h3><pre>{
+  &quot;status_code&quot;: 400,
+  &quot;body&quot;: {
+    &quot;detail&quot;: {
+      &quot;code&quot;: &quot;unsupported_file_type&quot;,
+      &quot;message&quot;: &quot;&#x27;.py&#x27; files are not accepted. ALTAIR never executes uploaded content.&quot;,
+      &quot;remedy&quot;: &quot;ALTAIR currently accepts .csv and .tsv files only.&quot;,
+      &quot;details&quot;: {
+        &quot;extension&quot;: &quot;.py&quot;
+      }
+    }
+  }
+}</pre><h3>lab3/evidence/TC-02/05_sql_after_script_py.txt</h3><pre>$ psql -c &quot;SELECT id, original_filename, profiling_status, profiling_error FROM datasets WHERE project_id = &#x27;2f4728ab-15f1-4d01-a09f-dd680caefbef&#x27;;&quot;
+--- stdout ---
+ id | original_filename | profiling_status | profiling_error 
+----+-------------------+------------------+-----------------
+(0 rows)
+
+
+--- stderr ---
+
+--- returncode: 0 ---</pre><h3>lab3/evidence/TC-02/09_upload_header_only_csv.json</h3><pre>{
+  &quot;status_code&quot;: 400,
+  &quot;body&quot;: {
+    &quot;detail&quot;: {
+      &quot;code&quot;: &quot;empty_dataset&quot;,
+      &quot;message&quot;: &quot;The CSV has a header but no data rows.&quot;,
+      &quot;remedy&quot;: &quot;Upload a dataset with at least one header row and one data row.&quot;,
+      &quot;details&quot;: {
+        &quot;columns&quot;: [
+          &quot;a&quot;,
+          &quot;b&quot;,
+          &quot;c&quot;
+        ]
+      }
+    }
+  }
+}</pre><h3>lab3/evidence/TC-02/10_sql_after_header_only.txt</h3><pre>$ psql -c &quot;SELECT id, original_filename, profiling_status, profiling_error FROM datasets WHERE project_id = &#x27;2f4728ab-15f1-4d01-a09f-dd680caefbef&#x27;;&quot;
+--- stdout ---
+                  id                  | original_filename | profiling_status |            profiling_error             
+--------------------------------------+-------------------+------------------+----------------------------------------
+ 12420b87-15ad-410a-965a-fa42d504d457 | header_only.csv   | failed           | The CSV has a header but no data rows.
+(1 row)
+
+
+--- stderr ---
+
+--- returncode: 0 ---</pre>
+</body></html>

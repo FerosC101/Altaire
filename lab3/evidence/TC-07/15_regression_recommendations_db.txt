@@ -1,0 +1,14 @@
+$ psql -c "SELECT iteration, stage, algorithm_name, library, adversarial_verdict, superseded, round(confidence::numeric,3) FROM recommendations WHERE project_id = '5998ecf5-3006-4093-a23f-10db531ac187' ORDER BY iteration, stage;"
+--- stdout ---
+ iteration |  stage  |  algorithm_name  |   library    | adversarial_verdict | superseded | round 
+-----------+---------+------------------+--------------+---------------------+------------+-------
+         1 | initial | Ridge Regression | scikit-learn | REJECT              | t          | 0.625
+         2 | initial | Lasso Regression | scikit-learn | REJECT              | t          | 0.565
+         3 | final   | Lasso Regression | scikit-learn | REJECT              | f          | 0.817
+         3 | initial | Ridge Regression | scikit-learn | REJECT              | f          | 0.625
+(4 rows)
+
+
+--- stderr ---
+
+--- returncode: 0 ---

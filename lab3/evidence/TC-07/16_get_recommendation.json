@@ -1,0 +1,2997 @@
+{
+  "client": "clientTC07_regression",
+  "method": "GET",
+  "url": "http://localhost:8000/api/projects/5998ecf5-3006-4093-a23f-10db531ac187/recommendation",
+  "request_json": null,
+  "request_form_fields": null,
+  "request_file_field": null,
+  "started_at": "2026-11-23T04:23:17.890329+00:00",
+  "finished_at": "2026-11-23T04:23:17.894662+00:00",
+  "status_code": 200,
+  "response_json": {
+    "project_id": "5998ecf5-3006-4093-a23f-10db531ac187",
+    "status": "complete",
+    "is_final": true,
+    "iteration": 3,
+    "initial": {
+      "id": "5222c81d-c7cb-491c-8068-679c1f303c32",
+      "iteration": 1,
+      "stage": "initial",
+      "algorithm": "ridge_regression",
+      "algorithm_name": "Ridge Regression",
+      "library": "scikit-learn",
+      "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning.",
+      "confidence": 0.625,
+      "score_breakdown": {
+        "weights": {
+          "adversarial": 0.25,
+          "dataset_fit": 0.55,
+          "agent_reasoning": 0.2
+        },
+        "components": {
+          "adversarial": 0.25,
+          "dataset_fit": 0.75,
+          "agent_reasoning": 0.75
+        },
+        "explanation": "Initial confidence combines dataset evidence only - dataset fit 0.75 (weight 55%), agent reasoning 0.75 (weight 20%), adversarial 0.25 (weight 25%).",
+        "promotion_note": null,
+        "selection_metric": null,
+        "selection_metric_label": null
+      },
+      "justifications": [
+        "A linear relationship of r=1.00 is already present, so a linear model may suffice.",
+        "L2 regularisation is the standard remedy for the collinearity detected in this dataset.",
+        "Supports the detected task (regression) and is implemented in Scikit-learn.",
+        "No experiment has been run yet, so this ranking reflects dataset fit and agent reasoning only.",
+        "Adversarial verification raised blocking challenges, which are recorded with the recommendation."
+      ],
+      "alternatives": [
+        {
+          "name": "Lasso Regression",
+          "library": "scikit-learn",
+          "measured": null,
+          "untested": false,
+          "algorithm": "lasso_regression",
+          "confidence": 0.6775
+        },
+        {
+          "name": "Support Vector Regressor (RBF)",
+          "library": "scikit-learn",
+          "measured": null,
+          "untested": false,
+          "algorithm": "svr",
+          "confidence": 0.5875
+        },
+        {
+          "name": "K-Nearest Neighbours Regressor",
+          "library": "scikit-learn",
+          "measured": null,
+          "untested": false,
+          "algorithm": "knn_regressor",
+          "confidence": 0.5875
+        },
+        {
+          "name": "Decision Tree Regressor",
+          "library": "scikit-learn",
+          "measured": null,
+          "untested": false,
+          "algorithm": "decision_tree_regressor",
+          "confidence": 0.5875
+        },
+        {
+          "name": "Random Forest Regressor",
+          "library": "scikit-learn",
+          "measured": null,
+          "untested": false,
+          "algorithm": "random_forest_regressor",
+          "confidence": 0.5875
+        }
+      ],
+      "candidates": [
+        {
+          "name": "Ridge Regression",
+          "family": "linear",
+          "caveats": [],
+          "library": "scikit-learn",
+          "weights": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.2
+          },
+          "measured": null,
+          "research": {
+            "strengths": [
+              "L2 penalty stabilises coefficients under correlated features",
+              "Well behaved when features outnumber samples",
+              "Lower variance than ordinary least squares"
+            ],
+            "weaknesses": [
+              "Still a linear model",
+              "Does not perform feature selection",
+              "Penalty strength must be tuned"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "standard scaling",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "ridge_regression",
+          "components": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.75,
+            "agent_reasoning": 0.75
+          },
+          "confidence": 0.625,
+          "why_appropriate": [
+            "A linear relationship of r=1.00 is already present, so a linear model may suffice.",
+            "L2 regularisation is the standard remedy for the collinearity detected in this dataset."
+          ],
+          "adversarial_notes": [
+            "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+            "Does 'leaky_copy' leak the target?",
+            "Does 'leaky_copy' leak the target?"
+          ]
+        },
+        {
+          "name": "Lasso Regression",
+          "family": "linear",
+          "caveats": [],
+          "library": "scikit-learn",
+          "weights": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.2
+          },
+          "measured": null,
+          "research": {
+            "strengths": [
+              "L1 penalty performs embedded feature selection",
+              "Produces sparse, readable models in wide feature spaces",
+              "Effective when many features are irrelevant"
+            ],
+            "weaknesses": [
+              "Arbitrarily selects one of a group of correlated features",
+              "Can underfit when most features carry signal",
+              "Requires scaling for the penalty to be meaningful"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "standard scaling",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "lasso_regression",
+          "components": {
+            "adversarial": 0.7,
+            "dataset_fit": 0.67,
+            "agent_reasoning": 0.67
+          },
+          "confidence": 0.6775,
+          "why_appropriate": [
+            "A linear relationship of r=1.00 is already present, so a linear model may suffice."
+          ],
+          "adversarial_notes": [
+            "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+            "Does 'leaky_copy' leak the target?",
+            "Does 'leaky_copy' leak the target?"
+          ]
+        },
+        {
+          "name": "Support Vector Regressor (RBF)",
+          "family": "kernel",
+          "caveats": [],
+          "library": "scikit-learn",
+          "weights": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.2
+          },
+          "measured": null,
+          "research": {
+            "strengths": [
+              "Epsilon-insensitive loss ignores small errors",
+              "Models smooth nonlinear relationships",
+              "Robust in high-dimensional spaces"
+            ],
+            "weaknesses": [
+              "Poor scaling in sample count",
+              "Requires scaling of both X and y",
+              "Opaque predictions"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "standard scaling",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "svr",
+          "components": {
+            "adversarial": 0.7,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.55
+          },
+          "confidence": 0.5875,
+          "why_appropriate": [],
+          "adversarial_notes": [
+            "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+            "Does 'leaky_copy' leak the target?",
+            "Does 'leaky_copy' leak the target?"
+          ]
+        },
+        {
+          "name": "K-Nearest Neighbours Regressor",
+          "family": "instance",
+          "caveats": [],
+          "library": "scikit-learn",
+          "weights": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.2
+          },
+          "measured": null,
+          "research": {
+            "strengths": [
+              "Non-parametric local averaging",
+              "No training phase",
+              "Captures local structure that linear models miss"
+            ],
+            "weaknesses": [
+              "Curse of dimensionality",
+              "Cannot extrapolate beyond the training range",
+              "Sensitive to scaling and outliers"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "standard scaling",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "knn_regressor",
+          "components": {
+            "adversarial": 0.7,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.55
+          },
+          "confidence": 0.5875,
+          "why_appropriate": [],
+          "adversarial_notes": [
+            "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+            "Does 'leaky_copy' leak the target?",
+            "Does 'leaky_copy' leak the target?"
+          ]
+        },
+        {
+          "name": "Decision Tree Regressor",
+          "family": "tree",
+          "caveats": [],
+          "library": "scikit-learn",
+          "weights": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.2
+          },
+          "measured": null,
+          "research": {
+            "strengths": [
+              "Interpretable splits",
+              "No scaling required",
+              "Captures nonlinear thresholds"
+            ],
+            "weaknesses": [
+              "High variance",
+              "Step-function predictions",
+              "Cannot extrapolate"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "decision_tree_regressor",
+          "components": {
+            "adversarial": 0.7,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.55
+          },
+          "confidence": 0.5875,
+          "why_appropriate": [],
+          "adversarial_notes": [
+            "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+            "Does 'leaky_copy' leak the target?",
+            "Does 'leaky_copy' leak the target?"
+          ]
+        },
+        {
+          "name": "Random Forest Regressor",
+          "family": "bagging_ensemble",
+          "caveats": [],
+          "library": "scikit-learn",
+          "weights": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.2
+          },
+          "measured": null,
+          "research": {
+            "strengths": [
+              "Low-variance nonlinear regressor requiring little tuning",
+              "Robust to outliers and skewed features",
+              "Parallel training"
+            ],
+            "weaknesses": [
+              "Cannot extrapolate beyond the observed target range",
+              "Memory-heavy for large forests",
+              "Less accurate than tuned boosting on many tasks"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "random_forest_regressor",
+          "components": {
+            "adversarial": 0.7,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.55
+          },
+          "confidence": 0.5875,
+          "why_appropriate": [],
+          "adversarial_notes": [
+            "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+            "Does 'leaky_copy' leak the target?",
+            "Does 'leaky_copy' leak the target?"
+          ]
+        }
+      ],
+      "adversarial_verdict": "REJECT",
+      "superseded": true,
+      "created_at": "2026-11-23T04:23:14.685728+00:00"
+    },
+    "final": {
+      "id": "691898d3-2202-47ed-9e7c-56743f001467",
+      "iteration": 3,
+      "stage": "final",
+      "algorithm": "lasso_regression",
+      "algorithm_name": "Lasso Regression",
+      "library": "scikit-learn",
+      "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning.",
+      "confidence": 0.817,
+      "score_breakdown": {
+        "weights": {
+          "empirical": 0.4,
+          "reflection": 0.15,
+          "adversarial": 0.15,
+          "dataset_fit": 0.2,
+          "agent_reasoning": 0.1
+        },
+        "components": {
+          "empirical": 1.0,
+          "reflection": 0.9,
+          "adversarial": 0.7,
+          "dataset_fit": 0.55,
+          "agent_reasoning": 0.67
+        },
+        "explanation": "Final confidence combines dataset fit 0.55 (weight 20%), agent reasoning 0.67 (weight 10%), adversarial 0.70 (weight 15%), empirical 1.00 (weight 40%), reflection 0.90 (weight 15%).",
+        "promotion_note": null,
+        "selection_metric": "r2",
+        "selection_metric_label": "R\u00b2"
+      },
+      "justifications": [
+        "A linear relationship of r=1.00 is already present, so a linear model may suffice.",
+        "Supports the detected task (regression) and is implemented in Scikit-learn.",
+        "Selected on a cross-validated R\u00b2 of 1.0000 +/- 0.0000, confirmed by 1.0000 on the untouched held-out test split.",
+        "Outperformed 5 alternative candidate(s) evaluated under identical preprocessing, splits and random seed.",
+        "Adversarial verification raised blocking challenges, which are recorded with the recommendation.",
+        "Self-reflection revised the original recommendation based on measured results."
+      ],
+      "alternatives": [
+        {
+          "name": "Random Forest Regressor",
+          "library": "scikit-learn",
+          "measured": {
+            "cv_std": 0.000187,
+            "cv_mean": 0.999746,
+            "metrics": {
+              "r2": 0.9998197246984052,
+              "mae": 0.004575193179365795,
+              "mse": 0.0001786923178455065,
+              "mape": 1.4393444094367365,
+              "rmse": 0.01336758459279411,
+              "explained_variance": 0.9998208789726933
+            },
+            "holdout_score": 0.9998197246984052,
+            "primary_score": 0.999746,
+            "train_seconds": 0.1206
+          },
+          "untested": false,
+          "algorithm": "random_forest_regressor",
+          "confidence": 0.7068
+        },
+        {
+          "name": "Decision Tree Regressor",
+          "library": "scikit-learn",
+          "measured": {
+            "cv_std": 0.000427,
+            "cv_mean": 0.999451,
+            "metrics": {
+              "r2": 0.9995192290738806,
+              "mae": 0.008730947055172505,
+              "mse": 0.0004765493130839099,
+              "mape": 3.2400742439958092,
+              "rmse": 0.021830009461379304,
+              "explained_variance": 0.9995239175419866
+            },
+            "holdout_score": 0.9995192290738806,
+            "primary_score": 0.999451,
+            "train_seconds": 0.002
+          },
+          "untested": false,
+          "algorithm": "decision_tree_regressor",
+          "confidence": 0.7061
+        },
+        {
+          "name": "Ridge Regression",
+          "library": "scikit-learn",
+          "measured": {
+            "cv_std": 0.0,
+            "cv_mean": 0.999998,
+            "metrics": {
+              "r2": 0.9999983838346501,
+              "mae": 0.0010252084390566293,
+              "mse": 1.6019739245404336e-06,
+              "mape": 0.15133242704665947,
+              "rmse": 0.0012656910857474005,
+              "explained_variance": 0.9999983842734833
+            },
+            "holdout_score": 0.9999983838346501,
+            "primary_score": 0.999998,
+            "train_seconds": 0.0024
+          },
+          "untested": false,
+          "algorithm": "ridge_regression",
+          "confidence": 0.7
+        },
+        {
+          "name": "Support Vector Regressor (RBF)",
+          "library": "scikit-learn",
+          "measured": {
+            "cv_std": 0.010319,
+            "cv_mean": 0.976763,
+            "metrics": {
+              "r2": 0.9856630630244172,
+              "mae": 0.060868648083358096,
+              "mse": 0.014211045419466046,
+              "mape": 16.298807393144457,
+              "rmse": 0.11921008941975526,
+              "explained_variance": 0.9857208662218114
+            },
+            "holdout_score": 0.9856630630244172,
+            "primary_score": 0.976763,
+            "train_seconds": 0.0047
+          },
+          "untested": false,
+          "algorithm": "svr",
+          "confidence": 0.6475
+        },
+        {
+          "name": "K-Nearest Neighbours Regressor",
+          "library": "scikit-learn",
+          "measured": {
+            "cv_std": 0.009778,
+            "cv_mean": 0.950446,
+            "metrics": {
+              "r2": 0.9623498493890891,
+              "mae": 0.13851621252742558,
+              "mse": 0.03731954749418442,
+              "mape": 61.683623522576795,
+              "rmse": 0.19318267907393877,
+              "explained_variance": 0.9624934508787325
+            },
+            "holdout_score": 0.9623498493890891,
+            "primary_score": 0.950446,
+            "train_seconds": 0.0017
+          },
+          "untested": false,
+          "algorithm": "knn_regressor",
+          "confidence": 0.5796
+        }
+      ],
+      "candidates": [
+        {
+          "name": "Lasso Regression",
+          "family": "linear",
+          "caveats": [],
+          "library": "scikit-learn",
+          "weights": {
+            "empirical": 0.4,
+            "reflection": 0.15,
+            "adversarial": 0.15,
+            "dataset_fit": 0.2,
+            "agent_reasoning": 0.1
+          },
+          "measured": {
+            "cv_std": 0.0,
+            "cv_mean": 0.999999,
+            "metrics": {
+              "r2": 0.9999990091602016,
+              "mae": 0.0008031949852449149,
+              "mse": 9.821393092756504e-07,
+              "mape": 0.10029082575713827,
+              "rmse": 0.0009910294189758699,
+              "explained_variance": 0.9999990091607776
+            },
+            "holdout_score": 0.9999990091602016,
+            "primary_score": 0.999999,
+            "train_seconds": 0.0017
+          },
+          "research": {
+            "strengths": [
+              "L1 penalty performs embedded feature selection",
+              "Produces sparse, readable models in wide feature spaces",
+              "Effective when many features are irrelevant"
+            ],
+            "weaknesses": [
+              "Arbitrarily selects one of a group of correlated features",
+              "Can underfit when most features carry signal",
+              "Requires scaling for the penalty to be meaningful"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "standard scaling",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "lasso_regression",
+          "components": {
+            "empirical": 1.0,
+            "reflection": 0.9,
+            "adversarial": 0.7,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.67
+          },
+          "confidence": 0.817,
+          "why_appropriate": [
+            "A linear relationship of r=1.00 is already present, so a linear model may suffice."
+          ],
+          "adversarial_notes": [
+            "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+            "Does 'leaky_copy' leak the target?",
+            "Does 'leaky_copy' leak the target?"
+          ]
+        },
+        {
+          "name": "Random Forest Regressor",
+          "family": "bagging_ensemble",
+          "caveats": [],
+          "library": "scikit-learn",
+          "weights": {
+            "empirical": 0.4,
+            "reflection": 0.15,
+            "adversarial": 0.15,
+            "dataset_fit": 0.2,
+            "agent_reasoning": 0.1
+          },
+          "measured": {
+            "cv_std": 0.000187,
+            "cv_mean": 0.999746,
+            "metrics": {
+              "r2": 0.9998197246984052,
+              "mae": 0.004575193179365795,
+              "mse": 0.0001786923178455065,
+              "mape": 1.4393444094367365,
+              "rmse": 0.01336758459279411,
+              "explained_variance": 0.9998208789726933
+            },
+            "holdout_score": 0.9998197246984052,
+            "primary_score": 0.999746,
+            "train_seconds": 0.1206
+          },
+          "research": {
+            "strengths": [
+              "Low-variance nonlinear regressor requiring little tuning",
+              "Robust to outliers and skewed features",
+              "Parallel training"
+            ],
+            "weaknesses": [
+              "Cannot extrapolate beyond the observed target range",
+              "Memory-heavy for large forests",
+              "Less accurate than tuned boosting on many tasks"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "random_forest_regressor",
+          "components": {
+            "empirical": 0.9984,
+            "reflection": 0.25,
+            "adversarial": 0.7,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.55
+          },
+          "confidence": 0.7068,
+          "why_appropriate": [],
+          "adversarial_notes": [
+            "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+            "Does 'leaky_copy' leak the target?",
+            "Does 'leaky_copy' leak the target?"
+          ]
+        },
+        {
+          "name": "Decision Tree Regressor",
+          "family": "tree",
+          "caveats": [],
+          "library": "scikit-learn",
+          "weights": {
+            "empirical": 0.4,
+            "reflection": 0.15,
+            "adversarial": 0.15,
+            "dataset_fit": 0.2,
+            "agent_reasoning": 0.1
+          },
+          "measured": {
+            "cv_std": 0.000427,
+            "cv_mean": 0.999451,
+            "metrics": {
+              "r2": 0.9995192290738806,
+              "mae": 0.008730947055172505,
+              "mse": 0.0004765493130839099,
+              "mape": 3.2400742439958092,
+              "rmse": 0.021830009461379304,
+              "explained_variance": 0.9995239175419866
+            },
+            "holdout_score": 0.9995192290738806,
+            "primary_score": 0.999451,
+            "train_seconds": 0.002
+          },
+          "research": {
+            "strengths": [
+              "Interpretable splits",
+              "No scaling required",
+              "Captures nonlinear thresholds"
+            ],
+            "weaknesses": [
+              "High variance",
+              "Step-function predictions",
+              "Cannot extrapolate"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "decision_tree_regressor",
+          "components": {
+            "empirical": 0.9965,
+            "reflection": 0.25,
+            "adversarial": 0.7,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.55
+          },
+          "confidence": 0.7061,
+          "why_appropriate": [],
+          "adversarial_notes": [
+            "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+            "Does 'leaky_copy' leak the target?",
+            "Does 'leaky_copy' leak the target?"
+          ]
+        },
+        {
+          "name": "Ridge Regression",
+          "family": "linear",
+          "caveats": [],
+          "library": "scikit-learn",
+          "weights": {
+            "empirical": 0.4,
+            "reflection": 0.15,
+            "adversarial": 0.15,
+            "dataset_fit": 0.2,
+            "agent_reasoning": 0.1
+          },
+          "measured": {
+            "cv_std": 0.0,
+            "cv_mean": 0.999998,
+            "metrics": {
+              "r2": 0.9999983838346501,
+              "mae": 0.0010252084390566293,
+              "mse": 1.6019739245404336e-06,
+              "mape": 0.15133242704665947,
+              "rmse": 0.0012656910857474005,
+              "explained_variance": 0.9999983842734833
+            },
+            "holdout_score": 0.9999983838346501,
+            "primary_score": 0.999998,
+            "train_seconds": 0.0024
+          },
+          "research": {
+            "strengths": [
+              "L2 penalty stabilises coefficients under correlated features",
+              "Well behaved when features outnumber samples",
+              "Lower variance than ordinary least squares"
+            ],
+            "weaknesses": [
+              "Still a linear model",
+              "Does not perform feature selection",
+              "Penalty strength must be tuned"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "standard scaling",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "ridge_regression",
+          "components": {
+            "empirical": 1.0,
+            "reflection": 0.25,
+            "adversarial": 0.25,
+            "dataset_fit": 0.75,
+            "agent_reasoning": 0.75
+          },
+          "confidence": 0.7,
+          "why_appropriate": [
+            "A linear relationship of r=1.00 is already present, so a linear model may suffice.",
+            "L2 regularisation is the standard remedy for the collinearity detected in this dataset."
+          ],
+          "adversarial_notes": [
+            "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+            "Does 'leaky_copy' leak the target?",
+            "Does 'leaky_copy' leak the target?"
+          ]
+        },
+        {
+          "name": "Support Vector Regressor (RBF)",
+          "family": "kernel",
+          "caveats": [],
+          "library": "scikit-learn",
+          "weights": {
+            "empirical": 0.4,
+            "reflection": 0.15,
+            "adversarial": 0.15,
+            "dataset_fit": 0.2,
+            "agent_reasoning": 0.1
+          },
+          "measured": {
+            "cv_std": 0.010319,
+            "cv_mean": 0.976763,
+            "metrics": {
+              "r2": 0.9856630630244172,
+              "mae": 0.060868648083358096,
+              "mse": 0.014211045419466046,
+              "mape": 16.298807393144457,
+              "rmse": 0.11921008941975526,
+              "explained_variance": 0.9857208662218114
+            },
+            "holdout_score": 0.9856630630244172,
+            "primary_score": 0.976763,
+            "train_seconds": 0.0047
+          },
+          "research": {
+            "strengths": [
+              "Epsilon-insensitive loss ignores small errors",
+              "Models smooth nonlinear relationships",
+              "Robust in high-dimensional spaces"
+            ],
+            "weaknesses": [
+              "Poor scaling in sample count",
+              "Requires scaling of both X and y",
+              "Opaque predictions"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "standard scaling",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "svr",
+          "components": {
+            "empirical": 0.85,
+            "reflection": 0.25,
+            "adversarial": 0.7,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.55
+          },
+          "confidence": 0.6475,
+          "why_appropriate": [],
+          "adversarial_notes": [
+            "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+            "Does 'leaky_copy' leak the target?",
+            "Does 'leaky_copy' leak the target?"
+          ]
+        },
+        {
+          "name": "K-Nearest Neighbours Regressor",
+          "family": "instance",
+          "caveats": [],
+          "library": "scikit-learn",
+          "weights": {
+            "empirical": 0.4,
+            "reflection": 0.15,
+            "adversarial": 0.15,
+            "dataset_fit": 0.2,
+            "agent_reasoning": 0.1
+          },
+          "measured": {
+            "cv_std": 0.009778,
+            "cv_mean": 0.950446,
+            "metrics": {
+              "r2": 0.9623498493890891,
+              "mae": 0.13851621252742558,
+              "mse": 0.03731954749418442,
+              "mape": 61.683623522576795,
+              "rmse": 0.19318267907393877,
+              "explained_variance": 0.9624934508787325
+            },
+            "holdout_score": 0.9623498493890891,
+            "primary_score": 0.950446,
+            "train_seconds": 0.0017
+          },
+          "research": {
+            "strengths": [
+              "Non-parametric local averaging",
+              "No training phase",
+              "Captures local structure that linear models miss"
+            ],
+            "weaknesses": [
+              "Curse of dimensionality",
+              "Cannot extrapolate beyond the training range",
+              "Sensitive to scaling and outliers"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "standard scaling",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "knn_regressor",
+          "components": {
+            "empirical": 0.6802,
+            "reflection": 0.25,
+            "adversarial": 0.7,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.55
+          },
+          "confidence": 0.5796,
+          "why_appropriate": [],
+          "adversarial_notes": [
+            "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+            "Does 'leaky_copy' leak the target?",
+            "Does 'leaky_copy' leak the target?"
+          ]
+        }
+      ],
+      "adversarial_verdict": "REJECT",
+      "superseded": false,
+      "created_at": "2026-11-23T04:23:15.770325+00:00"
+    },
+    "current": {
+      "id": "691898d3-2202-47ed-9e7c-56743f001467",
+      "iteration": 3,
+      "stage": "final",
+      "algorithm": "lasso_regression",
+      "algorithm_name": "Lasso Regression",
+      "library": "scikit-learn",
+      "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning.",
+      "confidence": 0.817,
+      "score_breakdown": {
+        "weights": {
+          "empirical": 0.4,
+          "reflection": 0.15,
+          "adversarial": 0.15,
+          "dataset_fit": 0.2,
+          "agent_reasoning": 0.1
+        },
+        "components": {
+          "empirical": 1.0,
+          "reflection": 0.9,
+          "adversarial": 0.7,
+          "dataset_fit": 0.55,
+          "agent_reasoning": 0.67
+        },
+        "explanation": "Final confidence combines dataset fit 0.55 (weight 20%), agent reasoning 0.67 (weight 10%), adversarial 0.70 (weight 15%), empirical 1.00 (weight 40%), reflection 0.90 (weight 15%).",
+        "promotion_note": null,
+        "selection_metric": "r2",
+        "selection_metric_label": "R\u00b2"
+      },
+      "justifications": [
+        "A linear relationship of r=1.00 is already present, so a linear model may suffice.",
+        "Supports the detected task (regression) and is implemented in Scikit-learn.",
+        "Selected on a cross-validated R\u00b2 of 1.0000 +/- 0.0000, confirmed by 1.0000 on the untouched held-out test split.",
+        "Outperformed 5 alternative candidate(s) evaluated under identical preprocessing, splits and random seed.",
+        "Adversarial verification raised blocking challenges, which are recorded with the recommendation.",
+        "Self-reflection revised the original recommendation based on measured results."
+      ],
+      "alternatives": [
+        {
+          "name": "Random Forest Regressor",
+          "library": "scikit-learn",
+          "measured": {
+            "cv_std": 0.000187,
+            "cv_mean": 0.999746,
+            "metrics": {
+              "r2": 0.9998197246984052,
+              "mae": 0.004575193179365795,
+              "mse": 0.0001786923178455065,
+              "mape": 1.4393444094367365,
+              "rmse": 0.01336758459279411,
+              "explained_variance": 0.9998208789726933
+            },
+            "holdout_score": 0.9998197246984052,
+            "primary_score": 0.999746,
+            "train_seconds": 0.1206
+          },
+          "untested": false,
+          "algorithm": "random_forest_regressor",
+          "confidence": 0.7068
+        },
+        {
+          "name": "Decision Tree Regressor",
+          "library": "scikit-learn",
+          "measured": {
+            "cv_std": 0.000427,
+            "cv_mean": 0.999451,
+            "metrics": {
+              "r2": 0.9995192290738806,
+              "mae": 0.008730947055172505,
+              "mse": 0.0004765493130839099,
+              "mape": 3.2400742439958092,
+              "rmse": 0.021830009461379304,
+              "explained_variance": 0.9995239175419866
+            },
+            "holdout_score": 0.9995192290738806,
+            "primary_score": 0.999451,
+            "train_seconds": 0.002
+          },
+          "untested": false,
+          "algorithm": "decision_tree_regressor",
+          "confidence": 0.7061
+        },
+        {
+          "name": "Ridge Regression",
+          "library": "scikit-learn",
+          "measured": {
+            "cv_std": 0.0,
+            "cv_mean": 0.999998,
+            "metrics": {
+              "r2": 0.9999983838346501,
+              "mae": 0.0010252084390566293,
+              "mse": 1.6019739245404336e-06,
+              "mape": 0.15133242704665947,
+              "rmse": 0.0012656910857474005,
+              "explained_variance": 0.9999983842734833
+            },
+            "holdout_score": 0.9999983838346501,
+            "primary_score": 0.999998,
+            "train_seconds": 0.0024
+          },
+          "untested": false,
+          "algorithm": "ridge_regression",
+          "confidence": 0.7
+        },
+        {
+          "name": "Support Vector Regressor (RBF)",
+          "library": "scikit-learn",
+          "measured": {
+            "cv_std": 0.010319,
+            "cv_mean": 0.976763,
+            "metrics": {
+              "r2": 0.9856630630244172,
+              "mae": 0.060868648083358096,
+              "mse": 0.014211045419466046,
+              "mape": 16.298807393144457,
+              "rmse": 0.11921008941975526,
+              "explained_variance": 0.9857208662218114
+            },
+            "holdout_score": 0.9856630630244172,
+            "primary_score": 0.976763,
+            "train_seconds": 0.0047
+          },
+          "untested": false,
+          "algorithm": "svr",
+          "confidence": 0.6475
+        },
+        {
+          "name": "K-Nearest Neighbours Regressor",
+          "library": "scikit-learn",
+          "measured": {
+            "cv_std": 0.009778,
+            "cv_mean": 0.950446,
+            "metrics": {
+              "r2": 0.9623498493890891,
+              "mae": 0.13851621252742558,
+              "mse": 0.03731954749418442,
+              "mape": 61.683623522576795,
+              "rmse": 0.19318267907393877,
+              "explained_variance": 0.9624934508787325
+            },
+            "holdout_score": 0.9623498493890891,
+            "primary_score": 0.950446,
+            "train_seconds": 0.0017
+          },
+          "untested": false,
+          "algorithm": "knn_regressor",
+          "confidence": 0.5796
+        }
+      ],
+      "candidates": [
+        {
+          "name": "Lasso Regression",
+          "family": "linear",
+          "caveats": [],
+          "library": "scikit-learn",
+          "weights": {
+            "empirical": 0.4,
+            "reflection": 0.15,
+            "adversarial": 0.15,
+            "dataset_fit": 0.2,
+            "agent_reasoning": 0.1
+          },
+          "measured": {
+            "cv_std": 0.0,
+            "cv_mean": 0.999999,
+            "metrics": {
+              "r2": 0.9999990091602016,
+              "mae": 0.0008031949852449149,
+              "mse": 9.821393092756504e-07,
+              "mape": 0.10029082575713827,
+              "rmse": 0.0009910294189758699,
+              "explained_variance": 0.9999990091607776
+            },
+            "holdout_score": 0.9999990091602016,
+            "primary_score": 0.999999,
+            "train_seconds": 0.0017
+          },
+          "research": {
+            "strengths": [
+              "L1 penalty performs embedded feature selection",
+              "Produces sparse, readable models in wide feature spaces",
+              "Effective when many features are irrelevant"
+            ],
+            "weaknesses": [
+              "Arbitrarily selects one of a group of correlated features",
+              "Can underfit when most features carry signal",
+              "Requires scaling for the penalty to be meaningful"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "standard scaling",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "lasso_regression",
+          "components": {
+            "empirical": 1.0,
+            "reflection": 0.9,
+            "adversarial": 0.7,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.67
+          },
+          "confidence": 0.817,
+          "why_appropriate": [
+            "A linear relationship of r=1.00 is already present, so a linear model may suffice."
+          ],
+          "adversarial_notes": [
+            "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+            "Does 'leaky_copy' leak the target?",
+            "Does 'leaky_copy' leak the target?"
+          ]
+        },
+        {
+          "name": "Random Forest Regressor",
+          "family": "bagging_ensemble",
+          "caveats": [],
+          "library": "scikit-learn",
+          "weights": {
+            "empirical": 0.4,
+            "reflection": 0.15,
+            "adversarial": 0.15,
+            "dataset_fit": 0.2,
+            "agent_reasoning": 0.1
+          },
+          "measured": {
+            "cv_std": 0.000187,
+            "cv_mean": 0.999746,
+            "metrics": {
+              "r2": 0.9998197246984052,
+              "mae": 0.004575193179365795,
+              "mse": 0.0001786923178455065,
+              "mape": 1.4393444094367365,
+              "rmse": 0.01336758459279411,
+              "explained_variance": 0.9998208789726933
+            },
+            "holdout_score": 0.9998197246984052,
+            "primary_score": 0.999746,
+            "train_seconds": 0.1206
+          },
+          "research": {
+            "strengths": [
+              "Low-variance nonlinear regressor requiring little tuning",
+              "Robust to outliers and skewed features",
+              "Parallel training"
+            ],
+            "weaknesses": [
+              "Cannot extrapolate beyond the observed target range",
+              "Memory-heavy for large forests",
+              "Less accurate than tuned boosting on many tasks"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "random_forest_regressor",
+          "components": {
+            "empirical": 0.9984,
+            "reflection": 0.25,
+            "adversarial": 0.7,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.55
+          },
+          "confidence": 0.7068,
+          "why_appropriate": [],
+          "adversarial_notes": [
+            "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+            "Does 'leaky_copy' leak the target?",
+            "Does 'leaky_copy' leak the target?"
+          ]
+        },
+        {
+          "name": "Decision Tree Regressor",
+          "family": "tree",
+          "caveats": [],
+          "library": "scikit-learn",
+          "weights": {
+            "empirical": 0.4,
+            "reflection": 0.15,
+            "adversarial": 0.15,
+            "dataset_fit": 0.2,
+            "agent_reasoning": 0.1
+          },
+          "measured": {
+            "cv_std": 0.000427,
+            "cv_mean": 0.999451,
+            "metrics": {
+              "r2": 0.9995192290738806,
+              "mae": 0.008730947055172505,
+              "mse": 0.0004765493130839099,
+              "mape": 3.2400742439958092,
+              "rmse": 0.021830009461379304,
+              "explained_variance": 0.9995239175419866
+            },
+            "holdout_score": 0.9995192290738806,
+            "primary_score": 0.999451,
+            "train_seconds": 0.002
+          },
+          "research": {
+            "strengths": [
+              "Interpretable splits",
+              "No scaling required",
+              "Captures nonlinear thresholds"
+            ],
+            "weaknesses": [
+              "High variance",
+              "Step-function predictions",
+              "Cannot extrapolate"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "decision_tree_regressor",
+          "components": {
+            "empirical": 0.9965,
+            "reflection": 0.25,
+            "adversarial": 0.7,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.55
+          },
+          "confidence": 0.7061,
+          "why_appropriate": [],
+          "adversarial_notes": [
+            "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+            "Does 'leaky_copy' leak the target?",
+            "Does 'leaky_copy' leak the target?"
+          ]
+        },
+        {
+          "name": "Ridge Regression",
+          "family": "linear",
+          "caveats": [],
+          "library": "scikit-learn",
+          "weights": {
+            "empirical": 0.4,
+            "reflection": 0.15,
+            "adversarial": 0.15,
+            "dataset_fit": 0.2,
+            "agent_reasoning": 0.1
+          },
+          "measured": {
+            "cv_std": 0.0,
+            "cv_mean": 0.999998,
+            "metrics": {
+              "r2": 0.9999983838346501,
+              "mae": 0.0010252084390566293,
+              "mse": 1.6019739245404336e-06,
+              "mape": 0.15133242704665947,
+              "rmse": 0.0012656910857474005,
+              "explained_variance": 0.9999983842734833
+            },
+            "holdout_score": 0.9999983838346501,
+            "primary_score": 0.999998,
+            "train_seconds": 0.0024
+          },
+          "research": {
+            "strengths": [
+              "L2 penalty stabilises coefficients under correlated features",
+              "Well behaved when features outnumber samples",
+              "Lower variance than ordinary least squares"
+            ],
+            "weaknesses": [
+              "Still a linear model",
+              "Does not perform feature selection",
+              "Penalty strength must be tuned"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "standard scaling",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "ridge_regression",
+          "components": {
+            "empirical": 1.0,
+            "reflection": 0.25,
+            "adversarial": 0.25,
+            "dataset_fit": 0.75,
+            "agent_reasoning": 0.75
+          },
+          "confidence": 0.7,
+          "why_appropriate": [
+            "A linear relationship of r=1.00 is already present, so a linear model may suffice.",
+            "L2 regularisation is the standard remedy for the collinearity detected in this dataset."
+          ],
+          "adversarial_notes": [
+            "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+            "Does 'leaky_copy' leak the target?",
+            "Does 'leaky_copy' leak the target?"
+          ]
+        },
+        {
+          "name": "Support Vector Regressor (RBF)",
+          "family": "kernel",
+          "caveats": [],
+          "library": "scikit-learn",
+          "weights": {
+            "empirical": 0.4,
+            "reflection": 0.15,
+            "adversarial": 0.15,
+            "dataset_fit": 0.2,
+            "agent_reasoning": 0.1
+          },
+          "measured": {
+            "cv_std": 0.010319,
+            "cv_mean": 0.976763,
+            "metrics": {
+              "r2": 0.9856630630244172,
+              "mae": 0.060868648083358096,
+              "mse": 0.014211045419466046,
+              "mape": 16.298807393144457,
+              "rmse": 0.11921008941975526,
+              "explained_variance": 0.9857208662218114
+            },
+            "holdout_score": 0.9856630630244172,
+            "primary_score": 0.976763,
+            "train_seconds": 0.0047
+          },
+          "research": {
+            "strengths": [
+              "Epsilon-insensitive loss ignores small errors",
+              "Models smooth nonlinear relationships",
+              "Robust in high-dimensional spaces"
+            ],
+            "weaknesses": [
+              "Poor scaling in sample count",
+              "Requires scaling of both X and y",
+              "Opaque predictions"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "standard scaling",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "svr",
+          "components": {
+            "empirical": 0.85,
+            "reflection": 0.25,
+            "adversarial": 0.7,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.55
+          },
+          "confidence": 0.6475,
+          "why_appropriate": [],
+          "adversarial_notes": [
+            "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+            "Does 'leaky_copy' leak the target?",
+            "Does 'leaky_copy' leak the target?"
+          ]
+        },
+        {
+          "name": "K-Nearest Neighbours Regressor",
+          "family": "instance",
+          "caveats": [],
+          "library": "scikit-learn",
+          "weights": {
+            "empirical": 0.4,
+            "reflection": 0.15,
+            "adversarial": 0.15,
+            "dataset_fit": 0.2,
+            "agent_reasoning": 0.1
+          },
+          "measured": {
+            "cv_std": 0.009778,
+            "cv_mean": 0.950446,
+            "metrics": {
+              "r2": 0.9623498493890891,
+              "mae": 0.13851621252742558,
+              "mse": 0.03731954749418442,
+              "mape": 61.683623522576795,
+              "rmse": 0.19318267907393877,
+              "explained_variance": 0.9624934508787325
+            },
+            "holdout_score": 0.9623498493890891,
+            "primary_score": 0.950446,
+            "train_seconds": 0.0017
+          },
+          "research": {
+            "strengths": [
+              "Non-parametric local averaging",
+              "No training phase",
+              "Captures local structure that linear models miss"
+            ],
+            "weaknesses": [
+              "Curse of dimensionality",
+              "Cannot extrapolate beyond the training range",
+              "Sensitive to scaling and outliers"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "standard scaling",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "knn_regressor",
+          "components": {
+            "empirical": 0.6802,
+            "reflection": 0.25,
+            "adversarial": 0.7,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.55
+          },
+          "confidence": 0.5796,
+          "why_appropriate": [],
+          "adversarial_notes": [
+            "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+            "Does 'leaky_copy' leak the target?",
+            "Does 'leaky_copy' leak the target?"
+          ]
+        }
+      ],
+      "adversarial_verdict": "REJECT",
+      "superseded": false,
+      "created_at": "2026-11-23T04:23:15.770325+00:00"
+    },
+    "decision_changed": true,
+    "history": [
+      {
+        "id": "5222c81d-c7cb-491c-8068-679c1f303c32",
+        "iteration": 1,
+        "stage": "initial",
+        "algorithm": "ridge_regression",
+        "algorithm_name": "Ridge Regression",
+        "library": "scikit-learn",
+        "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning.",
+        "confidence": 0.625,
+        "score_breakdown": {
+          "weights": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.2
+          },
+          "components": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.75,
+            "agent_reasoning": 0.75
+          },
+          "explanation": "Initial confidence combines dataset evidence only - dataset fit 0.75 (weight 55%), agent reasoning 0.75 (weight 20%), adversarial 0.25 (weight 25%).",
+          "promotion_note": null,
+          "selection_metric": null,
+          "selection_metric_label": null
+        },
+        "justifications": [
+          "A linear relationship of r=1.00 is already present, so a linear model may suffice.",
+          "L2 regularisation is the standard remedy for the collinearity detected in this dataset.",
+          "Supports the detected task (regression) and is implemented in Scikit-learn.",
+          "No experiment has been run yet, so this ranking reflects dataset fit and agent reasoning only.",
+          "Adversarial verification raised blocking challenges, which are recorded with the recommendation."
+        ],
+        "alternatives": [
+          {
+            "name": "Lasso Regression",
+            "library": "scikit-learn",
+            "measured": null,
+            "untested": false,
+            "algorithm": "lasso_regression",
+            "confidence": 0.6775
+          },
+          {
+            "name": "Support Vector Regressor (RBF)",
+            "library": "scikit-learn",
+            "measured": null,
+            "untested": false,
+            "algorithm": "svr",
+            "confidence": 0.5875
+          },
+          {
+            "name": "K-Nearest Neighbours Regressor",
+            "library": "scikit-learn",
+            "measured": null,
+            "untested": false,
+            "algorithm": "knn_regressor",
+            "confidence": 0.5875
+          },
+          {
+            "name": "Decision Tree Regressor",
+            "library": "scikit-learn",
+            "measured": null,
+            "untested": false,
+            "algorithm": "decision_tree_regressor",
+            "confidence": 0.5875
+          },
+          {
+            "name": "Random Forest Regressor",
+            "library": "scikit-learn",
+            "measured": null,
+            "untested": false,
+            "algorithm": "random_forest_regressor",
+            "confidence": 0.5875
+          }
+        ],
+        "candidates": [
+          {
+            "name": "Ridge Regression",
+            "family": "linear",
+            "caveats": [],
+            "library": "scikit-learn",
+            "weights": {
+              "adversarial": 0.25,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.2
+            },
+            "measured": null,
+            "research": {
+              "strengths": [
+                "L2 penalty stabilises coefficients under correlated features",
+                "Well behaved when features outnumber samples",
+                "Lower variance than ordinary least squares"
+              ],
+              "weaknesses": [
+                "Still a linear model",
+                "Does not perform feature selection",
+                "Penalty strength must be tuned"
+              ],
+              "preprocessing": [
+                "median imputation",
+                "standard scaling",
+                "one-hot encoding"
+              ],
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+            },
+            "untested": false,
+            "algorithm": "ridge_regression",
+            "components": {
+              "adversarial": 0.25,
+              "dataset_fit": 0.75,
+              "agent_reasoning": 0.75
+            },
+            "confidence": 0.625,
+            "why_appropriate": [
+              "A linear relationship of r=1.00 is already present, so a linear model may suffice.",
+              "L2 regularisation is the standard remedy for the collinearity detected in this dataset."
+            ],
+            "adversarial_notes": [
+              "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+              "Does 'leaky_copy' leak the target?",
+              "Does 'leaky_copy' leak the target?"
+            ]
+          },
+          {
+            "name": "Lasso Regression",
+            "family": "linear",
+            "caveats": [],
+            "library": "scikit-learn",
+            "weights": {
+              "adversarial": 0.25,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.2
+            },
+            "measured": null,
+            "research": {
+              "strengths": [
+                "L1 penalty performs embedded feature selection",
+                "Produces sparse, readable models in wide feature spaces",
+                "Effective when many features are irrelevant"
+              ],
+              "weaknesses": [
+                "Arbitrarily selects one of a group of correlated features",
+                "Can underfit when most features carry signal",
+                "Requires scaling for the penalty to be meaningful"
+              ],
+              "preprocessing": [
+                "median imputation",
+                "standard scaling",
+                "one-hot encoding"
+              ],
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+            },
+            "untested": false,
+            "algorithm": "lasso_regression",
+            "components": {
+              "adversarial": 0.7,
+              "dataset_fit": 0.67,
+              "agent_reasoning": 0.67
+            },
+            "confidence": 0.6775,
+            "why_appropriate": [
+              "A linear relationship of r=1.00 is already present, so a linear model may suffice."
+            ],
+            "adversarial_notes": [
+              "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+              "Does 'leaky_copy' leak the target?",
+              "Does 'leaky_copy' leak the target?"
+            ]
+          },
+          {
+            "name": "Support Vector Regressor (RBF)",
+            "family": "kernel",
+            "caveats": [],
+            "library": "scikit-learn",
+            "weights": {
+              "adversarial": 0.25,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.2
+            },
+            "measured": null,
+            "research": {
+              "strengths": [
+                "Epsilon-insensitive loss ignores small errors",
+                "Models smooth nonlinear relationships",
+                "Robust in high-dimensional spaces"
+              ],
+              "weaknesses": [
+                "Poor scaling in sample count",
+                "Requires scaling of both X and y",
+                "Opaque predictions"
+              ],
+              "preprocessing": [
+                "median imputation",
+                "standard scaling",
+                "one-hot encoding"
+              ],
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+            },
+            "untested": false,
+            "algorithm": "svr",
+            "components": {
+              "adversarial": 0.7,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.55
+            },
+            "confidence": 0.5875,
+            "why_appropriate": [],
+            "adversarial_notes": [
+              "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+              "Does 'leaky_copy' leak the target?",
+              "Does 'leaky_copy' leak the target?"
+            ]
+          },
+          {
+            "name": "K-Nearest Neighbours Regressor",
+            "family": "instance",
+            "caveats": [],
+            "library": "scikit-learn",
+            "weights": {
+              "adversarial": 0.25,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.2
+            },
+            "measured": null,
+            "research": {
+              "strengths": [
+                "Non-parametric local averaging",
+                "No training phase",
+                "Captures local structure that linear models miss"
+              ],
+              "weaknesses": [
+                "Curse of dimensionality",
+                "Cannot extrapolate beyond the training range",
+                "Sensitive to scaling and outliers"
+              ],
+              "preprocessing": [
+                "median imputation",
+                "standard scaling",
+                "one-hot encoding"
+              ],
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+            },
+            "untested": false,
+            "algorithm": "knn_regressor",
+            "components": {
+              "adversarial": 0.7,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.55
+            },
+            "confidence": 0.5875,
+            "why_appropriate": [],
+            "adversarial_notes": [
+              "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+              "Does 'leaky_copy' leak the target?",
+              "Does 'leaky_copy' leak the target?"
+            ]
+          },
+          {
+            "name": "Decision Tree Regressor",
+            "family": "tree",
+            "caveats": [],
+            "library": "scikit-learn",
+            "weights": {
+              "adversarial": 0.25,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.2
+            },
+            "measured": null,
+            "research": {
+              "strengths": [
+                "Interpretable splits",
+                "No scaling required",
+                "Captures nonlinear thresholds"
+              ],
+              "weaknesses": [
+                "High variance",
+                "Step-function predictions",
+                "Cannot extrapolate"
+              ],
+              "preprocessing": [
+                "median imputation",
+                "one-hot encoding"
+              ],
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+            },
+            "untested": false,
+            "algorithm": "decision_tree_regressor",
+            "components": {
+              "adversarial": 0.7,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.55
+            },
+            "confidence": 0.5875,
+            "why_appropriate": [],
+            "adversarial_notes": [
+              "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+              "Does 'leaky_copy' leak the target?",
+              "Does 'leaky_copy' leak the target?"
+            ]
+          },
+          {
+            "name": "Random Forest Regressor",
+            "family": "bagging_ensemble",
+            "caveats": [],
+            "library": "scikit-learn",
+            "weights": {
+              "adversarial": 0.25,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.2
+            },
+            "measured": null,
+            "research": {
+              "strengths": [
+                "Low-variance nonlinear regressor requiring little tuning",
+                "Robust to outliers and skewed features",
+                "Parallel training"
+              ],
+              "weaknesses": [
+                "Cannot extrapolate beyond the observed target range",
+                "Memory-heavy for large forests",
+                "Less accurate than tuned boosting on many tasks"
+              ],
+              "preprocessing": [
+                "median imputation",
+                "one-hot encoding"
+              ],
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+            },
+            "untested": false,
+            "algorithm": "random_forest_regressor",
+            "components": {
+              "adversarial": 0.7,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.55
+            },
+            "confidence": 0.5875,
+            "why_appropriate": [],
+            "adversarial_notes": [
+              "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+              "Does 'leaky_copy' leak the target?",
+              "Does 'leaky_copy' leak the target?"
+            ]
+          }
+        ],
+        "adversarial_verdict": "REJECT",
+        "superseded": true,
+        "created_at": "2026-11-23T04:23:14.685728+00:00"
+      },
+      {
+        "id": "c66be9e0-4e74-4743-a122-05371a0911e7",
+        "iteration": 2,
+        "stage": "initial",
+        "algorithm": "lasso_regression",
+        "algorithm_name": "Lasso Regression",
+        "library": "scikit-learn",
+        "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning.",
+        "confidence": 0.565,
+        "score_breakdown": {
+          "weights": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.2
+          },
+          "components": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.67,
+            "agent_reasoning": 0.67
+          },
+          "explanation": "Initial confidence combines dataset evidence only - dataset fit 0.67 (weight 55%), agent reasoning 0.67 (weight 20%), adversarial 0.25 (weight 25%).",
+          "promotion_note": null,
+          "selection_metric": null,
+          "selection_metric_label": null
+        },
+        "justifications": [
+          "A linear relationship of r=1.00 is already present, so a linear model may suffice.",
+          "Supports the detected task (regression) and is implemented in Scikit-learn.",
+          "No experiment has been run yet, so this ranking reflects dataset fit and agent reasoning only.",
+          "Adversarial verification raised blocking challenges, which are recorded with the recommendation."
+        ],
+        "alternatives": [
+          {
+            "name": "Ridge Regression",
+            "library": "scikit-learn",
+            "measured": null,
+            "untested": false,
+            "algorithm": "ridge_regression",
+            "confidence": 0.6715
+          },
+          {
+            "name": "Support Vector Regressor (RBF)",
+            "library": "scikit-learn",
+            "measured": null,
+            "untested": false,
+            "algorithm": "svr",
+            "confidence": 0.5875
+          },
+          {
+            "name": "K-Nearest Neighbours Regressor",
+            "library": "scikit-learn",
+            "measured": null,
+            "untested": false,
+            "algorithm": "knn_regressor",
+            "confidence": 0.5875
+          },
+          {
+            "name": "Decision Tree Regressor",
+            "library": "scikit-learn",
+            "measured": null,
+            "untested": false,
+            "algorithm": "decision_tree_regressor",
+            "confidence": 0.5875
+          },
+          {
+            "name": "Random Forest Regressor",
+            "library": "scikit-learn",
+            "measured": null,
+            "untested": false,
+            "algorithm": "random_forest_regressor",
+            "confidence": 0.5875
+          }
+        ],
+        "candidates": [
+          {
+            "name": "Lasso Regression",
+            "family": "linear",
+            "caveats": [],
+            "library": "scikit-learn",
+            "weights": {
+              "adversarial": 0.25,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.2
+            },
+            "measured": null,
+            "research": {
+              "strengths": [
+                "L1 penalty performs embedded feature selection",
+                "Produces sparse, readable models in wide feature spaces",
+                "Effective when many features are irrelevant"
+              ],
+              "weaknesses": [
+                "Arbitrarily selects one of a group of correlated features",
+                "Can underfit when most features carry signal",
+                "Requires scaling for the penalty to be meaningful"
+              ],
+              "preprocessing": [
+                "median imputation",
+                "standard scaling",
+                "one-hot encoding"
+              ],
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+            },
+            "untested": false,
+            "algorithm": "lasso_regression",
+            "components": {
+              "adversarial": 0.25,
+              "dataset_fit": 0.67,
+              "agent_reasoning": 0.67
+            },
+            "confidence": 0.565,
+            "why_appropriate": [
+              "A linear relationship of r=1.00 is already present, so a linear model may suffice."
+            ],
+            "adversarial_notes": [
+              "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+              "Does 'leaky_copy' leak the target?",
+              "Does 'leaky_copy' leak the target?"
+            ]
+          },
+          {
+            "name": "Ridge Regression",
+            "family": "linear",
+            "caveats": [],
+            "library": "scikit-learn",
+            "weights": {
+              "adversarial": 0.25,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.2
+            },
+            "measured": null,
+            "research": {
+              "strengths": [
+                "L2 penalty stabilises coefficients under correlated features",
+                "Well behaved when features outnumber samples",
+                "Lower variance than ordinary least squares"
+              ],
+              "weaknesses": [
+                "Still a linear model",
+                "Does not perform feature selection",
+                "Penalty strength must be tuned"
+              ],
+              "preprocessing": [
+                "median imputation",
+                "standard scaling",
+                "one-hot encoding"
+              ],
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+            },
+            "untested": false,
+            "algorithm": "ridge_regression",
+            "components": {
+              "adversarial": 0.7,
+              "dataset_fit": 0.63,
+              "agent_reasoning": 0.75
+            },
+            "confidence": 0.6715,
+            "why_appropriate": [
+              "A linear relationship of r=1.00 is already present, so a linear model may suffice.",
+              "L2 regularisation is the standard remedy for the collinearity detected in this dataset."
+            ],
+            "adversarial_notes": [
+              "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+              "Does 'leaky_copy' leak the target?",
+              "Does 'leaky_copy' leak the target?"
+            ]
+          },
+          {
+            "name": "Support Vector Regressor (RBF)",
+            "family": "kernel",
+            "caveats": [],
+            "library": "scikit-learn",
+            "weights": {
+              "adversarial": 0.25,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.2
+            },
+            "measured": null,
+            "research": {
+              "strengths": [
+                "Epsilon-insensitive loss ignores small errors",
+                "Models smooth nonlinear relationships",
+                "Robust in high-dimensional spaces"
+              ],
+              "weaknesses": [
+                "Poor scaling in sample count",
+                "Requires scaling of both X and y",
+                "Opaque predictions"
+              ],
+              "preprocessing": [
+                "median imputation",
+                "standard scaling",
+                "one-hot encoding"
+              ],
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+            },
+            "untested": false,
+            "algorithm": "svr",
+            "components": {
+              "adversarial": 0.7,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.55
+            },
+            "confidence": 0.5875,
+            "why_appropriate": [],
+            "adversarial_notes": [
+              "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+              "Does 'leaky_copy' leak the target?",
+              "Does 'leaky_copy' leak the target?"
+            ]
+          },
+          {
+            "name": "K-Nearest Neighbours Regressor",
+            "family": "instance",
+            "caveats": [],
+            "library": "scikit-learn",
+            "weights": {
+              "adversarial": 0.25,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.2
+            },
+            "measured": null,
+            "research": {
+              "strengths": [
+                "Non-parametric local averaging",
+                "No training phase",
+                "Captures local structure that linear models miss"
+              ],
+              "weaknesses": [
+                "Curse of dimensionality",
+                "Cannot extrapolate beyond the training range",
+                "Sensitive to scaling and outliers"
+              ],
+              "preprocessing": [
+                "median imputation",
+                "standard scaling",
+                "one-hot encoding"
+              ],
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+            },
+            "untested": false,
+            "algorithm": "knn_regressor",
+            "components": {
+              "adversarial": 0.7,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.55
+            },
+            "confidence": 0.5875,
+            "why_appropriate": [],
+            "adversarial_notes": [
+              "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+              "Does 'leaky_copy' leak the target?",
+              "Does 'leaky_copy' leak the target?"
+            ]
+          },
+          {
+            "name": "Decision Tree Regressor",
+            "family": "tree",
+            "caveats": [],
+            "library": "scikit-learn",
+            "weights": {
+              "adversarial": 0.25,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.2
+            },
+            "measured": null,
+            "research": {
+              "strengths": [
+                "Interpretable splits",
+                "No scaling required",
+                "Captures nonlinear thresholds"
+              ],
+              "weaknesses": [
+                "High variance",
+                "Step-function predictions",
+                "Cannot extrapolate"
+              ],
+              "preprocessing": [
+                "median imputation",
+                "one-hot encoding"
+              ],
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+            },
+            "untested": false,
+            "algorithm": "decision_tree_regressor",
+            "components": {
+              "adversarial": 0.7,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.55
+            },
+            "confidence": 0.5875,
+            "why_appropriate": [],
+            "adversarial_notes": [
+              "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+              "Does 'leaky_copy' leak the target?",
+              "Does 'leaky_copy' leak the target?"
+            ]
+          },
+          {
+            "name": "Random Forest Regressor",
+            "family": "bagging_ensemble",
+            "caveats": [],
+            "library": "scikit-learn",
+            "weights": {
+              "adversarial": 0.25,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.2
+            },
+            "measured": null,
+            "research": {
+              "strengths": [
+                "Low-variance nonlinear regressor requiring little tuning",
+                "Robust to outliers and skewed features",
+                "Parallel training"
+              ],
+              "weaknesses": [
+                "Cannot extrapolate beyond the observed target range",
+                "Memory-heavy for large forests",
+                "Less accurate than tuned boosting on many tasks"
+              ],
+              "preprocessing": [
+                "median imputation",
+                "one-hot encoding"
+              ],
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+            },
+            "untested": false,
+            "algorithm": "random_forest_regressor",
+            "components": {
+              "adversarial": 0.7,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.55
+            },
+            "confidence": 0.5875,
+            "why_appropriate": [],
+            "adversarial_notes": [
+              "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+              "Does 'leaky_copy' leak the target?",
+              "Does 'leaky_copy' leak the target?"
+            ]
+          }
+        ],
+        "adversarial_verdict": "REJECT",
+        "superseded": true,
+        "created_at": "2026-11-23T04:23:14.701041+00:00"
+      },
+      {
+        "id": "691898d3-2202-47ed-9e7c-56743f001467",
+        "iteration": 3,
+        "stage": "final",
+        "algorithm": "lasso_regression",
+        "algorithm_name": "Lasso Regression",
+        "library": "scikit-learn",
+        "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning.",
+        "confidence": 0.817,
+        "score_breakdown": {
+          "weights": {
+            "empirical": 0.4,
+            "reflection": 0.15,
+            "adversarial": 0.15,
+            "dataset_fit": 0.2,
+            "agent_reasoning": 0.1
+          },
+          "components": {
+            "empirical": 1.0,
+            "reflection": 0.9,
+            "adversarial": 0.7,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.67
+          },
+          "explanation": "Final confidence combines dataset fit 0.55 (weight 20%), agent reasoning 0.67 (weight 10%), adversarial 0.70 (weight 15%), empirical 1.00 (weight 40%), reflection 0.90 (weight 15%).",
+          "promotion_note": null,
+          "selection_metric": "r2",
+          "selection_metric_label": "R\u00b2"
+        },
+        "justifications": [
+          "A linear relationship of r=1.00 is already present, so a linear model may suffice.",
+          "Supports the detected task (regression) and is implemented in Scikit-learn.",
+          "Selected on a cross-validated R\u00b2 of 1.0000 +/- 0.0000, confirmed by 1.0000 on the untouched held-out test split.",
+          "Outperformed 5 alternative candidate(s) evaluated under identical preprocessing, splits and random seed.",
+          "Adversarial verification raised blocking challenges, which are recorded with the recommendation.",
+          "Self-reflection revised the original recommendation based on measured results."
+        ],
+        "alternatives": [
+          {
+            "name": "Random Forest Regressor",
+            "library": "scikit-learn",
+            "measured": {
+              "cv_std": 0.000187,
+              "cv_mean": 0.999746,
+              "metrics": {
+                "r2": 0.9998197246984052,
+                "mae": 0.004575193179365795,
+                "mse": 0.0001786923178455065,
+                "mape": 1.4393444094367365,
+                "rmse": 0.01336758459279411,
+                "explained_variance": 0.9998208789726933
+              },
+              "holdout_score": 0.9998197246984052,
+              "primary_score": 0.999746,
+              "train_seconds": 0.1206
+            },
+            "untested": false,
+            "algorithm": "random_forest_regressor",
+            "confidence": 0.7068
+          },
+          {
+            "name": "Decision Tree Regressor",
+            "library": "scikit-learn",
+            "measured": {
+              "cv_std": 0.000427,
+              "cv_mean": 0.999451,
+              "metrics": {
+                "r2": 0.9995192290738806,
+                "mae": 0.008730947055172505,
+                "mse": 0.0004765493130839099,
+                "mape": 3.2400742439958092,
+                "rmse": 0.021830009461379304,
+                "explained_variance": 0.9995239175419866
+              },
+              "holdout_score": 0.9995192290738806,
+              "primary_score": 0.999451,
+              "train_seconds": 0.002
+            },
+            "untested": false,
+            "algorithm": "decision_tree_regressor",
+            "confidence": 0.7061
+          },
+          {
+            "name": "Ridge Regression",
+            "library": "scikit-learn",
+            "measured": {
+              "cv_std": 0.0,
+              "cv_mean": 0.999998,
+              "metrics": {
+                "r2": 0.9999983838346501,
+                "mae": 0.0010252084390566293,
+                "mse": 1.6019739245404336e-06,
+                "mape": 0.15133242704665947,
+                "rmse": 0.0012656910857474005,
+                "explained_variance": 0.9999983842734833
+              },
+              "holdout_score": 0.9999983838346501,
+              "primary_score": 0.999998,
+              "train_seconds": 0.0024
+            },
+            "untested": false,
+            "algorithm": "ridge_regression",
+            "confidence": 0.7
+          },
+          {
+            "name": "Support Vector Regressor (RBF)",
+            "library": "scikit-learn",
+            "measured": {
+              "cv_std": 0.010319,
+              "cv_mean": 0.976763,
+              "metrics": {
+                "r2": 0.9856630630244172,
+                "mae": 0.060868648083358096,
+                "mse": 0.014211045419466046,
+                "mape": 16.298807393144457,
+                "rmse": 0.11921008941975526,
+                "explained_variance": 0.9857208662218114
+              },
+              "holdout_score": 0.9856630630244172,
+              "primary_score": 0.976763,
+              "train_seconds": 0.0047
+            },
+            "untested": false,
+            "algorithm": "svr",
+            "confidence": 0.6475
+          },
+          {
+            "name": "K-Nearest Neighbours Regressor",
+            "library": "scikit-learn",
+            "measured": {
+              "cv_std": 0.009778,
+              "cv_mean": 0.950446,
+              "metrics": {
+                "r2": 0.9623498493890891,
+                "mae": 0.13851621252742558,
+                "mse": 0.03731954749418442,
+                "mape": 61.683623522576795,
+                "rmse": 0.19318267907393877,
+                "explained_variance": 0.9624934508787325
+              },
+              "holdout_score": 0.9623498493890891,
+              "primary_score": 0.950446,
+              "train_seconds": 0.0017
+            },
+            "untested": false,
+            "algorithm": "knn_regressor",
+            "confidence": 0.5796
+          }
+        ],
+        "candidates": [
+          {
+            "name": "Lasso Regression",
+            "family": "linear",
+            "caveats": [],
+            "library": "scikit-learn",
+            "weights": {
+              "empirical": 0.4,
+              "reflection": 0.15,
+              "adversarial": 0.15,
+              "dataset_fit": 0.2,
+              "agent_reasoning": 0.1
+            },
+            "measured": {
+              "cv_std": 0.0,
+              "cv_mean": 0.999999,
+              "metrics": {
+                "r2": 0.9999990091602016,
+                "mae": 0.0008031949852449149,
+                "mse": 9.821393092756504e-07,
+                "mape": 0.10029082575713827,
+                "rmse": 0.0009910294189758699,
+                "explained_variance": 0.9999990091607776
+              },
+              "holdout_score": 0.9999990091602016,
+              "primary_score": 0.999999,
+              "train_seconds": 0.0017
+            },
+            "research": {
+              "strengths": [
+                "L1 penalty performs embedded feature selection",
+                "Produces sparse, readable models in wide feature spaces",
+                "Effective when many features are irrelevant"
+              ],
+              "weaknesses": [
+                "Arbitrarily selects one of a group of correlated features",
+                "Can underfit when most features carry signal",
+                "Requires scaling for the penalty to be meaningful"
+              ],
+              "preprocessing": [
+                "median imputation",
+                "standard scaling",
+                "one-hot encoding"
+              ],
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+            },
+            "untested": false,
+            "algorithm": "lasso_regression",
+            "components": {
+              "empirical": 1.0,
+              "reflection": 0.9,
+              "adversarial": 0.7,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.67
+            },
+            "confidence": 0.817,
+            "why_appropriate": [
+              "A linear relationship of r=1.00 is already present, so a linear model may suffice."
+            ],
+            "adversarial_notes": [
+              "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+              "Does 'leaky_copy' leak the target?",
+              "Does 'leaky_copy' leak the target?"
+            ]
+          },
+          {
+            "name": "Random Forest Regressor",
+            "family": "bagging_ensemble",
+            "caveats": [],
+            "library": "scikit-learn",
+            "weights": {
+              "empirical": 0.4,
+              "reflection": 0.15,
+              "adversarial": 0.15,
+              "dataset_fit": 0.2,
+              "agent_reasoning": 0.1
+            },
+            "measured": {
+              "cv_std": 0.000187,
+              "cv_mean": 0.999746,
+              "metrics": {
+                "r2": 0.9998197246984052,
+                "mae": 0.004575193179365795,
+                "mse": 0.0001786923178455065,
+                "mape": 1.4393444094367365,
+                "rmse": 0.01336758459279411,
+                "explained_variance": 0.9998208789726933
+              },
+              "holdout_score": 0.9998197246984052,
+              "primary_score": 0.999746,
+              "train_seconds": 0.1206
+            },
+            "research": {
+              "strengths": [
+                "Low-variance nonlinear regressor requiring little tuning",
+                "Robust to outliers and skewed features",
+                "Parallel training"
+              ],
+              "weaknesses": [
+                "Cannot extrapolate beyond the observed target range",
+                "Memory-heavy for large forests",
+                "Less accurate than tuned boosting on many tasks"
+              ],
+              "preprocessing": [
+                "median imputation",
+                "one-hot encoding"
+              ],
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+            },
+            "untested": false,
+            "algorithm": "random_forest_regressor",
+            "components": {
+              "empirical": 0.9984,
+              "reflection": 0.25,
+              "adversarial": 0.7,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.55
+            },
+            "confidence": 0.7068,
+            "why_appropriate": [],
+            "adversarial_notes": [
+              "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+              "Does 'leaky_copy' leak the target?",
+              "Does 'leaky_copy' leak the target?"
+            ]
+          },
+          {
+            "name": "Decision Tree Regressor",
+            "family": "tree",
+            "caveats": [],
+            "library": "scikit-learn",
+            "weights": {
+              "empirical": 0.4,
+              "reflection": 0.15,
+              "adversarial": 0.15,
+              "dataset_fit": 0.2,
+              "agent_reasoning": 0.1
+            },
+            "measured": {
+              "cv_std": 0.000427,
+              "cv_mean": 0.999451,
+              "metrics": {
+                "r2": 0.9995192290738806,
+                "mae": 0.008730947055172505,
+                "mse": 0.0004765493130839099,
+                "mape": 3.2400742439958092,
+                "rmse": 0.021830009461379304,
+                "explained_variance": 0.9995239175419866
+              },
+              "holdout_score": 0.9995192290738806,
+              "primary_score": 0.999451,
+              "train_seconds": 0.002
+            },
+            "research": {
+              "strengths": [
+                "Interpretable splits",
+                "No scaling required",
+                "Captures nonlinear thresholds"
+              ],
+              "weaknesses": [
+                "High variance",
+                "Step-function predictions",
+                "Cannot extrapolate"
+              ],
+              "preprocessing": [
+                "median imputation",
+                "one-hot encoding"
+              ],
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+            },
+            "untested": false,
+            "algorithm": "decision_tree_regressor",
+            "components": {
+              "empirical": 0.9965,
+              "reflection": 0.25,
+              "adversarial": 0.7,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.55
+            },
+            "confidence": 0.7061,
+            "why_appropriate": [],
+            "adversarial_notes": [
+              "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+              "Does 'leaky_copy' leak the target?",
+              "Does 'leaky_copy' leak the target?"
+            ]
+          },
+          {
+            "name": "Ridge Regression",
+            "family": "linear",
+            "caveats": [],
+            "library": "scikit-learn",
+            "weights": {
+              "empirical": 0.4,
+              "reflection": 0.15,
+              "adversarial": 0.15,
+              "dataset_fit": 0.2,
+              "agent_reasoning": 0.1
+            },
+            "measured": {
+              "cv_std": 0.0,
+              "cv_mean": 0.999998,
+              "metrics": {
+                "r2": 0.9999983838346501,
+                "mae": 0.0010252084390566293,
+                "mse": 1.6019739245404336e-06,
+                "mape": 0.15133242704665947,
+                "rmse": 0.0012656910857474005,
+                "explained_variance": 0.9999983842734833
+              },
+              "holdout_score": 0.9999983838346501,
+              "primary_score": 0.999998,
+              "train_seconds": 0.0024
+            },
+            "research": {
+              "strengths": [
+                "L2 penalty stabilises coefficients under correlated features",
+                "Well behaved when features outnumber samples",
+                "Lower variance than ordinary least squares"
+              ],
+              "weaknesses": [
+                "Still a linear model",
+                "Does not perform feature selection",
+                "Penalty strength must be tuned"
+              ],
+              "preprocessing": [
+                "median imputation",
+                "standard scaling",
+                "one-hot encoding"
+              ],
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+            },
+            "untested": false,
+            "algorithm": "ridge_regression",
+            "components": {
+              "empirical": 1.0,
+              "reflection": 0.25,
+              "adversarial": 0.25,
+              "dataset_fit": 0.75,
+              "agent_reasoning": 0.75
+            },
+            "confidence": 0.7,
+            "why_appropriate": [
+              "A linear relationship of r=1.00 is already present, so a linear model may suffice.",
+              "L2 regularisation is the standard remedy for the collinearity detected in this dataset."
+            ],
+            "adversarial_notes": [
+              "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+              "Does 'leaky_copy' leak the target?",
+              "Does 'leaky_copy' leak the target?"
+            ]
+          },
+          {
+            "name": "Support Vector Regressor (RBF)",
+            "family": "kernel",
+            "caveats": [],
+            "library": "scikit-learn",
+            "weights": {
+              "empirical": 0.4,
+              "reflection": 0.15,
+              "adversarial": 0.15,
+              "dataset_fit": 0.2,
+              "agent_reasoning": 0.1
+            },
+            "measured": {
+              "cv_std": 0.010319,
+              "cv_mean": 0.976763,
+              "metrics": {
+                "r2": 0.9856630630244172,
+                "mae": 0.060868648083358096,
+                "mse": 0.014211045419466046,
+                "mape": 16.298807393144457,
+                "rmse": 0.11921008941975526,
+                "explained_variance": 0.9857208662218114
+              },
+              "holdout_score": 0.9856630630244172,
+              "primary_score": 0.976763,
+              "train_seconds": 0.0047
+            },
+            "research": {
+              "strengths": [
+                "Epsilon-insensitive loss ignores small errors",
+                "Models smooth nonlinear relationships",
+                "Robust in high-dimensional spaces"
+              ],
+              "weaknesses": [
+                "Poor scaling in sample count",
+                "Requires scaling of both X and y",
+                "Opaque predictions"
+              ],
+              "preprocessing": [
+                "median imputation",
+                "standard scaling",
+                "one-hot encoding"
+              ],
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+            },
+            "untested": false,
+            "algorithm": "svr",
+            "components": {
+              "empirical": 0.85,
+              "reflection": 0.25,
+              "adversarial": 0.7,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.55
+            },
+            "confidence": 0.6475,
+            "why_appropriate": [],
+            "adversarial_notes": [
+              "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+              "Does 'leaky_copy' leak the target?",
+              "Does 'leaky_copy' leak the target?"
+            ]
+          },
+          {
+            "name": "K-Nearest Neighbours Regressor",
+            "family": "instance",
+            "caveats": [],
+            "library": "scikit-learn",
+            "weights": {
+              "empirical": 0.4,
+              "reflection": 0.15,
+              "adversarial": 0.15,
+              "dataset_fit": 0.2,
+              "agent_reasoning": 0.1
+            },
+            "measured": {
+              "cv_std": 0.009778,
+              "cv_mean": 0.950446,
+              "metrics": {
+                "r2": 0.9623498493890891,
+                "mae": 0.13851621252742558,
+                "mse": 0.03731954749418442,
+                "mape": 61.683623522576795,
+                "rmse": 0.19318267907393877,
+                "explained_variance": 0.9624934508787325
+              },
+              "holdout_score": 0.9623498493890891,
+              "primary_score": 0.950446,
+              "train_seconds": 0.0017
+            },
+            "research": {
+              "strengths": [
+                "Non-parametric local averaging",
+                "No training phase",
+                "Captures local structure that linear models miss"
+              ],
+              "weaknesses": [
+                "Curse of dimensionality",
+                "Cannot extrapolate beyond the training range",
+                "Sensitive to scaling and outliers"
+              ],
+              "preprocessing": [
+                "median imputation",
+                "standard scaling",
+                "one-hot encoding"
+              ],
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+            },
+            "untested": false,
+            "algorithm": "knn_regressor",
+            "components": {
+              "empirical": 0.6802,
+              "reflection": 0.25,
+              "adversarial": 0.7,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.55
+            },
+            "confidence": 0.5796,
+            "why_appropriate": [],
+            "adversarial_notes": [
+              "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+              "Does 'leaky_copy' leak the target?",
+              "Does 'leaky_copy' leak the target?"
+            ]
+          }
+        ],
+        "adversarial_verdict": "REJECT",
+        "superseded": false,
+        "created_at": "2026-11-23T04:23:15.770325+00:00"
+      },
+      {
+        "id": "c18fdf89-f347-42ad-b99e-2c0340ca813d",
+        "iteration": 3,
+        "stage": "initial",
+        "algorithm": "ridge_regression",
+        "algorithm_name": "Ridge Regression",
+        "library": "scikit-learn",
+        "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning.",
+        "confidence": 0.625,
+        "score_breakdown": {
+          "weights": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.2
+          },
+          "components": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.75,
+            "agent_reasoning": 0.75
+          },
+          "explanation": "Initial confidence combines dataset evidence only - dataset fit 0.75 (weight 55%), agent reasoning 0.75 (weight 20%), adversarial 0.25 (weight 25%).",
+          "promotion_note": null,
+          "selection_metric": null,
+          "selection_metric_label": null
+        },
+        "justifications": [
+          "A linear relationship of r=1.00 is already present, so a linear model may suffice.",
+          "L2 regularisation is the standard remedy for the collinearity detected in this dataset.",
+          "Supports the detected task (regression) and is implemented in Scikit-learn.",
+          "No experiment has been run yet, so this ranking reflects dataset fit and agent reasoning only.",
+          "Adversarial verification raised blocking challenges, which are recorded with the recommendation."
+        ],
+        "alternatives": [
+          {
+            "name": "Lasso Regression",
+            "library": "scikit-learn",
+            "measured": null,
+            "untested": false,
+            "algorithm": "lasso_regression",
+            "confidence": 0.6115
+          },
+          {
+            "name": "Support Vector Regressor (RBF)",
+            "library": "scikit-learn",
+            "measured": null,
+            "untested": false,
+            "algorithm": "svr",
+            "confidence": 0.5875
+          },
+          {
+            "name": "K-Nearest Neighbours Regressor",
+            "library": "scikit-learn",
+            "measured": null,
+            "untested": false,
+            "algorithm": "knn_regressor",
+            "confidence": 0.5875
+          },
+          {
+            "name": "Decision Tree Regressor",
+            "library": "scikit-learn",
+            "measured": null,
+            "untested": false,
+            "algorithm": "decision_tree_regressor",
+            "confidence": 0.5875
+          },
+          {
+            "name": "Random Forest Regressor",
+            "library": "scikit-learn",
+            "measured": null,
+            "untested": false,
+            "algorithm": "random_forest_regressor",
+            "confidence": 0.5875
+          }
+        ],
+        "candidates": [
+          {
+            "name": "Ridge Regression",
+            "family": "linear",
+            "caveats": [],
+            "library": "scikit-learn",
+            "weights": {
+              "adversarial": 0.25,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.2
+            },
+            "measured": null,
+            "research": {
+              "strengths": [
+                "L2 penalty stabilises coefficients under correlated features",
+                "Well behaved when features outnumber samples",
+                "Lower variance than ordinary least squares"
+              ],
+              "weaknesses": [
+                "Still a linear model",
+                "Does not perform feature selection",
+                "Penalty strength must be tuned"
+              ],
+              "preprocessing": [
+                "median imputation",
+                "standard scaling",
+                "one-hot encoding"
+              ],
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+            },
+            "untested": false,
+            "algorithm": "ridge_regression",
+            "components": {
+              "adversarial": 0.25,
+              "dataset_fit": 0.75,
+              "agent_reasoning": 0.75
+            },
+            "confidence": 0.625,
+            "why_appropriate": [
+              "A linear relationship of r=1.00 is already present, so a linear model may suffice.",
+              "L2 regularisation is the standard remedy for the collinearity detected in this dataset."
+            ],
+            "adversarial_notes": [
+              "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+              "Does 'leaky_copy' leak the target?",
+              "Does 'leaky_copy' leak the target?"
+            ]
+          },
+          {
+            "name": "Lasso Regression",
+            "family": "linear",
+            "caveats": [],
+            "library": "scikit-learn",
+            "weights": {
+              "adversarial": 0.25,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.2
+            },
+            "measured": null,
+            "research": {
+              "strengths": [
+                "L1 penalty performs embedded feature selection",
+                "Produces sparse, readable models in wide feature spaces",
+                "Effective when many features are irrelevant"
+              ],
+              "weaknesses": [
+                "Arbitrarily selects one of a group of correlated features",
+                "Can underfit when most features carry signal",
+                "Requires scaling for the penalty to be meaningful"
+              ],
+              "preprocessing": [
+                "median imputation",
+                "standard scaling",
+                "one-hot encoding"
+              ],
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+            },
+            "untested": false,
+            "algorithm": "lasso_regression",
+            "components": {
+              "adversarial": 0.7,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.67
+            },
+            "confidence": 0.6115,
+            "why_appropriate": [
+              "A linear relationship of r=1.00 is already present, so a linear model may suffice."
+            ],
+            "adversarial_notes": [
+              "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+              "Does 'leaky_copy' leak the target?",
+              "Does 'leaky_copy' leak the target?"
+            ]
+          },
+          {
+            "name": "Support Vector Regressor (RBF)",
+            "family": "kernel",
+            "caveats": [],
+            "library": "scikit-learn",
+            "weights": {
+              "adversarial": 0.25,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.2
+            },
+            "measured": null,
+            "research": {
+              "strengths": [
+                "Epsilon-insensitive loss ignores small errors",
+                "Models smooth nonlinear relationships",
+                "Robust in high-dimensional spaces"
+              ],
+              "weaknesses": [
+                "Poor scaling in sample count",
+                "Requires scaling of both X and y",
+                "Opaque predictions"
+              ],
+              "preprocessing": [
+                "median imputation",
+                "standard scaling",
+                "one-hot encoding"
+              ],
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+            },
+            "untested": false,
+            "algorithm": "svr",
+            "components": {
+              "adversarial": 0.7,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.55
+            },
+            "confidence": 0.5875,
+            "why_appropriate": [],
+            "adversarial_notes": [
+              "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+              "Does 'leaky_copy' leak the target?",
+              "Does 'leaky_copy' leak the target?"
+            ]
+          },
+          {
+            "name": "K-Nearest Neighbours Regressor",
+            "family": "instance",
+            "caveats": [],
+            "library": "scikit-learn",
+            "weights": {
+              "adversarial": 0.25,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.2
+            },
+            "measured": null,
+            "research": {
+              "strengths": [
+                "Non-parametric local averaging",
+                "No training phase",
+                "Captures local structure that linear models miss"
+              ],
+              "weaknesses": [
+                "Curse of dimensionality",
+                "Cannot extrapolate beyond the training range",
+                "Sensitive to scaling and outliers"
+              ],
+              "preprocessing": [
+                "median imputation",
+                "standard scaling",
+                "one-hot encoding"
+              ],
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+            },
+            "untested": false,
+            "algorithm": "knn_regressor",
+            "components": {
+              "adversarial": 0.7,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.55
+            },
+            "confidence": 0.5875,
+            "why_appropriate": [],
+            "adversarial_notes": [
+              "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+              "Does 'leaky_copy' leak the target?",
+              "Does 'leaky_copy' leak the target?"
+            ]
+          },
+          {
+            "name": "Decision Tree Regressor",
+            "family": "tree",
+            "caveats": [],
+            "library": "scikit-learn",
+            "weights": {
+              "adversarial": 0.25,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.2
+            },
+            "measured": null,
+            "research": {
+              "strengths": [
+                "Interpretable splits",
+                "No scaling required",
+                "Captures nonlinear thresholds"
+              ],
+              "weaknesses": [
+                "High variance",
+                "Step-function predictions",
+                "Cannot extrapolate"
+              ],
+              "preprocessing": [
+                "median imputation",
+                "one-hot encoding"
+              ],
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+            },
+            "untested": false,
+            "algorithm": "decision_tree_regressor",
+            "components": {
+              "adversarial": 0.7,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.55
+            },
+            "confidence": 0.5875,
+            "why_appropriate": [],
+            "adversarial_notes": [
+              "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+              "Does 'leaky_copy' leak the target?",
+              "Does 'leaky_copy' leak the target?"
+            ]
+          },
+          {
+            "name": "Random Forest Regressor",
+            "family": "bagging_ensemble",
+            "caveats": [],
+            "library": "scikit-learn",
+            "weights": {
+              "adversarial": 0.25,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.2
+            },
+            "measured": null,
+            "research": {
+              "strengths": [
+                "Low-variance nonlinear regressor requiring little tuning",
+                "Robust to outliers and skewed features",
+                "Parallel training"
+              ],
+              "weaknesses": [
+                "Cannot extrapolate beyond the observed target range",
+                "Memory-heavy for large forests",
+                "Less accurate than tuned boosting on many tasks"
+              ],
+              "preprocessing": [
+                "median imputation",
+                "one-hot encoding"
+              ],
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+            },
+            "untested": false,
+            "algorithm": "random_forest_regressor",
+            "components": {
+              "adversarial": 0.7,
+              "dataset_fit": 0.55,
+              "agent_reasoning": 0.55
+            },
+            "confidence": 0.5875,
+            "why_appropriate": [],
+            "adversarial_notes": [
+              "Is this recommendation based on evidence, or on assumptions about the algorithm?",
+              "Does 'leaky_copy' leak the target?",
+              "Does 'leaky_copy' leak the target?"
+            ]
+          }
+        ],
+        "adversarial_verdict": "REJECT",
+        "superseded": false,
+        "created_at": "2026-11-23T04:23:14.712132+00:00"
+      }
+    ]
+  }
+}

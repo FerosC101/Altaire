@@ -1,0 +1,12 @@
+{
+  "client": "clientB_unauthenticated",
+  "method": "DELETE",
+  "url": "http://localhost:8000/api/projects/f8e08f1d-e560-4a32-8964-1e5949eee831",
+  "request_json": null,
+  "request_form_fields": null,
+  "request_file_field": null,
+  "started_at": "2026-11-23T04:21:31.023630+00:00",
+  "finished_at": "2026-11-23T04:21:31.031232+00:00",
+  "status_code": 204,
+  "response_text": ""
+}

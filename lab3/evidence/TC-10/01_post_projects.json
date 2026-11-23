@@ -1,0 +1,31 @@
+{
+  "client": "clientTC10",
+  "method": "POST",
+  "url": "http://localhost:8000/api/projects",
+  "request_json": {
+    "name": "LA3-TC10 duplicate start",
+    "description": ""
+  },
+  "request_form_fields": null,
+  "request_file_field": null,
+  "started_at": "2026-11-23T04:27:28.089793+00:00",
+  "finished_at": "2026-11-23T04:27:28.105678+00:00",
+  "status_code": 201,
+  "response_json": {
+    "id": "c48c2b81-9a04-465f-957e-a7f69f58d95f",
+    "name": "LA3-TC10 duplicate start",
+    "description": "",
+    "status": "created",
+    "status_detail": "Awaiting dataset upload.",
+    "detected_task": null,
+    "task_confidence": null,
+    "current_iteration": 0,
+    "is_demo": false,
+    "created_at": "2026-11-23T04:27:28.093663Z",
+    "updated_at": "2026-11-23T04:27:28.093667Z",
+    "dataset": null,
+    "experiment_count": 0,
+    "agent_run_count": 0,
+    "recommendation": null
+  }
+}

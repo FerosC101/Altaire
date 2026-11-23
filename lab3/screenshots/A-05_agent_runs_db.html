@@ -1,0 +1,54 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>A-05</title>
+<style>
+body { font-family: -apple-system, Segoe UI, sans-serif; margin: 24px; background: #fff; color: #111; }
+h1 { font-size: 18px; margin-bottom: 4px; }
+h2 { font-size: 13px; color: #555; font-weight: normal; margin-top: 0; }
+h3 { font-size: 13px; color: #333; margin: 20px 0 4px; }
+pre { background: #f6f6f6; border: 1px solid #ddd; padding: 10px; font-size: 12px;
+       white-space: pre-wrap; word-break: break-word; }
+.meta { font-size: 12px; color: #666; margin-bottom: 16px; }
+</style></head>
+<body>
+<h1>Captured raw output - not edited</h1>
+<h2>Test A-05: agent_runs and recommendations DB rows (Run 1)</h2>
+<div class="meta">Captured: 2026-11-23 04:09:54 UTC | Baseline commit: 21ab184</div>
+<h3>lab3/evidence/A/19_A02_A05_agent_runs_db.txt</h3><pre>$ psql -c &quot;SELECT agent_key, iteration, status, reasoning_source, llm_model, duration_ms, output-&gt;&gt;&#x27;verdict&#x27; AS verdict, started_at, finished_at FROM agent_runs WHERE project_id = &#x27;0428e887-e7d8-4252-81ec-7b0a21295a31&#x27; ORDER BY started_at;&quot;
+--- stdout ---
+     agent_key      | iteration |  status  | reasoning_source | llm_model | duration_ms | verdict |          started_at           |          finished_at          
+--------------------+-----------+----------+------------------+-----------+-------------+---------+-------------------------------+-------------------------------
+ dataset_analyst    |         1 | complete | deterministic    |           |           0 |         | 2026-11-23 04:08:05.581326+00 | 2026-11-23 04:08:05.58478+00
+ task_classifier    |         1 | complete | deterministic    |           |           5 |         | 2026-11-23 04:08:05.587837+00 | 2026-11-23 04:08:05.594165+00
+ algorithm_selector |         1 | complete | deterministic    |           |           0 |         | 2026-11-23 04:08:05.596235+00 | 2026-11-23 04:08:05.597298+00
+ research_agent     |         1 | complete | deterministic    |           |           0 |         | 2026-11-23 04:08:05.599075+00 | 2026-11-23 04:08:05.600059+00
+ skeptic_agent      |         1 | complete | deterministic    |           |           0 | PASS    | 2026-11-23 04:08:05.604864+00 | 2026-11-23 04:08:05.605631+00
+ experiment_agent   |         1 | complete | deterministic    |           |        3908 |         | 2026-11-23 04:08:05.608622+00 | 2026-11-23 04:08:09.518117+00
+ reflection_agent   |         1 | complete | deterministic    |           |           0 | revised | 2026-11-23 04:08:09.51938+00  | 2026-11-23 04:08:09.520055+00
+ algorithm_selector |         2 | complete | deterministic    |           |           0 |         | 2026-11-23 04:08:09.524269+00 | 2026-11-23 04:08:09.524941+00
+ research_agent     |         2 | complete | deterministic    |           |           0 |         | 2026-11-23 04:08:09.526056+00 | 2026-11-23 04:08:09.526759+00
+ skeptic_agent      |         2 | complete | deterministic    |           |           0 | REJECT  | 2026-11-23 04:08:09.529056+00 | 2026-11-23 04:08:09.529673+00
+ algorithm_selector |         3 | complete | deterministic    |           |           0 |         | 2026-11-23 04:08:09.533513+00 | 2026-11-23 04:08:09.534213+00
+ research_agent     |         3 | complete | deterministic    |           |           0 |         | 2026-11-23 04:08:09.535351+00 | 2026-11-23 04:08:09.53601+00
+ skeptic_agent      |         3 | complete | deterministic    |           |           0 | REJECT  | 2026-11-23 04:08:09.538265+00 | 2026-11-23 04:08:09.538806+00
+ experiment_agent   |         3 | complete | deterministic    |           |        3880 |         | 2026-11-23 04:08:09.540797+00 | 2026-11-23 04:08:13.421685+00
+ reflection_agent   |         3 | complete | deterministic    |           |           0 | revised | 2026-11-23 04:08:13.422966+00 | 2026-11-23 04:08:13.423597+00
+(15 rows)
+
+
+--- stderr ---
+
+--- returncode: 0 ---</pre><h3>lab3/evidence/A/20_A05_recommendations_db.txt</h3><pre>$ psql -c &quot;SELECT iteration, stage, algorithm_name, library, adversarial_verdict, superseded, round(confidence::numeric,3) FROM recommendations WHERE project_id = &#x27;0428e887-e7d8-4252-81ec-7b0a21295a31&#x27; ORDER BY iteration, stage;&quot;
+--- stdout ---
+ iteration |  stage  |   algorithm_name    |   library    | adversarial_verdict | superseded | round 
+-----------+---------+---------------------+--------------+---------------------+------------+-------
+         1 | initial | Decision Tree       | scikit-learn | PASS                | t          | 0.713
+         2 | initial | Logistic Regression | scikit-learn | REJECT              | t          | 0.555
+         3 | final   | Logistic Regression | scikit-learn | REJECT              | f          | 0.807
+         3 | initial | Decision Tree       | scikit-learn | REJECT              | f          | 0.600
+(4 rows)
+
+
+--- stderr ---
+
+--- returncode: 0 ---</pre>
+</body></html>

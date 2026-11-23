@@ -1,0 +1,46 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>TC-01</title>
+<style>
+body { font-family: -apple-system, Segoe UI, sans-serif; margin: 24px; background: #fff; color: #111; }
+h1 { font-size: 18px; margin-bottom: 4px; }
+h2 { font-size: 13px; color: #555; font-weight: normal; margin-top: 0; }
+h3 { font-size: 13px; color: #333; margin: 20px 0 4px; }
+pre { background: #f6f6f6; border: 1px solid #ddd; padding: 10px; font-size: 12px;
+       white-space: pre-wrap; word-break: break-word; }
+.meta { font-size: 12px; color: #666; margin-bottom: 16px; }
+</style></head>
+<body>
+<h1>Captured raw output - not edited</h1>
+<h2>Test TC-01: Status timeline and duration (breast_cancer.csv)</h2>
+<div class="meta">Captured: 2026-11-23 04:13:05 UTC | Baseline commit: 21ab184</div>
+<h3>lab3/evidence/TC-01/13_status_timeline.json</h3><pre>[
+  {
+    &quot;observed_at&quot;: &quot;2026-11-23T04:12:14.368667+00:00&quot;,
+    &quot;status&quot;: &quot;analyzing&quot;,
+    &quot;status_detail&quot;: &quot;Starting multi-agent analysis.&quot;,
+    &quot;progress&quot;: 0.0
+  },
+  {
+    &quot;observed_at&quot;: &quot;2026-11-23T04:12:17.374872+00:00&quot;,
+    &quot;status&quot;: &quot;experimenting&quot;,
+    &quot;status_detail&quot;: &quot;Iteration 1: Experiment Agent training candidate models&quot;,
+    &quot;progress&quot;: 0.7143
+  },
+  {
+    &quot;observed_at&quot;: &quot;2026-11-23T04:12:20.403921+00:00&quot;,
+    &quot;status&quot;: &quot;experimenting&quot;,
+    &quot;status_detail&quot;: &quot;Iteration 3: Experiment Agent training candidate models&quot;,
+    &quot;progress&quot;: 0.4286
+  },
+  {
+    &quot;observed_at&quot;: &quot;2026-11-23T04:12:26.430672+00:00&quot;,
+    &quot;status&quot;: &quot;complete&quot;,
+    &quot;status_detail&quot;: &quot;Final recommendation: Logistic Regression (81% confidence)&quot;,
+    &quot;progress&quot;: 0.7143
+  }
+]</pre><h3>lab3/evidence/TC-01/17_duration.json</h3><pre>{
+  &quot;start_time&quot;: &quot;2026-11-23T04:12:14.357009+00:00&quot;,
+  &quot;end_time&quot;: &quot;2026-11-23T04:12:26.440121+00:00&quot;,
+  &quot;duration_seconds&quot;: 12.07401525000023
+}</pre>
+</body></html>

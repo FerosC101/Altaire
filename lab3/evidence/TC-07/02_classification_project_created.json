@@ -1,0 +1,17 @@
+{
+  "id": "53f31c5f-9c90-464e-a1ac-7fa907587140",
+  "name": "LA3-TC07 classification leakage",
+  "description": "",
+  "status": "created",
+  "status_detail": "Awaiting dataset upload.",
+  "detected_task": null,
+  "task_confidence": null,
+  "current_iteration": 0,
+  "is_demo": false,
+  "created_at": "2026-11-23T04:22:23.970400Z",
+  "updated_at": "2026-11-23T04:22:23.970403Z",
+  "dataset": null,
+  "experiment_count": 0,
+  "agent_run_count": 0,
+  "recommendation": null
+}

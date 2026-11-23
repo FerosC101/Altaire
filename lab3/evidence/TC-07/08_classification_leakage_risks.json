@@ -1,0 +1,9 @@
+[
+  {
+    "value": 1.0,
+    "reason": "'diagnosis_code' is almost perfectly associated with the target (correlation_ratio_eta=1.0). This usually means the feature is a copy or a post-outcome derivative of the label.",
+    "feature": "diagnosis_code",
+    "severity": "high",
+    "statistic": "correlation_ratio_eta"
+  }
+]

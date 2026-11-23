@@ -1,0 +1,31 @@
+{
+  "client": "clientTC04",
+  "method": "POST",
+  "url": "http://localhost:8000/api/projects",
+  "request_json": {
+    "name": "LA3-TC04 slow",
+    "description": ""
+  },
+  "request_form_fields": null,
+  "request_file_field": null,
+  "started_at": "2026-11-23T04:17:36.201016+00:00",
+  "finished_at": "2026-11-23T04:17:36.210955+00:00",
+  "status_code": 201,
+  "response_json": {
+    "id": "80b8f19f-4e21-49d5-b836-84d96074331f",
+    "name": "LA3-TC04 slow",
+    "description": "",
+    "status": "created",
+    "status_detail": "Awaiting dataset upload.",
+    "detected_task": null,
+    "task_confidence": null,
+    "current_iteration": 0,
+    "is_demo": false,
+    "created_at": "2026-11-23T04:17:36.203204Z",
+    "updated_at": "2026-11-23T04:17:36.203209Z",
+    "dataset": null,
+    "experiment_count": 0,
+    "agent_run_count": 0,
+    "recommendation": null
+  }
+}

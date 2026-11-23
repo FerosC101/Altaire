@@ -1,0 +1,17 @@
+              List of relations
+ Schema |        Name        | Type  | Owner  
+--------+--------------------+-------+--------
+ public | agent_runs         | table | altair
+ public | agents             | table | altair
+ public | dataset_profiles   | table | altair
+ public | datasets           | table | altair
+ public | experiment_metrics | table | altair
+ public | experiment_models  | table | altair
+ public | experiments        | table | altair
+ public | projects           | table | altair
+ public | recommendations    | table | altair
+ public | reflection_runs    | table | altair
+ public | reports            | table | altair
+ public | users              | table | altair
+(12 rows)
+

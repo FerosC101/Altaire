@@ -1,0 +1,16 @@
+{
+  "id": "394cce08-4a16-4bda-b939-dd55d5d94de4",
+  "project_id": "80b8f19f-4e21-49d5-b836-84d96074331f",
+  "name": "breast_cancer.csv",
+  "original_filename": "breast_cancer.csv",
+  "size_bytes": 124869,
+  "file_format": "csv",
+  "n_rows": null,
+  "n_columns": null,
+  "target_column": "diagnosis",
+  "target_source": "user",
+  "profiling_status": "pending",
+  "profiling_error": null,
+  "created_at": "2026-11-23T04:17:36.214514+00:00",
+  "auto_analyze": false
+}

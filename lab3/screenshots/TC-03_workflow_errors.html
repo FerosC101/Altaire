@@ -1,0 +1,81 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>TC-03</title>
+<style>
+body { font-family: -apple-system, Segoe UI, sans-serif; margin: 24px; background: #fff; color: #111; }
+h1 { font-size: 18px; margin-bottom: 4px; }
+h2 { font-size: 13px; color: #555; font-weight: normal; margin-top: 0; }
+h3 { font-size: 13px; color: #333; margin: 20px 0 4px; }
+pre { background: #f6f6f6; border: 1px solid #ddd; padding: 10px; font-size: 12px;
+       white-space: pre-wrap; word-break: break-word; }
+.meta { font-size: 12px; color: #666; margin-bottom: 16px; }
+</style></head>
+<body>
+<h1>Captured raw output - not edited</h1>
+<h2>Test TC-03: Invalid workflow: no dataset / bad target column</h2>
+<div class="meta">Captured: 2026-11-23 04:13:55 UTC | Baseline commit: 21ab184</div>
+<h3>lab3/evidence/TC-03/03_post_start.json</h3><pre>{
+  &quot;client&quot;: &quot;clientTC03&quot;,
+  &quot;method&quot;: &quot;POST&quot;,
+  &quot;url&quot;: &quot;http://localhost:8000/api/analysis/baf375da-1c73-4c53-9bf1-0b58897ee1f8/start&quot;,
+  &quot;request_json&quot;: {
+    &quot;force&quot;: false
+  },
+  &quot;request_form_fields&quot;: null,
+  &quot;request_file_field&quot;: null,
+  &quot;started_at&quot;: &quot;2026-11-23T04:13:36.288903+00:00&quot;,
+  &quot;finished_at&quot;: &quot;2026-11-23T04:13:36.290864+00:00&quot;,
+  &quot;status_code&quot;: 409,
+  &quot;response_json&quot;: {
+    &quot;detail&quot;: {
+      &quot;code&quot;: &quot;workflow_state&quot;,
+      &quot;message&quot;: &quot;This project has no dataset.&quot;,
+      &quot;remedy&quot;: &quot;Upload a CSV dataset before starting the analysis.&quot;,
+      &quot;details&quot;: {}
+    }
+  }
+}</pre><h3>lab3/evidence/TC-03/12_TC03b_patch_bad_target.json</h3><pre>{
+  &quot;status_code&quot;: 404,
+  &quot;body&quot;: {
+    &quot;detail&quot;: {
+      &quot;code&quot;: &quot;not_found&quot;,
+      &quot;message&quot;: &quot;&#x27;no_such_column&#x27; is not a column in this dataset.&quot;,
+      &quot;remedy&quot;: &quot;Choose one of: mean radius, mean texture, mean perimeter, mean area, mean smoothness, mean compactness, mean concavity, mean concave points, mean symmetry, mean fractal dimension, radius error, texture error&quot;,
+      &quot;details&quot;: {
+        &quot;columns&quot;: [
+          &quot;mean radius&quot;,
+          &quot;mean texture&quot;,
+          &quot;mean perimeter&quot;,
+          &quot;mean area&quot;,
+          &quot;mean smoothness&quot;,
+          &quot;mean compactness&quot;,
+          &quot;mean concavity&quot;,
+          &quot;mean concave points&quot;,
+          &quot;mean symmetry&quot;,
+          &quot;mean fractal dimension&quot;,
+          &quot;radius error&quot;,
+          &quot;texture error&quot;,
+          &quot;perimeter error&quot;,
+          &quot;area error&quot;,
+          &quot;smoothness error&quot;,
+          &quot;compactness error&quot;,
+          &quot;concavity error&quot;,
+          &quot;concave points error&quot;,
+          &quot;symmetry error&quot;,
+          &quot;fractal dimension error&quot;,
+          &quot;worst radius&quot;,
+          &quot;worst texture&quot;,
+          &quot;worst perimeter&quot;,
+          &quot;worst area&quot;,
+          &quot;worst smoothness&quot;,
+          &quot;worst compactness&quot;,
+          &quot;worst concavity&quot;,
+          &quot;worst concave points&quot;,
+          &quot;worst symmetry&quot;,
+          &quot;worst fractal dimension&quot;,
+          &quot;diagnosis&quot;
+        ]
+      }
+    }
+  }
+}</pre>
+</body></html>

@@ -1,0 +1,13 @@
+$ psql -c "SELECT agent_key, iteration, status, output->>'verdict' AS verdict, started_at, finished_at FROM agent_runs WHERE project_id = '5998ecf5-3006-4093-a23f-10db531ac187' AND agent_key = 'skeptic_agent' ORDER BY started_at;"
+--- stdout ---
+   agent_key   | iteration |  status  | verdict |          started_at           |          finished_at          
+---------------+-----------+----------+---------+-------------------------------+-------------------------------
+ skeptic_agent |         1 | complete | REJECT  | 2026-11-23 04:23:14.687752+00 | 2026-11-23 04:23:14.688751+00
+ skeptic_agent |         2 | complete | REJECT  | 2026-11-23 04:23:14.702262+00 | 2026-11-23 04:23:14.702957+00
+ skeptic_agent |         3 | complete | REJECT  | 2026-11-23 04:23:14.713248+00 | 2026-11-23 04:23:14.713863+00
+(3 rows)
+
+
+--- stderr ---
+
+--- returncode: 0 ---

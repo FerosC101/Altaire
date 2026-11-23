@@ -1,0 +1,10 @@
+{
+  "request_time": "2026-11-23T04:08:05.562457+00:00",
+  "response_time": "2026-11-23T04:08:05.572136+00:00",
+  "status_code": 202,
+  "body": {
+    "started": true,
+    "status": "analyzing",
+    "message": "Multi-agent analysis started."
+  }
+}

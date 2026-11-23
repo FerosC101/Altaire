@@ -1,0 +1,1121 @@
+{
+  "id": "1729d0cc-5382-4269-8060-c67b422bb527",
+  "project_id": "5998ecf5-3006-4093-a23f-10db531ac187",
+  "name": "regression_leak.csv",
+  "original_filename": "regression_leak.csv",
+  "size_bytes": 98089,
+  "file_format": "csv",
+  "n_rows": 1000,
+  "n_columns": 5,
+  "target_column": "outcome",
+  "target_source": "user",
+  "profiling_status": "profiled",
+  "profiling_error": null,
+  "created_at": "2026-11-23T04:23:12.613177+00:00",
+  "summary": {
+    "rows": 1000,
+    "columns": 5,
+    "numerical_features": 5,
+    "categorical_features": 0,
+    "datetime_features": 0,
+    "text_features": 0,
+    "missing_ratio": 0.0,
+    "duplicate_rows": 0,
+    "detected_task": "regression",
+    "task_confidence": 0.95,
+    "task_reason": "Target is continuous numeric with 1,000 distinct values (100.0% of rows are unique).",
+    "imbalance_ratio": null
+  },
+  "profile": {
+    "rows": 1000,
+    "task": "regression",
+    "target": "outcome",
+    "sampled": false,
+    "features": 5,
+    "warnings": [
+      {
+        "code": "potential_leakage",
+        "feature": "leaky_copy",
+        "message": "'leaky_copy' is almost perfectly associated with the target (pearson_r=1.0). This usually means the feature is a copy or a post-outcome derivative of the label.",
+        "severity": "high"
+      },
+      {
+        "code": "potential_leakage",
+        "feature": "leaky_copy",
+        "message": "Column name 'leaky_copy' suggests a value derived after the outcome is known.",
+        "severity": "medium"
+      },
+      {
+        "code": "multicollinearity",
+        "message": "1 feature pair(s) with |r| >= 0.85. Linear model coefficients will be unstable; tree ensembles are unaffected.",
+        "severity": "low"
+      }
+    ],
+    "imbalance": null,
+    "n_classes": null,
+    "source_rows": 1000,
+    "target_kind": "numerical",
+    "task_reason": "Target is continuous numeric with 1,000 distinct values (100.0% of rows are unique).",
+    "target_stats": {
+      "stats": {
+        "q1": -0.6937217872126581,
+        "q3": 0.6878902557693999,
+        "max": 2.7053189884749234,
+        "min": -3.0817637303731678,
+        "std": 1.003317962018544,
+        "mean": 0.005598090722207461,
+        "skew": -0.034578032193779314,
+        "median": 0.02826591116886805,
+        "kurtosis": -0.050294096384801056,
+        "zeros_ratio": 0.0,
+        "negative_ratio": 0.487
+      },
+      "outliers": {
+        "count": 4,
+        "ratio": 0.004,
+        "method": "iqr_1.5",
+        "lower_bound": -2.7661398516857454,
+        "upper_bound": 2.760308320242487,
+        "z_score_gt_3": 1
+      },
+      "histogram": [
+        {
+          "count": 3,
+          "bin_end": -2.8888609730782315,
+          "bin_start": -3.0817637303731678
+        },
+        {
+          "count": 2,
+          "bin_end": -2.695958215783295,
+          "bin_start": -2.8888609730782315
+        },
+        {
+          "count": 6,
+          "bin_end": -2.5030554584883586,
+          "bin_start": -2.695958215783295
+        },
+        {
+          "count": 2,
+          "bin_end": -2.3101527011934224,
+          "bin_start": -2.5030554584883586
+        },
+        {
+          "count": 4,
+          "bin_end": -2.1172499438984858,
+          "bin_start": -2.3101527011934224
+        },
+        {
+          "count": 9,
+          "bin_end": -1.9243471866035495,
+          "bin_start": -2.1172499438984858
+        },
+        {
+          "count": 19,
+          "bin_end": -1.7314444293086133,
+          "bin_start": -1.9243471866035495
+        },
+        {
+          "count": 17,
+          "bin_end": -1.5385416720136769,
+          "bin_start": -1.7314444293086133
+        },
+        {
+          "count": 25,
+          "bin_end": -1.3456389147187404,
+          "bin_start": -1.5385416720136769
+        },
+        {
+          "count": 23,
+          "bin_end": -1.1527361574238042,
+          "bin_start": -1.3456389147187404
+        },
+        {
+          "count": 49,
+          "bin_end": -0.959833400128868,
+          "bin_start": -1.1527361574238042
+        },
+        {
+          "count": 68,
+          "bin_end": -0.7669306428339313,
+          "bin_start": -0.959833400128868
+        },
+        {
+          "count": 59,
+          "bin_end": -0.5740278855389951,
+          "bin_start": -0.7669306428339313
+        },
+        {
+          "count": 74,
+          "bin_end": -0.38112512824405886,
+          "bin_start": -0.5740278855389951
+        },
+        {
+          "count": 64,
+          "bin_end": -0.1882223709491222,
+          "bin_start": -0.38112512824405886
+        },
+        {
+          "count": 66,
+          "bin_end": 0.004680386345814025,
+          "bin_start": -0.1882223709491222
+        },
+        {
+          "count": 88,
+          "bin_end": 0.19758314364075025,
+          "bin_start": 0.004680386345814025
+        },
+        {
+          "count": 67,
+          "bin_end": 0.3904859009356869,
+          "bin_start": 0.19758314364075025
+        },
+        {
+          "count": 70,
+          "bin_end": 0.5833886582306231,
+          "bin_start": 0.3904859009356869
+        },
+        {
+          "count": 61,
+          "bin_end": 0.7762914155255594,
+          "bin_start": 0.5833886582306231
+        },
+        {
+          "count": 63,
+          "bin_end": 0.9691941728204956,
+          "bin_start": 0.7762914155255594
+        },
+        {
+          "count": 33,
+          "bin_end": 1.1620969301154318,
+          "bin_start": 0.9691941728204956
+        },
+        {
+          "count": 38,
+          "bin_end": 1.354999687410369,
+          "bin_start": 1.1620969301154318
+        },
+        {
+          "count": 27,
+          "bin_end": 1.5479024447053051,
+          "bin_start": 1.354999687410369
+        },
+        {
+          "count": 16,
+          "bin_end": 1.7408052020002414,
+          "bin_start": 1.5479024447053051
+        },
+        {
+          "count": 17,
+          "bin_end": 1.9337079592951776,
+          "bin_start": 1.7408052020002414
+        },
+        {
+          "count": 16,
+          "bin_end": 2.126610716590114,
+          "bin_start": 1.9337079592951776
+        },
+        {
+          "count": 3,
+          "bin_end": 2.31951347388505,
+          "bin_start": 2.126610716590114
+        },
+        {
+          "count": 4,
+          "bin_end": 2.512416231179987,
+          "bin_start": 2.31951347388505
+        },
+        {
+          "count": 7,
+          "bin_end": 2.7053189884749234,
+          "bin_start": 2.512416231179987
+        }
+      ]
+    },
+    "leakage_risks": [
+      {
+        "value": 1.0,
+        "reason": "'leaky_copy' is almost perfectly associated with the target (pearson_r=1.0). This usually means the feature is a copy or a post-outcome derivative of the label.",
+        "feature": "leaky_copy",
+        "severity": "high",
+        "statistic": "pearson_r"
+      },
+      {
+        "value": null,
+        "reason": "Column name 'leaky_copy' suggests a value derived after the outcome is known.",
+        "feature": "leaky_copy",
+        "severity": "medium",
+        "statistic": "name_heuristic"
+      }
+    ],
+    "missing_cells": 0,
+    "missing_ratio": 0.0,
+    "target_source": "user",
+    "text_features": 0,
+    "dimensionality": "normal",
+    "duplicate_rows": 0,
+    "task_supported": true,
+    "top_predictors": [
+      "leaky_copy",
+      "noise_1",
+      "noise_3",
+      "noise_2"
+    ],
+    "duplicate_ratio": 0.0,
+    "profile_version": "1.0",
+    "task_confidence": 0.95,
+    "usable_features": [
+      "noise_1",
+      "noise_2",
+      "noise_3",
+      "leaky_copy"
+    ],
+    "id_like_features": [],
+    "target_detection": null,
+    "constant_features": [],
+    "datetime_features": 0,
+    "profiling_seconds": 0.007,
+    "class_distribution": [],
+    "numerical_features": 5,
+    "samples_per_feature": 250.0,
+    "categorical_features": 0,
+    "columns_with_missing": 0,
+    "strong_feature_pairs": [
+      {
+        "a": "leaky_copy",
+        "b": "outcome",
+        "correlation": 1.0
+      }
+    ],
+    "target_missing_ratio": 0.0,
+    "target_relationships": [
+      {
+        "value": 1.0,
+        "feature": "leaky_copy",
+        "strength": 1.0,
+        "statistic": "pearson_r"
+      },
+      {
+        "value": 0.0758,
+        "feature": "noise_1",
+        "strength": 0.0758,
+        "statistic": "pearson_r"
+      },
+      {
+        "value": -0.0435,
+        "feature": "noise_3",
+        "strength": 0.0435,
+        "statistic": "pearson_r"
+      },
+      {
+        "value": 0.036,
+        "feature": "noise_2",
+        "strength": 0.036,
+        "statistic": "pearson_r"
+      }
+    ],
+    "usable_feature_count": 4,
+    "high_cardinality_features": []
+  },
+  "columns": [
+    {
+      "kind": "numerical",
+      "name": "noise_1",
+      "dtype": "float64",
+      "notes": [],
+      "stats": {
+        "q1": -0.633972300790388,
+        "q3": 0.708548155706651,
+        "max": 3.5845051330474154,
+        "min": -3.3156880536282483,
+        "std": 1.0006181342715679,
+        "mean": 0.03349139192016762,
+        "skew": -0.10081704255466635,
+        "median": 0.04935672099658043,
+        "kurtosis": -0.0746572138431565,
+        "zeros_ratio": 0.0,
+        "negative_ratio": 0.483
+      },
+      "unique": 1000,
+      "missing": 0,
+      "outliers": {
+        "count": 5,
+        "ratio": 0.005,
+        "method": "iqr_1.5",
+        "lower_bound": -2.6477529855359467,
+        "upper_bound": 2.7223288404522097,
+        "z_score_gt_3": 4
+      },
+      "histogram": [
+        {
+          "count": 3,
+          "bin_end": -2.970678394294465,
+          "bin_start": -3.3156880536282483
+        },
+        {
+          "count": 0,
+          "bin_end": -2.6256687349606818,
+          "bin_start": -2.970678394294465
+        },
+        {
+          "count": 8,
+          "bin_end": -2.280659075626899,
+          "bin_start": -2.6256687349606818
+        },
+        {
+          "count": 14,
+          "bin_end": -1.9356494162931157,
+          "bin_start": -2.280659075626899
+        },
+        {
+          "count": 32,
+          "bin_end": -1.5906397569593325,
+          "bin_start": -1.9356494162931157
+        },
+        {
+          "count": 48,
+          "bin_end": -1.2456300976255497,
+          "bin_start": -1.5906397569593325
+        },
+        {
+          "count": 70,
+          "bin_end": -0.9006204382917664,
+          "bin_start": -1.2456300976255497
+        },
+        {
+          "count": 103,
+          "bin_end": -0.5556107789579832,
+          "bin_start": -0.9006204382917664
+        },
+        {
+          "count": 127,
+          "bin_end": -0.21060111962419992,
+          "bin_start": -0.5556107789579832
+        },
+        {
+          "count": 124,
+          "bin_end": 0.13440853970958333,
+          "bin_start": -0.21060111962419992
+        },
+        {
+          "count": 145,
+          "bin_end": 0.47941819904336613,
+          "bin_start": 0.13440853970958333
+        },
+        {
+          "count": 108,
+          "bin_end": 0.8244278583771489,
+          "bin_start": 0.47941819904336613
+        },
+        {
+          "count": 83,
+          "bin_end": 1.1694375177109322,
+          "bin_start": 0.8244278583771489
+        },
+        {
+          "count": 61,
+          "bin_end": 1.5144471770447154,
+          "bin_start": 1.1694375177109322
+        },
+        {
+          "count": 47,
+          "bin_end": 1.8594568363784987,
+          "bin_start": 1.5144471770447154
+        },
+        {
+          "count": 19,
+          "bin_end": 2.204466495712282,
+          "bin_start": 1.8594568363784987
+        },
+        {
+          "count": 6,
+          "bin_end": 2.549476155046065,
+          "bin_start": 2.204466495712282
+        },
+        {
+          "count": 1,
+          "bin_end": 2.8944858143798484,
+          "bin_start": 2.549476155046065
+        },
+        {
+          "count": 0,
+          "bin_end": 3.2394954737136317,
+          "bin_start": 2.8944858143798484
+        },
+        {
+          "count": 1,
+          "bin_end": 3.5845051330474154,
+          "bin_start": 3.2394954737136317
+        }
+      ],
+      "is_id_like": false,
+      "top_values": [],
+      "is_constant": false,
+      "missing_ratio": 0.0,
+      "sample_values": [
+        "1.3507170445539127",
+        "0.0034383254289645743",
+        "'-0.636202811732289",
+        "1.1094422440062937",
+        "'-1.4324369347880794"
+      ],
+      "is_near_constant": false,
+      "cardinality_ratio": 1.0,
+      "dominant_value_ratio": 0.001
+    },
+    {
+      "kind": "numerical",
+      "name": "noise_2",
+      "dtype": "float64",
+      "notes": [],
+      "stats": {
+        "q1": -0.746209168484468,
+        "q3": 0.7103157589250351,
+        "max": 3.344093489057625,
+        "min": -2.82564258507173,
+        "std": 1.031056059474911,
+        "mean": -0.008197725504754956,
+        "skew": 0.08111477438028684,
+        "median": 0.02607446348669222,
+        "kurtosis": -0.20664173210346037,
+        "zeros_ratio": 0.0,
+        "negative_ratio": 0.497
+      },
+      "unique": 1000,
+      "missing": 0,
+      "outliers": {
+        "count": 4,
+        "ratio": 0.004,
+        "method": "iqr_1.5",
+        "lower_bound": -2.930996559598723,
+        "upper_bound": 2.89510315003929,
+        "z_score_gt_3": 4
+      },
+      "histogram": [
+        {
+          "count": 5,
+          "bin_end": -2.517155781365262,
+          "bin_start": -2.82564258507173
+        },
+        {
+          "count": 9,
+          "bin_end": -2.208668977658794,
+          "bin_start": -2.517155781365262
+        },
+        {
+          "count": 11,
+          "bin_end": -1.9001821739523268,
+          "bin_start": -2.208668977658794
+        },
+        {
+          "count": 32,
+          "bin_end": -1.591695370245859,
+          "bin_start": -1.9001821739523268
+        },
+        {
+          "count": 56,
+          "bin_end": -1.283208566539391,
+          "bin_start": -1.591695370245859
+        },
+        {
+          "count": 81,
+          "bin_end": -0.9747217628329234,
+          "bin_start": -1.283208566539391
+        },
+        {
+          "count": 79,
+          "bin_end": -0.6662349591264558,
+          "bin_start": -0.9747217628329234
+        },
+        {
+          "count": 108,
+          "bin_end": -0.35774815541998795,
+          "bin_start": -0.6662349591264558
+        },
+        {
+          "count": 103,
+          "bin_end": -0.049261351713520085,
+          "bin_start": -0.35774815541998795
+        },
+        {
+          "count": 113,
+          "bin_end": 0.2592254519929478,
+          "bin_start": -0.049261351713520085
+        },
+        {
+          "count": 108,
+          "bin_end": 0.5677122556994152,
+          "bin_start": 0.2592254519929478
+        },
+        {
+          "count": 93,
+          "bin_end": 0.876199059405883,
+          "bin_start": 0.5677122556994152
+        },
+        {
+          "count": 67,
+          "bin_end": 1.1846858631123505,
+          "bin_start": 0.876199059405883
+        },
+        {
+          "count": 67,
+          "bin_end": 1.4931726668188183,
+          "bin_start": 1.1846858631123505
+        },
+        {
+          "count": 32,
+          "bin_end": 1.8016594705252862,
+          "bin_start": 1.4931726668188183
+        },
+        {
+          "count": 17,
+          "bin_end": 2.110146274231754,
+          "bin_start": 1.8016594705252862
+        },
+        {
+          "count": 11,
+          "bin_end": 2.418633077938222,
+          "bin_start": 2.110146274231754
+        },
+        {
+          "count": 3,
+          "bin_end": 2.7271198816446898,
+          "bin_start": 2.418633077938222
+        },
+        {
+          "count": 1,
+          "bin_end": 3.0356066853511576,
+          "bin_start": 2.7271198816446898
+        },
+        {
+          "count": 4,
+          "bin_end": 3.344093489057625,
+          "bin_start": 3.0356066853511576
+        }
+      ],
+      "is_id_like": false,
+      "top_values": [],
+      "is_constant": false,
+      "missing_ratio": 0.0,
+      "sample_values": [
+        "'-0.186169535214002",
+        "0.141069742532669",
+        "'-0.5080769578427765",
+        "0.07064010738799865",
+        "0.22304159560741002"
+      ],
+      "is_near_constant": false,
+      "cardinality_ratio": 1.0,
+      "dominant_value_ratio": 0.001
+    },
+    {
+      "kind": "numerical",
+      "name": "noise_3",
+      "dtype": "float64",
+      "notes": [],
+      "stats": {
+        "q1": -0.7169685222692286,
+        "q3": 0.7072034991843023,
+        "max": 2.691457810330458,
+        "min": -3.146220220322205,
+        "std": 1.0138237886218093,
+        "mean": -0.005648323693945862,
+        "skew": -0.05467246545909557,
+        "median": -0.024269276869603066,
+        "kurtosis": -0.3276259139630058,
+        "zeros_ratio": 0.0,
+        "negative_ratio": 0.508
+      },
+      "unique": 1000,
+      "missing": 0,
+      "outliers": {
+        "count": 1,
+        "ratio": 0.001,
+        "method": "iqr_1.5",
+        "lower_bound": -2.8532265544495248,
+        "upper_bound": 2.8434615313645986,
+        "z_score_gt_3": 1
+      },
+      "histogram": [
+        {
+          "count": 1,
+          "bin_end": -2.8543363187895716,
+          "bin_start": -3.146220220322205
+        },
+        {
+          "count": 5,
+          "bin_end": -2.5624524172569387,
+          "bin_start": -2.8543363187895716
+        },
+        {
+          "count": 5,
+          "bin_end": -2.2705685157243054,
+          "bin_start": -2.5624524172569387
+        },
+        {
+          "count": 14,
+          "bin_end": -1.9786846141916723,
+          "bin_start": -2.2705685157243054
+        },
+        {
+          "count": 21,
+          "bin_end": -1.6868007126590392,
+          "bin_start": -1.9786846141916723
+        },
+        {
+          "count": 47,
+          "bin_end": -1.3949168111264059,
+          "bin_start": -1.6868007126590392
+        },
+        {
+          "count": 55,
+          "bin_end": -1.103032909593773,
+          "bin_start": -1.3949168111264059
+        },
+        {
+          "count": 79,
+          "bin_end": -0.8111490080611397,
+          "bin_start": -1.103032909593773
+        },
+        {
+          "count": 85,
+          "bin_end": -0.5192651065285063,
+          "bin_start": -0.8111490080611397
+        },
+        {
+          "count": 98,
+          "bin_end": -0.22738120499587344,
+          "bin_start": -0.5192651065285063
+        },
+        {
+          "count": 120,
+          "bin_end": 0.06450269653675988,
+          "bin_start": -0.22738120499587344
+        },
+        {
+          "count": 90,
+          "bin_end": 0.3563865980693932,
+          "bin_start": 0.06450269653675988
+        },
+        {
+          "count": 109,
+          "bin_end": 0.6482704996020261,
+          "bin_start": 0.3563865980693932
+        },
+        {
+          "count": 87,
+          "bin_end": 0.940154401134659,
+          "bin_start": 0.6482704996020261
+        },
+        {
+          "count": 72,
+          "bin_end": 1.2320383026672928,
+          "bin_start": 0.940154401134659
+        },
+        {
+          "count": 50,
+          "bin_end": 1.5239222041999256,
+          "bin_start": 1.2320383026672928
+        },
+        {
+          "count": 23,
+          "bin_end": 1.8158061057325585,
+          "bin_start": 1.5239222041999256
+        },
+        {
+          "count": 24,
+          "bin_end": 2.1076900072651923,
+          "bin_start": 1.8158061057325585
+        },
+        {
+          "count": 12,
+          "bin_end": 2.399573908797825,
+          "bin_start": 2.1076900072651923
+        },
+        {
+          "count": 3,
+          "bin_end": 2.691457810330458,
+          "bin_start": 2.399573908797825
+        }
+      ],
+      "is_id_like": false,
+      "top_values": [],
+      "is_constant": false,
+      "missing_ratio": 0.0,
+      "sample_values": [
+        "'-2.6382767600463812",
+        "'-0.07568809727189182",
+        "'-0.2686493275504942",
+        "'-1.1678120885572454",
+        "'-1.6826463870812094"
+      ],
+      "is_near_constant": false,
+      "cardinality_ratio": 1.0,
+      "dominant_value_ratio": 0.001
+    },
+    {
+      "kind": "numerical",
+      "name": "leaky_copy",
+      "dtype": "float64",
+      "notes": [
+        "Name suggests a post-outcome or derived field; inspect for leakage."
+      ],
+      "stats": {
+        "q1": -0.6937911593913794,
+        "q3": 0.6879590447949768,
+        "max": 2.705589520373771,
+        "min": -3.0820719067462052,
+        "std": 1.003418293814746,
+        "mean": 0.005598650531279678,
+        "skew": -0.03457803219377922,
+        "median": 0.028268737759984935,
+        "kurtosis": -0.050294096384801514,
+        "zeros_ratio": 0.0,
+        "negative_ratio": 0.487
+      },
+      "unique": 1000,
+      "missing": 0,
+      "outliers": {
+        "count": 4,
+        "ratio": 0.004,
+        "method": "iqr_1.5",
+        "lower_bound": -2.7664164656709134,
+        "upper_bound": 2.760584351074511,
+        "z_score_gt_3": 1
+      },
+      "histogram": [
+        {
+          "count": 4,
+          "bin_end": -2.7926888353902064,
+          "bin_start": -3.0820719067462052
+        },
+        {
+          "count": 7,
+          "bin_end": -2.5033057640342076,
+          "bin_start": -2.7926888353902064
+        },
+        {
+          "count": 4,
+          "bin_end": -2.2139226926782087,
+          "bin_start": -2.5033057640342076
+        },
+        {
+          "count": 11,
+          "bin_end": -1.92453962132221,
+          "bin_start": -2.2139226926782087
+        },
+        {
+          "count": 28,
+          "bin_end": -1.635156549966211,
+          "bin_start": -1.92453962132221
+        },
+        {
+          "count": 33,
+          "bin_end": -1.3457734786102122,
+          "bin_start": -1.635156549966211
+        },
+        {
+          "count": 46,
+          "bin_end": -1.0563904072542134,
+          "bin_start": -1.3457734786102122
+        },
+        {
+          "count": 94,
+          "bin_end": -0.7670073358982146,
+          "bin_start": -1.0563904072542134
+        },
+        {
+          "count": 97,
+          "bin_end": -0.47762426454221574,
+          "bin_start": -0.7670073358982146
+        },
+        {
+          "count": 100,
+          "bin_end": -0.1882411931862169,
+          "bin_start": -0.47762426454221574
+        },
+        {
+          "count": 110,
+          "bin_end": 0.10114187816978193,
+          "bin_start": -0.1882411931862169
+        },
+        {
+          "count": 111,
+          "bin_end": 0.39052494952578076,
+          "bin_start": 0.10114187816978193
+        },
+        {
+          "count": 100,
+          "bin_end": 0.6799080208817796,
+          "bin_start": 0.39052494952578076
+        },
+        {
+          "count": 94,
+          "bin_end": 0.9692910922377784,
+          "bin_start": 0.6799080208817796
+        },
+        {
+          "count": 62,
+          "bin_end": 1.2586741635937768,
+          "bin_start": 0.9692910922377784
+        },
+        {
+          "count": 36,
+          "bin_end": 1.548057234949776,
+          "bin_start": 1.2586741635937768
+        },
+        {
+          "count": 25,
+          "bin_end": 1.8374403063057754,
+          "bin_start": 1.548057234949776
+        },
+        {
+          "count": 24,
+          "bin_end": 2.1268233776617738,
+          "bin_start": 1.8374403063057754
+        },
+        {
+          "count": 5,
+          "bin_end": 2.416206449017772,
+          "bin_start": 2.1268233776617738
+        },
+        {
+          "count": 9,
+          "bin_end": 2.705589520373771,
+          "bin_start": 2.416206449017772
+        }
+      ],
+      "is_id_like": false,
+      "top_values": [],
+      "is_constant": false,
+      "missing_ratio": 0.0,
+      "sample_values": [
+        "'-0.8029172196764749",
+        "0.24287419206970998",
+        "'-1.6565110615849372",
+        "0.6561704880444217",
+        "1.1435673679943585"
+      ],
+      "is_near_constant": false,
+      "cardinality_ratio": 1.0,
+      "dominant_value_ratio": 0.001
+    },
+    {
+      "kind": "numerical",
+      "name": "outcome",
+      "dtype": "float64",
+      "notes": [],
+      "stats": {
+        "q1": -0.6937217872126581,
+        "q3": 0.6878902557693999,
+        "max": 2.7053189884749234,
+        "min": -3.0817637303731678,
+        "std": 1.003317962018544,
+        "mean": 0.005598090722207461,
+        "skew": -0.034578032193779314,
+        "median": 0.02826591116886805,
+        "kurtosis": -0.050294096384801056,
+        "zeros_ratio": 0.0,
+        "negative_ratio": 0.487
+      },
+      "unique": 1000,
+      "missing": 0,
+      "outliers": {
+        "count": 4,
+        "ratio": 0.004,
+        "method": "iqr_1.5",
+        "lower_bound": -2.7661398516857454,
+        "upper_bound": 2.760308320242487,
+        "z_score_gt_3": 1
+      },
+      "histogram": [
+        {
+          "count": 4,
+          "bin_end": -2.7924095944307634,
+          "bin_start": -3.0817637303731678
+        },
+        {
+          "count": 7,
+          "bin_end": -2.5030554584883586,
+          "bin_start": -2.7924095944307634
+        },
+        {
+          "count": 4,
+          "bin_end": -2.213701322545954,
+          "bin_start": -2.5030554584883586
+        },
+        {
+          "count": 11,
+          "bin_end": -1.9243471866035495,
+          "bin_start": -2.213701322545954
+        },
+        {
+          "count": 28,
+          "bin_end": -1.634993050661145,
+          "bin_start": -1.9243471866035495
+        },
+        {
+          "count": 33,
+          "bin_end": -1.3456389147187404,
+          "bin_start": -1.634993050661145
+        },
+        {
+          "count": 46,
+          "bin_end": -1.0562847787763356,
+          "bin_start": -1.3456389147187404
+        },
+        {
+          "count": 94,
+          "bin_end": -0.7669306428339313,
+          "bin_start": -1.0562847787763356
+        },
+        {
+          "count": 97,
+          "bin_end": -0.477576506891527,
+          "bin_start": -0.7669306428339313
+        },
+        {
+          "count": 100,
+          "bin_end": -0.1882223709491222,
+          "bin_start": -0.477576506891527
+        },
+        {
+          "count": 110,
+          "bin_end": 0.10113176499328258,
+          "bin_start": -0.1882223709491222
+        },
+        {
+          "count": 111,
+          "bin_end": 0.3904859009356869,
+          "bin_start": 0.10113176499328258
+        },
+        {
+          "count": 100,
+          "bin_end": 0.6798400368780912,
+          "bin_start": 0.3904859009356869
+        },
+        {
+          "count": 94,
+          "bin_end": 0.9691941728204965,
+          "bin_start": 0.6798400368780912
+        },
+        {
+          "count": 62,
+          "bin_end": 1.2585483087629008,
+          "bin_start": 0.9691941728204965
+        },
+        {
+          "count": 36,
+          "bin_end": 1.5479024447053051,
+          "bin_start": 1.2585483087629008
+        },
+        {
+          "count": 25,
+          "bin_end": 1.8372565806477095,
+          "bin_start": 1.5479024447053051
+        },
+        {
+          "count": 24,
+          "bin_end": 2.126610716590114,
+          "bin_start": 1.8372565806477095
+        },
+        {
+          "count": 5,
+          "bin_end": 2.415964852532519,
+          "bin_start": 2.126610716590114
+        },
+        {
+          "count": 9,
+          "bin_end": 2.7053189884749234,
+          "bin_start": 2.415964852532519
+        }
+      ],
+      "is_id_like": false,
+      "top_values": [],
+      "is_constant": false,
+      "missing_ratio": 0.0,
+      "sample_values": [
+        "'-0.8028369359828766",
+        "0.2428499070790021",
+        "'-1.656345427042233",
+        "0.656104877556666",
+        "1.1434530226920894"
+      ],
+      "is_near_constant": false,
+      "cardinality_ratio": 1.0,
+      "dominant_value_ratio": 0.001
+    }
+  ],
+  "correlations": {
+    "matrix": [
+      [
+        1.0,
+        0.026227951580677356,
+        -0.009321713820379067,
+        0.07577413601984946,
+        0.07577413601984952
+      ],
+      [
+        0.026227951580677356,
+        1.0,
+        -0.0017566575326564294,
+        0.03597076459848861,
+        0.035970764598488546
+      ],
+      [
+        -0.009321713820379067,
+        -0.0017566575326564294,
+        1.0,
+        -0.043466707200474415,
+        -0.04346670720047444
+      ],
+      [
+        0.07577413601984946,
+        0.03597076459848861,
+        -0.043466707200474415,
+        1.0,
+        0.9999999999999993
+      ],
+      [
+        0.07577413601984952,
+        0.035970764598488546,
+        -0.04346670720047444,
+        0.9999999999999993,
+        1.0
+      ]
+    ],
+    "columns": [
+      "noise_1",
+      "noise_2",
+      "noise_3",
+      "leaky_copy",
+      "outcome"
+    ],
+    "truncated": false,
+    "strong_pairs": [
+      {
+        "a": "leaky_copy",
+        "b": "outcome",
+        "correlation": 1.0
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "code": "potential_leakage",
+      "feature": "leaky_copy",
+      "message": "'leaky_copy' is almost perfectly associated with the target (pearson_r=1.0). This usually means the feature is a copy or a post-outcome derivative of the label.",
+      "severity": "high"
+    },
+    {
+      "code": "potential_leakage",
+      "feature": "leaky_copy",
+      "message": "Column name 'leaky_copy' suggests a value derived after the outcome is known.",
+      "severity": "medium"
+    },
+    {
+      "code": "multicollinearity",
+      "message": "1 feature pair(s) with |r| >= 0.85. Linear model coefficients will be unstable; tree ensembles are unaffected.",
+      "severity": "low"
+    }
+  ]
+}

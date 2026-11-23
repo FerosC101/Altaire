@@ -1,0 +1,61 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>TC-08</title>
+<style>
+body { font-family: -apple-system, Segoe UI, sans-serif; margin: 24px; background: #fff; color: #111; }
+h1 { font-size: 18px; margin-bottom: 4px; }
+h2 { font-size: 13px; color: #555; font-weight: normal; margin-top: 0; }
+h3 { font-size: 13px; color: #333; margin: 20px 0 4px; }
+pre { background: #f6f6f6; border: 1px solid #ddd; padding: 10px; font-size: 12px;
+       white-space: pre-wrap; word-break: break-word; }
+.meta { font-size: 12px; color: #666; margin-bottom: 16px; }
+</style></head>
+<body>
+<h1>Captured raw output - not edited</h1>
+<h2>Test TC-08: Orphaned agent_runs row after backend restart mid-training</h2>
+<div class="meta">Captured: 2026-11-23 04:26:48 UTC | Baseline commit: 21ab184</div>
+<h3>lab3/evidence/TC-08/16_post_restart_agent_runs_db.txt</h3><pre>$ psql -c &quot;SELECT agent_key, iteration, status, started_at, finished_at FROM agent_runs WHERE project_id = &#x27;3de0b63b-5e03-44f9-9b4b-9ecc6eea8f3d&#x27; ORDER BY started_at;&quot;
+--- stdout ---
+     agent_key      | iteration |  status  |          started_at           |          finished_at          
+--------------------+-----------+----------+-------------------------------+-------------------------------
+ dataset_analyst    |         1 | complete | 2026-11-23 04:24:11.978848+00 | 2026-11-23 04:24:11.979779+00
+ task_classifier    |         1 | complete | 2026-11-23 04:24:11.981794+00 | 2026-11-23 04:24:12.040682+00
+ algorithm_selector |         1 | complete | 2026-11-23 04:24:12.042824+00 | 2026-11-23 04:24:12.043675+00
+ research_agent     |         1 | complete | 2026-11-23 04:24:12.044917+00 | 2026-11-23 04:24:12.045595+00
+ skeptic_agent      |         1 | complete | 2026-11-23 04:24:12.048107+00 | 2026-11-23 04:24:12.048673+00
+ experiment_agent   |         1 | running  | 2026-11-23 04:24:12.051444+00 | 
+(6 rows)
+
+
+--- stderr ---
+
+--- returncode: 0 ---</pre><h3>lab3/evidence/TC-08/19_post_restart_60s_agent_runs_db.txt</h3><pre>$ psql -c &quot;SELECT agent_key, iteration, status, started_at, finished_at FROM agent_runs WHERE project_id = &#x27;3de0b63b-5e03-44f9-9b4b-9ecc6eea8f3d&#x27; ORDER BY started_at;&quot;
+--- stdout ---
+     agent_key      | iteration |  status  |          started_at           |          finished_at          
+--------------------+-----------+----------+-------------------------------+-------------------------------
+ dataset_analyst    |         1 | complete | 2026-11-23 04:24:11.978848+00 | 2026-11-23 04:24:11.979779+00
+ task_classifier    |         1 | complete | 2026-11-23 04:24:11.981794+00 | 2026-11-23 04:24:12.040682+00
+ algorithm_selector |         1 | complete | 2026-11-23 04:24:12.042824+00 | 2026-11-23 04:24:12.043675+00
+ research_agent     |         1 | complete | 2026-11-23 04:24:12.044917+00 | 2026-11-23 04:24:12.045595+00
+ skeptic_agent      |         1 | complete | 2026-11-23 04:24:12.048107+00 | 2026-11-23 04:24:12.048673+00
+ experiment_agent   |         1 | running  | 2026-11-23 04:24:12.051444+00 | 
+(6 rows)
+
+
+--- stderr ---
+
+--- returncode: 0 ---</pre><h3>lab3/evidence/TC-08/21_restart_no_force.json</h3><pre>{
+  &quot;status_code&quot;: 202,
+  &quot;body&quot;: {
+    &quot;started&quot;: false,
+    &quot;status&quot;: &quot;experimenting&quot;,
+    &quot;message&quot;: &quot;The project is currently &#x27;experimenting&#x27;. Pass force=true to restart.&quot;
+  }
+}</pre><h3>lab3/evidence/TC-08/23_restart_with_force.json</h3><pre>{
+  &quot;status_code&quot;: 202,
+  &quot;body&quot;: {
+    &quot;started&quot;: true,
+    &quot;status&quot;: &quot;analyzing&quot;,
+    &quot;message&quot;: &quot;Multi-agent analysis started.&quot;
+  }
+}</pre>
+</body></html>

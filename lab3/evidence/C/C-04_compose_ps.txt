@@ -1,0 +1,5 @@
+NAME                     IMAGE                  COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+altair-lab3-backend-1    altair-lab3-backend    "uvicorn app.main:ap…"   backend    21 seconds ago   Up 11 seconds             0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+altair-lab3-db-1         postgres:16-alpine     "docker-entrypoint.s…"   db         22 seconds ago   Up 17 seconds (healthy)   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+altair-lab3-frontend-1   altair-lab3-frontend   "docker-entrypoint.s…"   frontend   21 seconds ago   Up 11 seconds             0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+altair-lab3-mock-llm-1   python:3.12-slim       "python /mock/server…"   mock-llm   22 seconds ago   Up 17 seconds             127.0.0.1:8089->8080/tcp

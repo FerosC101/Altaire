@@ -1,0 +1,98 @@
+[
+  {
+    "observed_at": "2026-11-23T04:14:30.098137+00:00",
+    "status": "analyzing",
+    "status_detail": "Starting multi-agent analysis.",
+    "progress": 0.0
+  },
+  {
+    "observed_at": "2026-11-23T04:14:33.111274+00:00",
+    "status": "analyzing",
+    "status_detail": "Dataset Analyst is characterising the dataset",
+    "progress": 0.0
+  },
+  {
+    "observed_at": "2026-11-23T04:14:36.122190+00:00",
+    "status": "analyzing",
+    "status_detail": "Iteration 1: Algorithm Selection Agent generating candidates",
+    "progress": 0.2857
+  },
+  {
+    "observed_at": "2026-11-23T04:14:39.141470+00:00",
+    "status": "analyzing",
+    "status_detail": "Iteration 1: Research Agent analysing candidates",
+    "progress": 0.4286
+  },
+  {
+    "observed_at": "2026-11-23T04:14:42.152820+00:00",
+    "status": "analyzing",
+    "status_detail": "Iteration 1: Skeptic Agent challenging the recommendation",
+    "progress": 0.5714
+  },
+  {
+    "observed_at": "2026-11-23T04:14:45.157543+00:00",
+    "status": "experimenting",
+    "status_detail": "Iteration 1: Experiment Agent training candidate models",
+    "progress": 0.7143
+  },
+  {
+    "observed_at": "2026-11-23T04:14:48.174168+00:00",
+    "status": "reflecting",
+    "status_detail": "Iteration 1: Self-Reflection Agent auditing the recommendation",
+    "progress": 0.8571
+  },
+  {
+    "observed_at": "2026-11-23T04:14:51.188735+00:00",
+    "status": "analyzing",
+    "status_detail": "Iteration 2: Algorithm Selection Agent generating candidates",
+    "progress": 0.0
+  },
+  {
+    "observed_at": "2026-11-23T04:14:54.208649+00:00",
+    "status": "analyzing",
+    "status_detail": "Iteration 2: Research Agent analysing candidates",
+    "progress": 0.1429
+  },
+  {
+    "observed_at": "2026-11-23T04:14:57.223853+00:00",
+    "status": "analyzing",
+    "status_detail": "Iteration 2: Skeptic Agent challenging the recommendation",
+    "progress": 0.2857
+  },
+  {
+    "observed_at": "2026-11-23T04:15:00.243142+00:00",
+    "status": "analyzing",
+    "status_detail": "Iteration 3: Algorithm Selection Agent generating candidates",
+    "progress": 0.0
+  },
+  {
+    "observed_at": "2026-11-23T04:15:03.262954+00:00",
+    "status": "analyzing",
+    "status_detail": "Iteration 3: Research Agent analysing candidates",
+    "progress": 0.1429
+  },
+  {
+    "observed_at": "2026-11-23T04:15:06.277442+00:00",
+    "status": "analyzing",
+    "status_detail": "Iteration 3: Skeptic Agent challenging the recommendation",
+    "progress": 0.2857
+  },
+  {
+    "observed_at": "2026-11-23T04:15:09.292875+00:00",
+    "status": "experimenting",
+    "status_detail": "Iteration 3: Experiment Agent training candidate models",
+    "progress": 0.4286
+  },
+  {
+    "observed_at": "2026-11-23T04:15:12.312607+00:00",
+    "status": "reflecting",
+    "status_detail": "Iteration 3: Self-Reflection Agent auditing the recommendation",
+    "progress": 0.5714
+  },
+  {
+    "observed_at": "2026-11-23T04:15:15.330563+00:00",
+    "status": "complete",
+    "status_detail": "Final recommendation: Logistic Regression (81% confidence)",
+    "progress": 0.7143
+  }
+]

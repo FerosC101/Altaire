@@ -1,0 +1,55 @@
+{
+  "client": "clientTC03",
+  "method": "PATCH",
+  "url": "http://localhost:8000/api/datasets/4bd81d1b-c4d4-44e9-aec9-06d0c7ebb610/target",
+  "request_json": {
+    "target_column": "no_such_column"
+  },
+  "request_form_fields": null,
+  "request_file_field": null,
+  "started_at": "2026-11-23T04:13:38.332083+00:00",
+  "finished_at": "2026-11-23T04:13:38.339389+00:00",
+  "status_code": 404,
+  "response_json": {
+    "detail": {
+      "code": "not_found",
+      "message": "'no_such_column' is not a column in this dataset.",
+      "remedy": "Choose one of: mean radius, mean texture, mean perimeter, mean area, mean smoothness, mean compactness, mean concavity, mean concave points, mean symmetry, mean fractal dimension, radius error, texture error",
+      "details": {
+        "columns": [
+          "mean radius",
+          "mean texture",
+          "mean perimeter",
+          "mean area",
+          "mean smoothness",
+          "mean compactness",
+          "mean concavity",
+          "mean concave points",
+          "mean symmetry",
+          "mean fractal dimension",
+          "radius error",
+          "texture error",
+          "perimeter error",
+          "area error",
+          "smoothness error",
+          "compactness error",
+          "concavity error",
+          "concave points error",
+          "symmetry error",
+          "fractal dimension error",
+          "worst radius",
+          "worst texture",
+          "worst perimeter",
+          "worst area",
+          "worst smoothness",
+          "worst compactness",
+          "worst concavity",
+          "worst concave points",
+          "worst symmetry",
+          "worst fractal dimension",
+          "diagnosis"
+        ]
+      }
+    }
+  }
+}

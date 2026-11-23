@@ -1,0 +1,11 @@
+{
+  "status_code": 409,
+  "body": {
+    "detail": {
+      "code": "workflow_state",
+      "message": "This project has no dataset.",
+      "remedy": "Upload a CSV dataset before starting the analysis.",
+      "details": {}
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "client": "clientC_key_check",
+  "method": "GET",
+  "url": "http://localhost:8000/api/system/status",
+  "request_json": null,
+  "request_form_fields": null,
+  "request_file_field": null,
+  "started_at": "2026-11-23T04:21:34.016482+00:00",
+  "finished_at": "2026-11-23T04:21:34.018521+00:00",
+  "status_code": 200,
+  "response_json": {
+    "app": "ALTAIR",
+    "environment": "development",
+    "database": {
+      "engine": "postgresql",
+      "url": "postgresql+psycopg://***@db:5432/altair",
+      "using_fallback": false,
+      "note": "Connected to PostgreSQL."
+    },
+    "llm": {
+      "configured": true,
+      "provider": "openai_compatible",
+      "model": "mock-model",
+      "supported_providers": [
+        "none",
+        "anthropic",
+        "openai",
+        "openai_compatible"
+      ],
+      "extra_body_keys": [],
+      "mode": "llm_augmented",
+      "note": "Agents combine deterministic analysis with LLM-generated reasoning."
+    },
+    "tracking": {
+      "backend": "database",
+      "mlflow_installed": false,
+      "tracking_uri_configured": false,
+      "experiment": "altair",
+      "note": "MLflow is not active; ALTAIR's database is the system of record. Install mlflow and set ALTAIR_MLFLOW_TRACKING_URI to enable it."
+    },
+    "libraries": [
+      {
+        "key": "scikit-learn",
+        "name": "Scikit-learn",
+        "module": "sklearn",
+        "homepage": "https://scikit-learn.org/stable/",
+        "available": true,
+        "unavailable_reason": "",
+        "rationale": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+      },
+      {
+        "key": "xgboost",
+        "name": "XGBoost",
+        "module": "xgboost",
+        "homepage": "https://xgboost.readthedocs.io/",
+        "available": true,
+        "unavailable_reason": "",
+        "rationale": "Regularised gradient-boosted trees with native sparse/missing-value handling, histogram-based split finding and strong empirical results on tabular data."
+      }
+    ],
+    "limits": {
+      "max_upload_mb": 200,
+      "max_rows_hard_limit": 2000000,
+      "profiling_sample_rows": 200000,
+      "experiment_max_train_rows": 200000,
+      "max_reflection_iterations": 3,
+      "cv_folds": 5,
+      "random_seed": 42
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "client": "clientTC04",
+  "method": "GET",
+  "url": "http://localhost:8000/api/analysis/902d53b8-9b0d-4b18-a6b2-0949bafc0448",
+  "request_json": null,
+  "request_form_fields": null,
+  "request_file_field": null,
+  "started_at": "2026-11-23T04:14:48.162184+00:00",
+  "finished_at": "2026-11-23T04:14:48.173006+00:00",
+  "status_code": 200,
+  "response_json": {
+    "project_id": "902d53b8-9b0d-4b18-a6b2-0949bafc0448",
+    "status": "reflecting",
+    "status_detail": "Iteration 1: Self-Reflection Agent auditing the recommendation",
+    "running": true,
+    "iteration": 1,
+    "detected_task": "binary_classification",
+    "task_confidence": 0.96,
+    "progress": 0.8571,
+    "agents_completed": [
+      "algorithm_selector",
+      "dataset_analyst",
+      "experiment_agent",
+      "research_agent",
+      "skeptic_agent",
+      "task_classifier"
+    ],
+    "agents_expected": [
+      "dataset_analyst",
+      "task_classifier",
+      "algorithm_selector",
+      "research_agent",
+      "skeptic_agent",
+      "experiment_agent",
+      "reflection_agent"
+    ],
+    "dataset_status": "profiled"
+  }
+}

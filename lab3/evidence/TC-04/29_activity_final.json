@@ -1,0 +1,2253 @@
+{
+  "project_id": "902d53b8-9b0d-4b18-a6b2-0949bafc0448",
+  "status": "complete",
+  "status_detail": "Final recommendation: Logistic Regression (81% confidence)",
+  "running": false,
+  "iteration": 3,
+  "agents": [
+    {
+      "agent": "dataset_analyst",
+      "name": "Dataset Analyst",
+      "role": "Characterises the dataset and surfaces data-quality risks",
+      "description": "Reads the deterministic Dataset Profile and reports the characteristics that should drive algorithm choice: size, dimensionality, feature composition, missingness, class balance, leakage exposure and the features most associated with the target.",
+      "tools": [
+        "profile_dataset",
+        "analyze_features"
+      ],
+      "order": 0,
+      "status": "complete",
+      "current_task": "Dataset profiling and quality assessment",
+      "summary": "569 rows x 30 usable features; 0.0% missing; 0 high-severity quality issue(s).",
+      "iteration": 1,
+      "reasoning_source": "deterministic",
+      "llm_model": null,
+      "duration_ms": 3035,
+      "started_at": "2026-11-23T04:14:30.098089+00:00",
+      "finished_at": "2026-11-23T04:14:33.135003+00:00",
+      "error": null,
+      "run_count": 1,
+      "detail": {
+        "rationale": [
+          "The dataset is small with 30 usable predictors, which sets the capacity envelope for candidate models.",
+          "'worst concave points' shows the strongest measured association with the target (correlation_ratio_eta=0.7936), so predictive signal is present."
+        ],
+        "evidence": [
+          {
+            "note": "",
+            "value": 569,
+            "metric": "rows",
+            "source": "dataset_profile"
+          },
+          {
+            "note": "",
+            "value": 30,
+            "metric": "usable_features",
+            "source": "dataset_profile"
+          },
+          {
+            "note": "",
+            "value": 0.0,
+            "metric": "missing_ratio",
+            "source": "dataset_profile"
+          },
+          {
+            "note": "",
+            "value": 0,
+            "metric": "duplicate_rows",
+            "source": "dataset_profile"
+          },
+          {
+            "note": "",
+            "value": 18.97,
+            "metric": "samples_per_feature",
+            "source": "dataset_profile"
+          },
+          {
+            "note": "",
+            "value": 1.684,
+            "metric": "class_imbalance_ratio",
+            "source": "dataset_profile"
+          }
+        ],
+        "findings": [
+          {
+            "title": "Dataset scale",
+            "detail": "569 rows and 30 usable features (18.97 rows per feature).",
+            "category": "scale",
+            "severity": "info"
+          },
+          {
+            "title": "Feature composition",
+            "detail": "30 numerical, 1 categorical, 0 datetime and 0 free-text column(s).",
+            "category": "composition",
+            "severity": "info"
+          },
+          {
+            "title": "Missing data",
+            "detail": "No missing values were found.",
+            "category": "quality",
+            "severity": "info"
+          },
+          {
+            "title": "Class distribution",
+            "detail": "2 classes with a 1.7:1 imbalance; the minority class 'malignant' holds 37.26% of rows (212 examples).",
+            "category": "target",
+            "severity": "info"
+          },
+          {
+            "code": "multicollinearity",
+            "title": "20 feature pair(s) with |r| >= 0",
+            "detail": "20 feature pair(s) with |r| >= 0.85. Linear model coefficients will be unstable; tree ensembles are unaffected.",
+            "category": "data_quality",
+            "severity": "low"
+          }
+        ],
+        "tool_calls": [
+          {
+            "tool": "profile_dataset",
+            "error": null,
+            "status": "ok",
+            "summary": "Loaded cached profile (569 rows, 31 columns).",
+            "arguments": {
+              "target": "diagnosis"
+            },
+            "duration_ms": 0
+          },
+          {
+            "tool": "analyze_features",
+            "error": null,
+            "status": "ok",
+            "summary": "Analysed 31 features; 20 measured target associations returned.",
+            "arguments": {
+              "top_k": 20
+            },
+            "duration_ms": 0
+          }
+        ],
+        "output": {
+          "risks": [],
+          "characteristics": [
+            {
+              "title": "Dataset scale",
+              "detail": "569 rows and 30 usable features (18.97 rows per feature).",
+              "category": "scale",
+              "severity": "info"
+            },
+            {
+              "title": "Feature composition",
+              "detail": "30 numerical, 1 categorical, 0 datetime and 0 free-text column(s).",
+              "category": "composition",
+              "severity": "info"
+            },
+            {
+              "title": "Missing data",
+              "detail": "No missing values were found.",
+              "category": "quality",
+              "severity": "info"
+            },
+            {
+              "title": "Class distribution",
+              "detail": "2 classes with a 1.7:1 imbalance; the minority class 'malignant' holds 37.26% of rows (212 examples).",
+              "category": "target",
+              "severity": "info"
+            }
+          ],
+          "feature_summary": [
+            {
+              "kind": "numerical",
+              "name": "mean radius",
+              "notes": [],
+              "stats": {
+                "q1": 11.7,
+                "q3": 15.78,
+                "max": 28.11,
+                "min": 6.981,
+                "std": 3.5240488262120775,
+                "mean": 14.127291739894552,
+                "skew": 0.9423795716731002,
+                "median": 13.37,
+                "kurtosis": 0.8455216229065401,
+                "zeros_ratio": 0.0,
+                "negative_ratio": 0.0
+              },
+              "unique": 456,
+              "is_id_like": false,
+              "missing_ratio": 0.0,
+              "is_near_constant": false,
+              "cardinality_ratio": 0.801406
+            },
+            {
+              "kind": "numerical",
+              "name": "mean texture",
+              "notes": [],
+              "stats": {
+                "q1": 16.17,
+                "q3": 21.8,
+                "max": 39.28,
+                "min": 9.71,
+                "std": 4.301035768166949,
+                "mean": 19.289648506151142,
+                "skew": 0.6504495420828158,
+                "median": 18.84,
+                "kurtosis": 0.7583189723727749,
+                "zeros_ratio": 0.0,
+                "negative_ratio": 0.0
+              },
+              "unique": 479,
+              "is_id_like": false,
+              "missing_ratio": 0.0,
+              "is_near_constant": false,
+              "cardinality_ratio": 0.841828
+            },
+            {
+              "kind": "numerical",
+              "name": "mean perimeter",
+              "notes": [],
+              "stats": {
+                "q1": 75.17,
+                "q3": 104.1,
+                "max": 188.5,
+                "min": 43.79,
+                "std": 24.298981038754906,
+                "mean": 91.96903339191564,
+                "skew": 0.9906504253930083,
+                "median": 86.24,
+                "kurtosis": 0.972213547711068,
+                "zeros_ratio": 0.0,
+                "negative_ratio": 0.0
+              },
+              "unique": 522,
+              "is_id_like": false,
+              "missing_ratio": 0.0,
+              "is_near_constant": false,
+              "cardinality_ratio": 0.917399
+            },
+            {
+              "kind": "numerical",
+              "name": "mean area",
+              "notes": [],
+              "stats": {
+                "q1": 420.3,
+                "q3": 782.7,
+                "max": 2501.0,
+                "min": 143.5,
+                "std": 351.914129181653,
+                "mean": 654.8891036906855,
+                "skew": 1.6457321756240433,
+                "median": 551.1,
+                "kurtosis": 3.6523027623507605,
+                "zeros_ratio": 0.0,
+                "negative_ratio": 0.0
+              },
+              "unique": 539,
+              "is_id_like": false,
+              "missing_ratio": 0.0,
+              "is_near_constant": false,
+              "cardinality_ratio": 0.947276
+            },
+            {
+              "kind": "numerical",
+              "name": "mean smoothness",
+              "notes": [],
+              "stats": {
+                "q1": 0.08637,
+                "q3": 0.1053,
+                "max": 0.1634,
+                "min": 0.05263,
+                "std": 0.01406412813767362,
+                "mean": 0.0963602811950791,
+                "skew": 0.45632376481956094,
+                "median": 0.09587,
+                "kurtosis": 0.8559749303632249,
+                "zeros_ratio": 0.0,
+                "negative_ratio": 0.0
+              },
+              "unique": 474,
+              "is_id_like": false,
+              "missing_ratio": 0.0,
+              "is_near_constant": false,
+              "cardinality_ratio": 0.83304
+            },
+            {
+              "kind": "numerical",
+              "name": "mean compactness",
+              "notes": [],
+              "stats": {
+                "q1": 0.06492,
+                "q3": 0.1304,
+                "max": 0.3454,
+                "min": 0.01938,
+                "std": 0.052812757932512194,
+                "mean": 0.10434098418277679,
+                "skew": 1.19012303119804,
+                "median": 0.09263,
+                "kurtosis": 1.6501304672192556,
+                "zeros_ratio": 0.0,
+                "negative_ratio": 0.0
+              },
+              "unique": 537,
+              "is_id_like": false,
+              "missing_ratio": 0.0,
+              "is_near_constant": false,
+              "cardinality_ratio": 0.943761
+            },
+            {
+              "kind": "numerical",
+              "name": "mean concavity",
+              "notes": [],
+              "stats": {
+                "q1": 0.02956,
+                "q3": 0.1307,
+                "max": 0.4268,
+                "min": 0.0,
+                "std": 0.07971980870789348,
+                "mean": 0.0887993158172232,
+                "skew": 1.401179738948672,
+                "median": 0.06154,
+                "kurtosis": 1.9986375291042122,
+                "zeros_ratio": 0.022847,
+                "negative_ratio": 0.0
+              },
+              "unique": 537,
+              "is_id_like": false,
+              "missing_ratio": 0.0,
+              "is_near_constant": false,
+              "cardinality_ratio": 0.943761
+            },
+            {
+              "kind": "numerical",
+              "name": "mean concave points",
+              "notes": [],
+              "stats": {
+                "q1": 0.02031,
+                "q3": 0.074,
+                "max": 0.2012,
+                "min": 0.0,
+                "std": 0.038802844859153605,
+                "mean": 0.04891914586994728,
+                "skew": 1.1711800812336282,
+                "median": 0.0335,
+                "kurtosis": 1.0665557029654749,
+                "zeros_ratio": 0.022847,
+                "negative_ratio": 0.0
+              },
+              "unique": 542,
+              "is_id_like": false,
+              "missing_ratio": 0.0,
+              "is_near_constant": false,
+              "cardinality_ratio": 0.952548
+            },
+            {
+              "kind": "numerical",
+              "name": "mean symmetry",
+              "notes": [],
+              "stats": {
+                "q1": 0.1619,
+                "q3": 0.1957,
+                "max": 0.304,
+                "min": 0.106,
+                "std": 0.027414281336035715,
+                "mean": 0.18116186291739894,
+                "skew": 0.7256089733641997,
+                "median": 0.1792,
+                "kurtosis": 1.287932992229457,
+                "zeros_ratio": 0.0,
+                "negative_ratio": 0.0
+              },
+              "unique": 432,
+              "is_id_like": false,
+              "missing_ratio": 0.0,
+              "is_near_constant": false,
+              "cardinality_ratio": 0.759227
+            },
+            {
+              "kind": "numerical",
+              "name": "mean fractal dimension",
+              "notes": [],
+              "stats": {
+                "q1": 0.0577,
+                "q3": 0.06612,
+                "max": 0.09744,
+                "min": 0.04996,
+                "std": 0.007060362795084459,
+                "mean": 0.06279760984182776,
+                "skew": 1.3044888125755068,
+                "median": 0.06154,
+                "kurtosis": 3.0058921201694924,
+                "zeros_ratio": 0.0,
+                "negative_ratio": 0.0
+              },
+              "unique": 499,
+              "is_id_like": false,
+              "missing_ratio": 0.0,
+              "is_near_constant": false,
+              "cardinality_ratio": 0.876977
+            },
+            {
+              "kind": "numerical",
+              "name": "radius error",
+              "notes": [],
+              "stats": {
+                "q1": 0.2324,
+                "q3": 0.4789,
+                "max": 2.873,
+                "min": 0.1115,
+                "std": 0.2773127329861039,
+                "mean": 0.40517205623901575,
+                "skew": 3.0886121663847557,
+                "median": 0.3242,
+                "kurtosis": 17.68672596616463,
+                "zeros_ratio": 0.0,
+                "negative_ratio": 0.0
+              },
+              "unique": 540,
+              "is_id_like": false,
+              "missing_ratio": 0.0,
+              "is_near_constant": false,
+              "cardinality_ratio": 0.949033
+            },
+            {
+              "kind": "numerical",
+              "name": "texture error",
+              "notes": [],
+              "stats": {
+                "q1": 0.8339,
+                "q3": 1.474,
+                "max": 4.885,
+                "min": 0.3602,
+                "std": 0.5516483926172023,
+                "mean": 1.2168534270650264,
+                "skew": 1.6464438087530535,
+                "median": 1.108,
+                "kurtosis": 5.349168692469971,
+                "zeros_ratio": 0.0,
+                "negative_ratio": 0.0
+              },
+              "unique": 519,
+              "is_id_like": false,
+              "missing_ratio": 0.0,
+              "is_near_constant": false,
+              "cardinality_ratio": 0.912127
+            },
+            {
+              "kind": "numerical",
+              "name": "perimeter error",
+              "notes": [],
+              "stats": {
+                "q1": 1.606,
+                "q3": 3.357,
+                "max": 21.98,
+                "min": 0.757,
+                "std": 2.0218545540421076,
+                "mean": 2.8660592267135327,
+                "skew": 3.4436152021949002,
+                "median": 2.287,
+                "kurtosis": 21.40190492588046,
+                "zeros_ratio": 0.0,
+                "negative_ratio": 0.0
+              },
+              "unique": 533,
+              "is_id_like": false,
+              "missing_ratio": 0.0,
+              "is_near_constant": false,
+              "cardinality_ratio": 0.936731
+            },
+            {
+              "kind": "numerical",
+              "name": "area error",
+              "notes": [],
+              "stats": {
+                "q1": 17.85,
+                "q3": 45.19,
+                "max": 542.2,
+                "min": 6.802,
+                "std": 45.49100551613181,
+                "mean": 40.337079086116,
+                "skew": 5.447186284898397,
+                "median": 24.53,
+                "kurtosis": 49.20907650724118,
+                "zeros_ratio": 0.0,
+                "negative_ratio": 0.0
+              },
+              "unique": 528,
+              "is_id_like": false,
+              "missing_ratio": 0.0,
+              "is_near_constant": false,
+              "cardinality_ratio": 0.927944
+            },
+            {
+              "kind": "numerical",
+              "name": "smoothness error",
+              "notes": [],
+              "stats": {
+                "q1": 0.005169,
+                "q3": 0.008146,
+                "max": 0.03113,
+                "min": 0.001713,
+                "std": 0.0030025179438390656,
+                "mean": 0.007040978910369069,
+                "skew": 2.31445005663676,
+                "median": 0.00638,
+                "kurtosis": 10.469839532360393,
+                "zeros_ratio": 0.0,
+                "negative_ratio": 0.0
+              },
+              "unique": 547,
+              "is_id_like": false,
+              "missing_ratio": 0.0,
+              "is_near_constant": false,
+              "cardinality_ratio": 0.961336
+            },
+            {
+              "kind": "numerical",
+              "name": "compactness error",
+              "notes": [],
+              "stats": {
+                "q1": 0.01308,
+                "q3": 0.03245,
+                "max": 0.1354,
+                "min": 0.002252,
+                "std": 0.017908179325677388,
+                "mean": 0.025478138840070295,
+                "skew": 1.9022207096378558,
+                "median": 0.02045,
+                "kurtosis": 5.1062524834233765,
+                "zeros_ratio": 0.0,
+                "negative_ratio": 0.0
+              },
+              "unique": 541,
+              "is_id_like": false,
+              "missing_ratio": 0.0,
+              "is_near_constant": false,
+              "cardinality_ratio": 0.950791
+            },
+            {
+              "kind": "numerical",
+              "name": "concavity error",
+              "notes": [],
+              "stats": {
+                "q1": 0.01509,
+                "q3": 0.04205,
+                "max": 0.396,
+                "min": 0.0,
+                "std": 0.03018606032298841,
+                "mean": 0.03189371634446397,
+                "skew": 5.110463049043661,
+                "median": 0.02589,
+                "kurtosis": 48.86139530179193,
+                "zeros_ratio": 0.022847,
+                "negative_ratio": 0.0
+              },
+              "unique": 533,
+              "is_id_like": false,
+              "missing_ratio": 0.0,
+              "is_near_constant": false,
+              "cardinality_ratio": 0.936731
+            },
+            {
+              "kind": "numerical",
+              "name": "concave points error",
+              "notes": [],
+              "stats": {
+                "q1": 0.007638,
+                "q3": 0.01471,
+                "max": 0.05279,
+                "min": 0.0,
+                "std": 0.006170285174046869,
+                "mean": 0.011796137082601054,
+                "skew": 1.4446781446974788,
+                "median": 0.01093,
+                "kurtosis": 5.126301943043962,
+                "zeros_ratio": 0.022847,
+                "negative_ratio": 0.0
+              },
+              "unique": 507,
+              "is_id_like": false,
+              "missing_ratio": 0.0,
+              "is_near_constant": false,
+              "cardinality_ratio": 0.891037
+            },
+            {
+              "kind": "numerical",
+              "name": "symmetry error",
+              "notes": [],
+              "stats": {
+                "q1": 0.01516,
+                "q3": 0.02348,
+                "max": 0.07895,
+                "min": 0.007882,
+                "std": 0.008266371528798399,
+                "mean": 0.02054229876977153,
+                "skew": 2.1951328995478225,
+                "median": 0.01873,
+                "kurtosis": 7.896129827528968,
+                "zeros_ratio": 0.0,
+                "negative_ratio": 0.0
+              },
+              "unique": 498,
+              "is_id_like": false,
+              "missing_ratio": 0.0,
+              "is_near_constant": false,
+              "cardinality_ratio": 0.87522
+            },
+            {
+              "kind": "numerical",
+              "name": "fractal dimension error",
+              "notes": [],
+              "stats": {
+                "q1": 0.002248,
+                "q3": 0.004558,
+                "max": 0.02984,
+                "min": 0.0008948,
+                "std": 0.002646070967089195,
+                "mean": 0.0037949038664323374,
+                "skew": 3.9239686202274116,
+                "median": 0.003187,
+                "kurtosis": 26.28084748637331,
+                "zeros_ratio": 0.0,
+                "negative_ratio": 0.0
+              },
+              "unique": 545,
+              "is_id_like": false,
+              "missing_ratio": 0.0,
+              "is_near_constant": false,
+              "cardinality_ratio": 0.957821
+            }
+          ],
+          "relevant_features": [
+            {
+              "value": 0.7936,
+              "feature": "worst concave points",
+              "statistic": "correlation_ratio_eta",
+              "interpretation": "very strong"
+            },
+            {
+              "value": 0.7829,
+              "feature": "worst perimeter",
+              "statistic": "correlation_ratio_eta",
+              "interpretation": "very strong"
+            },
+            {
+              "value": 0.7766,
+              "feature": "mean concave points",
+              "statistic": "correlation_ratio_eta",
+              "interpretation": "very strong"
+            },
+            {
+              "value": 0.7765,
+              "feature": "worst radius",
+              "statistic": "correlation_ratio_eta",
+              "interpretation": "very strong"
+            },
+            {
+              "value": 0.7426,
+              "feature": "mean perimeter",
+              "statistic": "correlation_ratio_eta",
+              "interpretation": "very strong"
+            },
+            {
+              "value": 0.7338,
+              "feature": "worst area",
+              "statistic": "correlation_ratio_eta",
+              "interpretation": "very strong"
+            }
+          ],
+          "data_quality_concerns": [
+            {
+              "code": "multicollinearity",
+              "title": "20 feature pair(s) with |r| >= 0",
+              "detail": "20 feature pair(s) with |r| >= 0.85. Linear model coefficients will be unstable; tree ensembles are unaffected.",
+              "category": "data_quality",
+              "severity": "low"
+            }
+          ]
+        }
+      },
+      "history": [
+        {
+          "iteration": 1,
+          "status": "complete",
+          "summary": "569 rows x 30 usable features; 0.0% missing; 0 high-severity quality issue(s).",
+          "duration_ms": 3035,
+          "finished_at": "2026-11-23T04:14:33.135003+00:00"
+        }
+      ]
+    },
+    {
+      "agent": "task_classifier",
+      "name": "Task Classifier",
+      "role": "Determines the ML task and its confidence",
+      "description": "Confirms whether the dataset represents binary classification, multiclass classification or regression, using target cardinality, dtype and value distribution, and reports the confidence with the reason behind it.",
+      "tools": [
+        "detect_target"
+      ],
+      "order": 1,
+      "status": "complete",
+      "current_task": "ML task identification",
+      "summary": "BINARY CLASSIFICATION detected at 96% confidence.",
+      "iteration": 1,
+      "reasoning_source": "deterministic",
+      "llm_model": null,
+      "duration_ms": 6,
+      "started_at": "2026-11-23T04:14:33.140789+00:00",
+      "finished_at": "2026-11-23T04:14:33.148778+00:00",
+      "error": null,
+      "run_count": 1,
+      "detail": {
+        "rationale": [
+          "Target variable has exactly 2 distinct values (malignant, benign).",
+          "The target column 'diagnosis' was specified by the researcher."
+        ],
+        "evidence": [
+          {
+            "note": "",
+            "value": "diagnosis",
+            "metric": "target_column",
+            "source": "dataset_profile"
+          },
+          {
+            "note": "",
+            "value": "categorical",
+            "metric": "target_kind",
+            "source": "dataset_profile"
+          },
+          {
+            "note": "Class count for classification; target range for regression.",
+            "value": 2,
+            "metric": "distinct_target_values",
+            "source": "dataset_profile"
+          },
+          {
+            "note": "",
+            "value": 0.96,
+            "metric": "task_confidence",
+            "source": "task_detection"
+          }
+        ],
+        "findings": [
+          {
+            "title": "BINARY CLASSIFICATION",
+            "detail": "Target variable has exactly 2 distinct values (malignant, benign).",
+            "category": "task",
+            "severity": "info"
+          },
+          {
+            "title": "Alternative target candidates considered",
+            "detail": "diagnosis (score 85.0), mean radius (score 20.0), mean texture (score 16.0), mean perimeter (score 16.0)",
+            "category": "target_selection",
+            "severity": "info"
+          }
+        ],
+        "tool_calls": [
+          {
+            "tool": "detect_target",
+            "error": null,
+            "status": "ok",
+            "summary": "Target 'diagnosis' (97% confidence).",
+            "arguments": {},
+            "duration_ms": 6
+          }
+        ],
+        "output": {
+          "task": "binary_classification",
+          "label": "BINARY CLASSIFICATION",
+          "reason": "Target variable has exactly 2 distinct values (malignant, benign).",
+          "target": "diagnosis",
+          "n_classes": 2,
+          "supported": true,
+          "confidence": 0.96,
+          "target_source": "user",
+          "target_detection": {
+            "kind": "categorical",
+            "target": "diagnosis",
+            "reasons": [
+              "Column name 'diagnosis' is a conventional target name.",
+              "Last column, the conventional position for a target in tabular CSVs.",
+              "Low-cardinality discrete column (2 levels) suits classification.",
+              "No missing values, as expected of a label column."
+            ],
+            "runner_up": "mean radius",
+            "candidates": [
+              {
+                "score": 85.0,
+                "column": "diagnosis"
+              },
+              {
+                "score": 20.0,
+                "column": "mean radius"
+              },
+              {
+                "score": 16.0,
+                "column": "mean texture"
+              },
+              {
+                "score": 16.0,
+                "column": "mean perimeter"
+              },
+              {
+                "score": 16.0,
+                "column": "mean area"
+              }
+            ],
+            "confidence": 0.97
+          }
+        }
+      },
+      "history": [
+        {
+          "iteration": 1,
+          "status": "complete",
+          "summary": "BINARY CLASSIFICATION detected at 96% confidence.",
+          "duration_ms": 6,
+          "finished_at": "2026-11-23T04:14:33.148778+00:00"
+        }
+      ]
+    },
+    {
+      "agent": "algorithm_selector",
+      "name": "Algorithm Selection Agent",
+      "role": "Generates and justifies candidate algorithms",
+      "description": "Scores every catalogue algorithm that supports the detected task against the Dataset Profile using explicit rules (sample size, dimensionality, missingness, imbalance, nonlinearity, cardinality), then shortlists a diverse candidate set with the reasons for and against each.",
+      "tools": [
+        "search_algorithm",
+        "compare_algorithms"
+      ],
+      "order": 2,
+      "status": "complete",
+      "current_task": "Candidate algorithm generation",
+      "summary": "Generated 6 candidates for binary classification; Decision Tree ranks highest.",
+      "iteration": 3,
+      "reasoning_source": "deterministic",
+      "llm_model": null,
+      "duration_ms": 3022,
+      "started_at": "2026-11-23T04:14:58.173408+00:00",
+      "finished_at": "2026-11-23T04:15:01.196943+00:00",
+      "error": null,
+      "run_count": 3,
+      "detail": {
+        "rationale": [
+          "6 candidates were shortlisted from 9 catalogue algorithms supporting binary classification, scored against this dataset's measured characteristics.",
+          "The shortlist spans 5 model families so the comparison tests genuinely different inductive biases rather than variants of one approach.",
+          "1 candidate(s) were demoted based on findings from the previous iteration: logistic_regression",
+          "Decision Tree leads the deterministic ranking at 0.65 suitability: Captures interactions among the 1 categorical feature(s) automatically."
+        ],
+        "evidence": [
+          {
+            "note": "Captures interactions among the 1 categorical feature(s) automatically.",
+            "value": 0.65,
+            "metric": "decision_tree_classifier",
+            "source": "deterministic_suitability_model"
+          },
+          {
+            "note": "Captures interactions among the 1 categorical feature(s) automatically.",
+            "value": 0.65,
+            "metric": "random_forest_classifier",
+            "source": "deterministic_suitability_model"
+          },
+          {
+            "note": "Captures interactions among the 1 categorical feature(s) automatically.",
+            "value": 0.65,
+            "metric": "extra_trees_classifier",
+            "source": "deterministic_suitability_model"
+          },
+          {
+            "note": "Low-variance linear models are well matched to a 569-row sample.",
+            "value": 0.47,
+            "metric": "logistic_regression",
+            "source": "deterministic_suitability_model"
+          },
+          {
+            "note": "Low-variance probabilistic models are well matched to a 569-row sample.",
+            "value": 0.59,
+            "metric": "gaussian_naive_bayes",
+            "source": "deterministic_suitability_model"
+          },
+          {
+            "note": "Captures interactions among the 1 categorical feature(s) automatically.",
+            "value": 0.57,
+            "metric": "hist_gradient_boosting_classifier",
+            "source": "deterministic_suitability_model"
+          }
+        ],
+        "findings": [
+          {
+            "title": "Decision Tree",
+            "detail": "Captures interactions among the 1 categorical feature(s) automatically.",
+            "library": "scikit-learn",
+            "category": "candidate",
+            "severity": "info",
+            "algorithm": "decision_tree_classifier",
+            "suitability": 0.65
+          },
+          {
+            "title": "Random Forest",
+            "detail": "Captures interactions among the 1 categorical feature(s) automatically.",
+            "library": "scikit-learn",
+            "category": "candidate",
+            "severity": "info",
+            "algorithm": "random_forest_classifier",
+            "suitability": 0.65
+          },
+          {
+            "title": "Extremely Randomised Trees",
+            "detail": "Captures interactions among the 1 categorical feature(s) automatically.",
+            "library": "scikit-learn",
+            "category": "candidate",
+            "severity": "info",
+            "algorithm": "extra_trees_classifier",
+            "suitability": 0.65
+          },
+          {
+            "title": "Logistic Regression",
+            "detail": "Low-variance linear models are well matched to a 569-row sample.",
+            "library": "scikit-learn",
+            "category": "candidate",
+            "severity": "info",
+            "algorithm": "logistic_regression",
+            "suitability": 0.47
+          },
+          {
+            "title": "Gaussian Naive Bayes",
+            "detail": "Low-variance probabilistic models are well matched to a 569-row sample.",
+            "library": "scikit-learn",
+            "category": "candidate",
+            "severity": "info",
+            "algorithm": "gaussian_naive_bayes",
+            "suitability": 0.59
+          },
+          {
+            "title": "Histogram Gradient Boosting",
+            "detail": "Captures interactions among the 1 categorical feature(s) automatically.",
+            "library": "scikit-learn",
+            "category": "candidate",
+            "severity": "info",
+            "algorithm": "hist_gradient_boosting_classifier",
+            "suitability": 0.57
+          }
+        ],
+        "tool_calls": [
+          {
+            "tool": "search_algorithm",
+            "error": null,
+            "status": "ok",
+            "summary": "9 catalogue entries matched.",
+            "arguments": {
+              "task": "binary_classification"
+            },
+            "duration_ms": 0
+          },
+          {
+            "tool": "compare_algorithms",
+            "error": null,
+            "status": "ok",
+            "summary": "Compared 4 algorithms across 9 dimensions.",
+            "arguments": {
+              "algorithms": [
+                "decision_tree_classifier",
+                "random_forest_classifier",
+                "extra_trees_classifier",
+                "logistic_regression"
+              ]
+            },
+            "duration_ms": 0
+          }
+        ],
+        "output": {
+          "task": "binary_classification",
+          "excluded": [
+            {
+              "name": "Support Vector Machine (RBF)",
+              "reason": "Squared-error / distance objectives are distorted by outliers in 5 feature(s).",
+              "library": "scikit-learn",
+              "algorithm": "svm_classifier",
+              "suitability": 0.47
+            },
+            {
+              "name": "K-Nearest Neighbours",
+              "reason": "Squared-error / distance objectives are distorted by outliers in 5 feature(s).",
+              "library": "scikit-learn",
+              "algorithm": "knn_classifier",
+              "suitability": 0.47
+            },
+            {
+              "name": "XGBoost",
+              "reason": "Boosting can overfit a 569-row sample without early stopping.",
+              "library": "xgboost",
+              "algorithm": "xgboost_classifier",
+              "suitability": 0.57
+            }
+          ],
+          "candidates": [
+            {
+              "name": "Decision Tree",
+              "family": "tree",
+              "caveats": [],
+              "library": "scikit-learn",
+              "algorithm": "decision_tree_classifier",
+              "suitability": 0.65,
+              "library_name": "Scikit-learn",
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning.",
+              "demotion_reason": null,
+              "why_appropriate": [
+                "Captures interactions among the 1 categorical feature(s) automatically.",
+                "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+              ],
+              "deterministic_suitability": 0.65
+            },
+            {
+              "name": "Random Forest",
+              "family": "bagging_ensemble",
+              "caveats": [],
+              "library": "scikit-learn",
+              "algorithm": "random_forest_classifier",
+              "suitability": 0.65,
+              "library_name": "Scikit-learn",
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning.",
+              "demotion_reason": null,
+              "why_appropriate": [
+                "Captures interactions among the 1 categorical feature(s) automatically.",
+                "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+              ],
+              "deterministic_suitability": 0.65
+            },
+            {
+              "name": "Extremely Randomised Trees",
+              "family": "bagging_ensemble",
+              "caveats": [],
+              "library": "scikit-learn",
+              "algorithm": "extra_trees_classifier",
+              "suitability": 0.65,
+              "library_name": "Scikit-learn",
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning.",
+              "demotion_reason": null,
+              "why_appropriate": [
+                "Captures interactions among the 1 categorical feature(s) automatically.",
+                "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+              ],
+              "deterministic_suitability": 0.65
+            },
+            {
+              "name": "Logistic Regression",
+              "family": "linear",
+              "caveats": [
+                "Squared-error / distance objectives are distorted by outliers in 5 feature(s)."
+              ],
+              "library": "scikit-learn",
+              "algorithm": "logistic_regression",
+              "suitability": 0.47,
+              "library_name": "Scikit-learn",
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning.",
+              "demotion_reason": "Adversarial verification rejected Logistic Regression: Is a near-perfect score believable?",
+              "why_appropriate": [
+                "Low-variance linear models are well matched to a 569-row sample."
+              ],
+              "deterministic_suitability": 0.59
+            },
+            {
+              "name": "Gaussian Naive Bayes",
+              "family": "probabilistic",
+              "caveats": [
+                "Squared-error / distance objectives are distorted by outliers in 5 feature(s)."
+              ],
+              "library": "scikit-learn",
+              "algorithm": "gaussian_naive_bayes",
+              "suitability": 0.59,
+              "library_name": "Scikit-learn",
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning.",
+              "demotion_reason": null,
+              "why_appropriate": [
+                "Low-variance probabilistic models are well matched to a 569-row sample."
+              ],
+              "deterministic_suitability": 0.59
+            },
+            {
+              "name": "Histogram Gradient Boosting",
+              "family": "boosting_ensemble",
+              "caveats": [
+                "Boosting can overfit a 569-row sample without early stopping."
+              ],
+              "library": "scikit-learn",
+              "algorithm": "hist_gradient_boosting_classifier",
+              "suitability": 0.57,
+              "library_name": "Scikit-learn",
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning.",
+              "demotion_reason": null,
+              "why_appropriate": [
+                "Captures interactions among the 1 categorical feature(s) automatically.",
+                "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+              ],
+              "deterministic_suitability": 0.57
+            }
+          ]
+        }
+      },
+      "history": [
+        {
+          "iteration": 1,
+          "status": "complete",
+          "summary": "Generated 6 candidates for binary classification; Decision Tree ranks highest.",
+          "duration_ms": 3024,
+          "finished_at": "2026-11-23T04:14:36.176741+00:00"
+        },
+        {
+          "iteration": 2,
+          "status": "complete",
+          "summary": "Generated 6 candidates for binary classification; Logistic Regression ranks highest.",
+          "duration_ms": 3026,
+          "finished_at": "2026-11-23T04:14:52.092366+00:00"
+        },
+        {
+          "iteration": 3,
+          "status": "complete",
+          "summary": "Generated 6 candidates for binary classification; Decision Tree ranks highest.",
+          "duration_ms": 3022,
+          "finished_at": "2026-11-23T04:15:01.196943+00:00"
+        }
+      ]
+    },
+    {
+      "agent": "research_agent",
+      "name": "Research Agent",
+      "role": "Analyses each candidate and selects its implementation library",
+      "description": "For every shortlisted candidate, retrieves strengths, weaknesses, data requirements, preprocessing needs and computational profile from ALTAIR's algorithm catalogue, then names the implementation library and the reason it is the right one for this task.",
+      "tools": [
+        "retrieve_documentation",
+        "compare_algorithms"
+      ],
+      "order": 3,
+      "status": "complete",
+      "current_task": "Algorithm and library analysis",
+      "summary": "Completed algorithm analysis for 6 candidates across 1 library.",
+      "iteration": 3,
+      "reasoning_source": "deterministic",
+      "llm_model": null,
+      "duration_ms": 3026,
+      "started_at": "2026-11-23T04:15:01.200527+00:00",
+      "finished_at": "2026-11-23T04:15:04.228182+00:00",
+      "error": null,
+      "run_count": 3,
+      "detail": {
+        "rationale": [
+          "Analysed 6 candidates against this dataset's requirements, drawing on ALTAIR's versioned algorithm catalogue rather than open-ended web search, so every claim is reproducible.",
+          "Implementation libraries required: scikit-learn. Scikit-learn was selected because mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning.",
+          "Collectively the candidates require: median imputation, one-hot encoding, standard scaling. Each is applied inside a per-model pipeline fitted on training folds only, so no test-set statistics leak into training."
+        ],
+        "evidence": [
+          {
+            "note": "Decision Tree is plausible for this dataset.",
+            "value": 0.65,
+            "metric": "decision_tree_classifier.expected_suitability",
+            "source": "algorithm_catalogue"
+          },
+          {
+            "note": "Random Forest is plausible for this dataset.",
+            "value": 0.65,
+            "metric": "random_forest_classifier.expected_suitability",
+            "source": "algorithm_catalogue"
+          },
+          {
+            "note": "Extremely Randomised Trees is plausible for this dataset.",
+            "value": 0.65,
+            "metric": "extra_trees_classifier.expected_suitability",
+            "source": "algorithm_catalogue"
+          },
+          {
+            "note": "Logistic Regression is plausible for this dataset (it requires feature scaling).",
+            "value": 0.59,
+            "metric": "logistic_regression.expected_suitability",
+            "source": "algorithm_catalogue"
+          },
+          {
+            "note": "Gaussian Naive Bayes is plausible for this dataset.",
+            "value": 0.59,
+            "metric": "gaussian_naive_bayes.expected_suitability",
+            "source": "algorithm_catalogue"
+          },
+          {
+            "note": "Histogram Gradient Boosting is plausible for this dataset.",
+            "value": 0.57,
+            "metric": "hist_gradient_boosting_classifier.expected_suitability",
+            "source": "algorithm_catalogue"
+          }
+        ],
+        "findings": [
+          {
+            "title": "Decision Tree -> Scikit-learn",
+            "detail": "Decision Tree is plausible for this dataset. Preprocessing: median imputation, one-hot encoding.",
+            "library": "scikit-learn",
+            "category": "algorithm_analysis",
+            "severity": "info",
+            "algorithm": "decision_tree_classifier"
+          },
+          {
+            "title": "Random Forest -> Scikit-learn",
+            "detail": "Random Forest is plausible for this dataset. Preprocessing: median imputation, one-hot encoding.",
+            "library": "scikit-learn",
+            "category": "algorithm_analysis",
+            "severity": "info",
+            "algorithm": "random_forest_classifier"
+          },
+          {
+            "title": "Extremely Randomised Trees -> Scikit-learn",
+            "detail": "Extremely Randomised Trees is plausible for this dataset. Preprocessing: median imputation, one-hot encoding.",
+            "library": "scikit-learn",
+            "category": "algorithm_analysis",
+            "severity": "info",
+            "algorithm": "extra_trees_classifier"
+          },
+          {
+            "title": "Logistic Regression -> Scikit-learn",
+            "detail": "Logistic Regression is plausible for this dataset (it requires feature scaling). Preprocessing: median imputation, standard scaling, one-hot encoding.",
+            "library": "scikit-learn",
+            "category": "algorithm_analysis",
+            "severity": "info",
+            "algorithm": "logistic_regression"
+          },
+          {
+            "title": "Gaussian Naive Bayes -> Scikit-learn",
+            "detail": "Gaussian Naive Bayes is plausible for this dataset. Preprocessing: median imputation, one-hot encoding.",
+            "library": "scikit-learn",
+            "category": "algorithm_analysis",
+            "severity": "info",
+            "algorithm": "gaussian_naive_bayes"
+          },
+          {
+            "title": "Histogram Gradient Boosting -> Scikit-learn",
+            "detail": "Histogram Gradient Boosting is plausible for this dataset. Preprocessing: one-hot encoding.",
+            "library": "scikit-learn",
+            "category": "algorithm_analysis",
+            "severity": "info",
+            "algorithm": "hist_gradient_boosting_classifier"
+          }
+        ],
+        "tool_calls": [
+          {
+            "tool": "retrieve_documentation",
+            "error": null,
+            "status": "ok",
+            "summary": "Retrieved documentation for Decision Tree (scikit-learn).",
+            "arguments": {
+              "algorithm": "decision_tree_classifier"
+            },
+            "duration_ms": 0
+          },
+          {
+            "tool": "retrieve_documentation",
+            "error": null,
+            "status": "ok",
+            "summary": "Retrieved documentation for Random Forest (scikit-learn).",
+            "arguments": {
+              "algorithm": "random_forest_classifier"
+            },
+            "duration_ms": 0
+          },
+          {
+            "tool": "retrieve_documentation",
+            "error": null,
+            "status": "ok",
+            "summary": "Retrieved documentation for Extremely Randomised Trees (scikit-learn).",
+            "arguments": {
+              "algorithm": "extra_trees_classifier"
+            },
+            "duration_ms": 0
+          },
+          {
+            "tool": "retrieve_documentation",
+            "error": null,
+            "status": "ok",
+            "summary": "Retrieved documentation for Logistic Regression (scikit-learn).",
+            "arguments": {
+              "algorithm": "logistic_regression"
+            },
+            "duration_ms": 0
+          },
+          {
+            "tool": "retrieve_documentation",
+            "error": null,
+            "status": "ok",
+            "summary": "Retrieved documentation for Gaussian Naive Bayes (scikit-learn).",
+            "arguments": {
+              "algorithm": "gaussian_naive_bayes"
+            },
+            "duration_ms": 0
+          },
+          {
+            "tool": "retrieve_documentation",
+            "error": null,
+            "status": "ok",
+            "summary": "Retrieved documentation for Histogram Gradient Boosting (scikit-learn).",
+            "arguments": {
+              "algorithm": "hist_gradient_boosting_classifier"
+            },
+            "duration_ms": 0
+          },
+          {
+            "tool": "compare_algorithms",
+            "error": null,
+            "status": "ok",
+            "summary": "Compared 4 algorithms across 9 dimensions.",
+            "arguments": {
+              "algorithms": [
+                "decision_tree_classifier",
+                "random_forest_classifier",
+                "extra_trees_classifier",
+                "logistic_regression"
+              ]
+            },
+            "duration_ms": 0
+          }
+        ],
+        "output": {
+          "analyses": [
+            {
+              "name": "Decision Tree",
+              "library": "scikit-learn",
+              "algorithm": "decision_tree_classifier",
+              "estimator": "sklearn.tree.DecisionTreeClassifier",
+              "strengths": [
+                "Fully inspectable decision path",
+                "Handles mixed feature scales without preprocessing",
+                "Captures interactions automatically"
+              ],
+              "weaknesses": [
+                "High variance: small data changes reshape the tree",
+                "Overfits without depth or leaf-size constraints",
+                "Piecewise-constant predictions"
+              ],
+              "library_name": "Scikit-learn",
+              "documentation": "https://scikit-learn.org/stable/",
+              "training_cost": "low",
+              "fit_assessment": "Decision Tree is plausible for this dataset.",
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning.",
+              "interpretability": "high",
+              "data_requirements": [
+                "Encoded categoricals"
+              ],
+              "suitability_limits": [],
+              "suitability_drivers": [
+                "Captures interactions among the 1 categorical feature(s) automatically.",
+                "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+              ],
+              "expected_suitability": 0.65,
+              "preprocessing_requirements": [
+                "median imputation",
+                "one-hot encoding"
+              ],
+              "computational_considerations": "O(n*d*log n); very fast."
+            },
+            {
+              "name": "Random Forest",
+              "library": "scikit-learn",
+              "algorithm": "random_forest_classifier",
+              "estimator": "sklearn.ensemble.RandomForestClassifier",
+              "strengths": [
+                "Strong out-of-the-box accuracy with almost no tuning",
+                "Bagging suppresses the variance of individual trees",
+                "Handles mixed feature types and outliers without scaling",
+                "Provides impurity- and permutation-based feature importance"
+              ],
+              "weaknesses": [
+                "Larger memory footprint than a single model",
+                "Impurity importances are biased toward high-cardinality features",
+                "Usually a step behind tuned gradient boosting on tabular benchmarks"
+              ],
+              "library_name": "Scikit-learn",
+              "documentation": "https://scikit-learn.org/stable/",
+              "training_cost": "medium",
+              "fit_assessment": "Random Forest is plausible for this dataset.",
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning.",
+              "interpretability": "medium",
+              "data_requirements": [
+                "Encoded categoricals",
+                "No missing values in scikit-learn's implementation"
+              ],
+              "suitability_limits": [],
+              "suitability_drivers": [
+                "Captures interactions among the 1 categorical feature(s) automatically.",
+                "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+              ],
+              "expected_suitability": 0.65,
+              "preprocessing_requirements": [
+                "median imputation",
+                "one-hot encoding"
+              ],
+              "computational_considerations": "Embarrassingly parallel across trees; linear in the number of estimators."
+            },
+            {
+              "name": "Extremely Randomised Trees",
+              "library": "scikit-learn",
+              "algorithm": "extra_trees_classifier",
+              "estimator": "sklearn.ensemble.ExtraTreesClassifier",
+              "strengths": [
+                "Randomised split thresholds reduce variance further than bagging alone",
+                "Faster to train than Random Forest",
+                "Strong on noisy features"
+              ],
+              "weaknesses": [
+                "Higher bias than Random Forest",
+                "Less interpretable",
+                "Still needs many trees"
+              ],
+              "library_name": "Scikit-learn",
+              "documentation": "https://scikit-learn.org/stable/",
+              "training_cost": "medium",
+              "fit_assessment": "Extremely Randomised Trees is plausible for this dataset.",
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning.",
+              "interpretability": "medium",
+              "data_requirements": [
+                "Encoded categoricals"
+              ],
+              "suitability_limits": [],
+              "suitability_drivers": [
+                "Captures interactions among the 1 categorical feature(s) automatically.",
+                "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+              ],
+              "expected_suitability": 0.65,
+              "preprocessing_requirements": [
+                "median imputation",
+                "one-hot encoding"
+              ],
+              "computational_considerations": "Cheaper splits than Random Forest at equal tree count."
+            },
+            {
+              "name": "Logistic Regression",
+              "library": "scikit-learn",
+              "algorithm": "logistic_regression",
+              "estimator": "sklearn.linear_model.LogisticRegression",
+              "strengths": [
+                "Calibrated probability estimates",
+                "Coefficients are directly interpretable",
+                "Strong, low-variance baseline on small samples",
+                "Trains in seconds and provides a floor every other model must beat"
+              ],
+              "weaknesses": [
+                "Assumes a linear decision boundary in feature space",
+                "Cannot represent feature interactions unless they are engineered",
+                "Sensitive to multicollinearity and to unscaled features"
+              ],
+              "library_name": "Scikit-learn",
+              "documentation": "https://scikit-learn.org/stable/",
+              "training_cost": "very_low",
+              "fit_assessment": "Logistic Regression is plausible for this dataset (it requires feature scaling).",
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning.",
+              "interpretability": "high",
+              "data_requirements": [
+                "Numeric, scaled features",
+                "Encoded categoricals",
+                "No missing values"
+              ],
+              "suitability_limits": [
+                "Squared-error / distance objectives are distorted by outliers in 5 feature(s)."
+              ],
+              "suitability_drivers": [
+                "Low-variance linear models are well matched to a 569-row sample."
+              ],
+              "expected_suitability": 0.59,
+              "preprocessing_requirements": [
+                "median imputation",
+                "standard scaling",
+                "one-hot encoding"
+              ],
+              "computational_considerations": "O(n*d) per iteration; negligible cost at this scale."
+            },
+            {
+              "name": "Gaussian Naive Bayes",
+              "library": "scikit-learn",
+              "algorithm": "gaussian_naive_bayes",
+              "estimator": "sklearn.naive_bayes.GaussianNB",
+              "strengths": [
+                "Trains in a single pass over the data",
+                "Works surprisingly well with very few samples",
+                "Naturally multiclass"
+              ],
+              "weaknesses": [
+                "Assumes conditional independence of features, rarely true in tabular data",
+                "Assumes per-class Gaussian likelihoods",
+                "Probabilities are typically poorly calibrated"
+              ],
+              "library_name": "Scikit-learn",
+              "documentation": "https://scikit-learn.org/stable/",
+              "training_cost": "very_low",
+              "fit_assessment": "Gaussian Naive Bayes is plausible for this dataset.",
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning.",
+              "interpretability": "medium",
+              "data_requirements": [
+                "Numeric features",
+                "No missing values"
+              ],
+              "suitability_limits": [
+                "Squared-error / distance objectives are distorted by outliers in 5 feature(s)."
+              ],
+              "suitability_drivers": [
+                "Low-variance probabilistic models are well matched to a 569-row sample."
+              ],
+              "expected_suitability": 0.59,
+              "preprocessing_requirements": [
+                "median imputation",
+                "one-hot encoding"
+              ],
+              "computational_considerations": "O(n*d) single pass; the cheapest option in the catalogue."
+            },
+            {
+              "name": "Histogram Gradient Boosting",
+              "library": "scikit-learn",
+              "algorithm": "hist_gradient_boosting_classifier",
+              "estimator": "sklearn.ensemble.HistGradientBoostingClassifier",
+              "strengths": [
+                "Histogram binning gives near-linear scaling in sample count",
+                "Native missing-value handling with learned default directions",
+                "Sequential boosting corrects the residual errors of earlier trees",
+                "Competitive with XGBoost without an extra dependency"
+              ],
+              "weaknesses": [
+                "Opaque compared with a single tree",
+                "More hyperparameters to tune",
+                "Can overfit small datasets without early stopping"
+              ],
+              "library_name": "Scikit-learn",
+              "documentation": "https://scikit-learn.org/stable/",
+              "training_cost": "medium",
+              "fit_assessment": "Histogram Gradient Boosting is plausible for this dataset.",
+              "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning.",
+              "interpretability": "low",
+              "data_requirements": [
+                "Encoded categoricals"
+              ],
+              "suitability_limits": [
+                "Boosting can overfit a 569-row sample without early stopping."
+              ],
+              "suitability_drivers": [
+                "Captures interactions among the 1 categorical feature(s) automatically.",
+                "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+              ],
+              "expected_suitability": 0.57,
+              "preprocessing_requirements": [
+                "one-hot encoding"
+              ],
+              "computational_considerations": "O(n*d) per boosting round after binning."
+            }
+          ],
+          "libraries": [
+            "scikit-learn"
+          ]
+        }
+      },
+      "history": [
+        {
+          "iteration": 1,
+          "status": "complete",
+          "summary": "Completed algorithm analysis for 6 candidates across 1 library.",
+          "duration_ms": 3029,
+          "finished_at": "2026-11-23T04:14:39.210924+00:00"
+        },
+        {
+          "iteration": 2,
+          "status": "complete",
+          "summary": "Completed algorithm analysis for 6 candidates across 1 library.",
+          "duration_ms": 3031,
+          "finished_at": "2026-11-23T04:14:55.133812+00:00"
+        },
+        {
+          "iteration": 3,
+          "status": "complete",
+          "summary": "Completed algorithm analysis for 6 candidates across 1 library.",
+          "duration_ms": 3026,
+          "finished_at": "2026-11-23T04:15:04.228182+00:00"
+        }
+      ]
+    },
+    {
+      "agent": "skeptic_agent",
+      "name": "Adversarial / Skeptic Agent",
+      "role": "Challenges the recommendation before it is trusted",
+      "description": "Attacks the current recommendation from every angle ALTAIR can check: evidence basis, hidden assumptions, sample size, class imbalance, preprocessing, leakage, and whether a simpler model would do. Issues a PASS or REJECT verdict; a REJECT returns the pipeline to multi-agent analysis.",
+      "tools": [
+        "analyze_features",
+        "compare_algorithms"
+      ],
+      "order": 4,
+      "status": "complete",
+      "current_task": "Adversarial verification of the current recommendation",
+      "summary": "REJECT: 1 challenge(s), 1 blocking.",
+      "iteration": 3,
+      "reasoning_source": "deterministic",
+      "llm_model": null,
+      "duration_ms": 3027,
+      "started_at": "2026-11-23T04:15:04.235518+00:00",
+      "finished_at": "2026-11-23T04:15:07.263864+00:00",
+      "error": null,
+      "run_count": 3,
+      "detail": {
+        "rationale": [
+          "Verdict REJECT: 1 challenge(s) raised across 10 adversarial checks (1 high, 0 medium, 0 low severity).",
+          "REJECT is driven by suspicious_performance. Decision Tree should not be presented as the recommendation until these are addressed, so the pipeline returns to multi-agent analysis."
+        ],
+        "evidence": [
+          {
+            "note": "Logistic Regression reached roc_auc=0.9954 on the held-out split.",
+            "value": "high",
+            "metric": "suspicious_performance",
+            "source": "adversarial_check"
+          }
+        ],
+        "findings": [
+          {
+            "code": "suspicious_performance",
+            "title": "Is a near-perfect score believable?",
+            "detail": "Scores this high on real tabular data almost always indicate leakage, a duplicated target column, or an artificial dataset - not a genuinely solved problem.",
+            "blocking": true,
+            "category": "challenge",
+            "evidence": "Logistic Regression reached roc_auc=0.9954 on the held-out split.",
+            "severity": "high",
+            "recommendation": "Audit the feature set for a column derived from the target before reporting this result."
+          }
+        ],
+        "tool_calls": [
+          {
+            "tool": "analyze_features",
+            "error": null,
+            "status": "ok",
+            "summary": "Analysed 31 features; 10 measured target associations returned.",
+            "arguments": {
+              "top_k": 10
+            },
+            "duration_ms": 0
+          }
+        ],
+        "output": {
+          "verdict": "REJECT",
+          "challenges": [
+            {
+              "code": "suspicious_performance",
+              "risk": "Scores this high on real tabular data almost always indicate leakage, a duplicated target column, or an artificial dataset - not a genuinely solved problem.",
+              "blocking": true,
+              "evidence": "Logistic Regression reached roc_auc=0.9954 on the held-out split.",
+              "severity": "high",
+              "challenge": "Is a near-perfect score believable?",
+              "recommendation": "Audit the feature set for a column derived from the target before reporting this result."
+            }
+          ],
+          "severity_counts": {
+            "low": 0,
+            "high": 1,
+            "medium": 0
+          },
+          "checks_performed": [
+            "Whether the recommendation rests on measured evidence or on heuristics alone",
+            "Whether a simpler, more interpretable model would be sufficient",
+            "Whether the dataset is large enough for the proposed model",
+            "Whether the dataset exceeds the proposed algorithm's practical scale",
+            "Whether class imbalance is distorting the decision",
+            "Whether any feature leaks the target",
+            "Whether the required preprocessing is appropriate for this data",
+            "Whether duplicate rows inflate held-out performance",
+            "Whether the target and task identification are themselves reliable",
+            "Whether the measured results are plausible and separable"
+          ],
+          "blocking_challenges": [
+            {
+              "code": "suspicious_performance",
+              "risk": "Scores this high on real tabular data almost always indicate leakage, a duplicated target column, or an artificial dataset - not a genuinely solved problem.",
+              "blocking": true,
+              "evidence": "Logistic Regression reached roc_auc=0.9954 on the held-out split.",
+              "severity": "high",
+              "challenge": "Is a near-perfect score believable?",
+              "recommendation": "Audit the feature set for a column derived from the target before reporting this result."
+            }
+          ],
+          "challenged_algorithm": "decision_tree_classifier"
+        }
+      },
+      "history": [
+        {
+          "iteration": 1,
+          "status": "complete",
+          "summary": "PASS: 1 challenge(s), 0 blocking.",
+          "duration_ms": 3031,
+          "finished_at": "2026-11-23T04:14:42.256804+00:00"
+        },
+        {
+          "iteration": 2,
+          "status": "complete",
+          "summary": "REJECT: 1 challenge(s), 1 blocking.",
+          "duration_ms": 3019,
+          "finished_at": "2026-11-23T04:14:58.163259+00:00"
+        },
+        {
+          "iteration": 3,
+          "status": "complete",
+          "summary": "REJECT: 1 challenge(s), 1 blocking.",
+          "duration_ms": 3027,
+          "finished_at": "2026-11-23T04:15:07.263864+00:00"
+        }
+      ]
+    },
+    {
+      "agent": "experiment_agent",
+      "name": "Experiment Agent",
+      "role": "Executes and measures the candidate comparison",
+      "description": "Converts the candidate shortlist into an executable experiment: preprocessing, train/test split, stratified cross-validation, training, evaluation and metric recording. It reports measured numbers only - it never estimates a score.",
+      "tools": [
+        "create_experiment",
+        "run_experiment",
+        "track_experiment",
+        "compare_models"
+      ],
+      "order": 5,
+      "status": "complete",
+      "current_task": "Model training, cross-validation and evaluation",
+      "summary": "6 model(s) evaluated; Logistic Regression leads on ROC-AUC (0.9954).",
+      "iteration": 3,
+      "reasoning_source": "deterministic",
+      "llm_model": null,
+      "duration_ms": 3732,
+      "started_at": "2026-11-23T04:15:07.271929+00:00",
+      "finished_at": "2026-11-23T04:15:11.006446+00:00",
+      "error": null,
+      "run_count": 2,
+      "detail": {
+        "rationale": [
+          "Trained 6 of 6 candidates on 455 training rows and evaluated them on 114 held-out rows, with 5-fold cross-validation on the training split only.",
+          "Selection metric: ROC-AUC. Classes are imbalanced (1.7:1), so accuracy is misleading. ROC-AUC is threshold-free and insensitive to the base rate, making it the appropriate selection metric.",
+          "Preprocessing was fitted inside each model's pipeline on training folds only, so no test-set statistics reached any model."
+        ],
+        "evidence": [
+          {
+            "note": "CV 0.9954 +/- 0.0048",
+            "value": 0.995356,
+            "metric": "logistic_regression.roc_auc",
+            "source": "held_out_test_split"
+          },
+          {
+            "note": "CV 0.9937 +/- 0.0045",
+            "value": 0.993705,
+            "metric": "hist_gradient_boosting_classifier.roc_auc",
+            "source": "held_out_test_split"
+          },
+          {
+            "note": "CV 0.9922 +/- 0.0052",
+            "value": 0.992157,
+            "metric": "extra_trees_classifier.roc_auc",
+            "source": "held_out_test_split"
+          },
+          {
+            "note": "CV 0.9896 +/- 0.0057",
+            "value": 0.989628,
+            "metric": "random_forest_classifier.roc_auc",
+            "source": "held_out_test_split"
+          },
+          {
+            "note": "CV 0.9878 +/- 0.0075",
+            "value": 0.987822,
+            "metric": "gaussian_naive_bayes.roc_auc",
+            "source": "held_out_test_split"
+          },
+          {
+            "note": "CV 0.9496 +/- 0.0291",
+            "value": 0.949639,
+            "metric": "decision_tree_classifier.roc_auc",
+            "source": "held_out_test_split"
+          }
+        ],
+        "findings": [
+          {
+            "title": "#1 Logistic Regression",
+            "detail": "ROC-AUC 0.9954, cross-validation 0.9954 +/- 0.0048, trained in 0.00s.",
+            "category": "result",
+            "severity": "info",
+            "algorithm": "logistic_regression",
+            "primary_score": 0.995356
+          },
+          {
+            "title": "#2 Histogram Gradient Boosting",
+            "detail": "ROC-AUC 0.9937, cross-validation 0.9937 +/- 0.0045, trained in 0.32s.",
+            "category": "result",
+            "severity": "info",
+            "algorithm": "hist_gradient_boosting_classifier",
+            "primary_score": 0.993705
+          },
+          {
+            "title": "#3 Extremely Randomised Trees",
+            "detail": "ROC-AUC 0.9922, cross-validation 0.9922 +/- 0.0052, trained in 0.11s.",
+            "category": "result",
+            "severity": "info",
+            "algorithm": "extra_trees_classifier",
+            "primary_score": 0.992157
+          },
+          {
+            "title": "#4 Random Forest",
+            "detail": "ROC-AUC 0.9896, cross-validation 0.9896 +/- 0.0057, trained in 0.15s.",
+            "category": "result",
+            "severity": "info",
+            "algorithm": "random_forest_classifier",
+            "primary_score": 0.989628
+          },
+          {
+            "title": "#5 Gaussian Naive Bayes",
+            "detail": "ROC-AUC 0.9878, cross-validation 0.9878 +/- 0.0075, trained in 0.00s.",
+            "category": "result",
+            "severity": "info",
+            "algorithm": "gaussian_naive_bayes",
+            "primary_score": 0.987822
+          },
+          {
+            "title": "#6 Decision Tree",
+            "detail": "ROC-AUC 0.9496, cross-validation 0.9496 +/- 0.0291, trained in 0.01s.",
+            "category": "result",
+            "severity": "info",
+            "algorithm": "decision_tree_classifier",
+            "primary_score": 0.949639
+          },
+          {
+            "title": "Separation between the top two models",
+            "detail": "The 0.0017 roc_auc gap between Logistic Regression and Histogram Gradient Boosting is within the 0.0046 cross-validation standard deviation, so the ranking is not supported by the evidence.",
+            "category": "separation",
+            "severity": "medium"
+          }
+        ],
+        "tool_calls": [
+          {
+            "tool": "create_experiment",
+            "error": null,
+            "status": "ok",
+            "summary": "Created experiment with 6 candidate(s).",
+            "arguments": {
+              "name": "Iteration 3 candidate comparison",
+              "candidates": [
+                "decision_tree_classifier",
+                "random_forest_classifier",
+                "extra_trees_classifier",
+                "logistic_regression",
+                "gaussian_naive_bayes",
+                "hist_gradient_boosting_classifier"
+              ]
+            },
+            "duration_ms": 3
+          },
+          {
+            "tool": "run_experiment",
+            "error": null,
+            "status": "ok",
+            "summary": "Evaluated 6 model(s); winner logistic_regression on roc_auc.",
+            "arguments": {
+              "experiment_id": "dcdd1c61-a52a-4533-aef4-cc66aaa00b3c"
+            },
+            "duration_ms": 3726
+          },
+          {
+            "tool": "track_experiment",
+            "error": null,
+            "status": "ok",
+            "summary": "Metrics recorded via database.",
+            "arguments": {
+              "experiment_id": "dcdd1c61-a52a-4533-aef4-cc66aaa00b3c"
+            },
+            "duration_ms": 2
+          },
+          {
+            "tool": "compare_models",
+            "error": null,
+            "status": "ok",
+            "summary": "Ranked 6 models by roc_auc. Leader: Logistic Regression.",
+            "arguments": {},
+            "duration_ms": 0
+          }
+        ],
+        "output": {
+          "ran": true,
+          "failed": [],
+          "ranking": [
+            {
+              "name": "Logistic Regression",
+              "cv_std": 0.004752,
+              "cv_mean": 0.995356,
+              "library": "scikit-learn",
+              "metrics": {
+                "roc_auc": 0.9953703703703703,
+                "accuracy": 0.9736842105263158,
+                "f1_macro": 0.9715828832571666,
+                "log_loss": 0.07861971003234423,
+                "f1_weighted": 0.9736164257756981,
+                "recall_macro": 0.9692460317460317,
+                "precision_macro": 0.9741062479117941,
+                "average_precision": 0.9931011971184138,
+                "balanced_accuracy": 0.9692460317460317,
+                "matthews_corrcoef": 0.9433397594898876
+              },
+              "algorithm": "logistic_regression",
+              "primary_score": 0.995356,
+              "train_seconds": 0.0044
+            },
+            {
+              "name": "Histogram Gradient Boosting",
+              "cv_std": 0.004491,
+              "cv_mean": 0.993705,
+              "library": "scikit-learn",
+              "metrics": {
+                "roc_auc": 0.996031746031746,
+                "accuracy": 0.9736842105263158,
+                "f1_macro": 0.9712773998488284,
+                "log_loss": 0.13449238961850646,
+                "f1_weighted": 0.9734654095556351,
+                "recall_macro": 0.9642857142857143,
+                "precision_macro": 0.98,
+                "average_precision": 0.9947089947089948,
+                "balanced_accuracy": 0.9642857142857143,
+                "matthews_corrcoef": 0.9441549509633318
+              },
+              "algorithm": "hist_gradient_boosting_classifier",
+              "primary_score": 0.993705,
+              "train_seconds": 0.3206
+            },
+            {
+              "name": "Extremely Randomised Trees",
+              "cv_std": 0.005185,
+              "cv_mean": 0.992157,
+              "library": "scikit-learn",
+              "metrics": {
+                "roc_auc": 0.9986772486772486,
+                "accuracy": 0.9649122807017544,
+                "f1_macro": 0.9614864864864865,
+                "log_loss": 0.10099595345644383,
+                "f1_weighted": 0.9645092460881936,
+                "recall_macro": 0.9523809523809523,
+                "precision_macro": 0.9736842105263157,
+                "average_precision": 0.9978103292056781,
+                "balanced_accuracy": 0.9523809523809523,
+                "matthews_corrcoef": 0.9258200997725514
+              },
+              "algorithm": "extra_trees_classifier",
+              "primary_score": 0.992157,
+              "train_seconds": 0.1107
+            },
+            {
+              "name": "Random Forest",
+              "cv_std": 0.005653,
+              "cv_mean": 0.989628,
+              "library": "scikit-learn",
+              "metrics": {
+                "roc_auc": 0.9980158730158729,
+                "accuracy": 0.9736842105263158,
+                "f1_macro": 0.9712773998488284,
+                "log_loss": 0.10272996523774976,
+                "f1_weighted": 0.9734654095556351,
+                "recall_macro": 0.9642857142857143,
+                "precision_macro": 0.98,
+                "average_precision": 0.9967245586077123,
+                "balanced_accuracy": 0.9642857142857143,
+                "matthews_corrcoef": 0.9441549509633318
+              },
+              "algorithm": "random_forest_classifier",
+              "primary_score": 0.989628,
+              "train_seconds": 0.1466
+            },
+            {
+              "name": "Gaussian Naive Bayes",
+              "cv_std": 0.007475,
+              "cv_mean": 0.987822,
+              "library": "scikit-learn",
+              "metrics": {
+                "roc_auc": 0.9933862433862434,
+                "accuracy": 0.9385964912280702,
+                "f1_macro": 0.9313666465984347,
+                "log_loss": 0.4085819365648878,
+                "f1_weighted": 0.9372286827846255,
+                "recall_macro": 0.9166666666666667,
+                "precision_macro": 0.9556962025316456,
+                "average_precision": 0.9889766326402534,
+                "balanced_accuracy": 0.9166666666666667,
+                "matthews_corrcoef": 0.8714893406611902
+              },
+              "algorithm": "gaussian_naive_bayes",
+              "primary_score": 0.987822,
+              "train_seconds": 0.0029
+            },
+            {
+              "name": "Decision Tree",
+              "cv_std": 0.029124,
+              "cv_mean": 0.949639,
+              "library": "scikit-learn",
+              "metrics": {
+                "roc_auc": 0.9232804232804233,
+                "accuracy": 0.9122807017543859,
+                "f1_macro": 0.9057539682539683,
+                "log_loss": 2.244455058786389,
+                "f1_weighted": 0.9122807017543859,
+                "recall_macro": 0.9057539682539683,
+                "precision_macro": 0.9057539682539683,
+                "average_precision": 0.8796349848981427,
+                "balanced_accuracy": 0.9057539682539683,
+                "matthews_corrcoef": 0.8115079365079365
+              },
+              "algorithm": "decision_tree_classifier",
+              "primary_score": 0.949639,
+              "train_seconds": 0.0085
+            }
+          ],
+          "skipped": [],
+          "cv_folds": 5,
+          "separation": {
+            "gap": 0.001651,
+            "leader": "logistic_regression",
+            "cv_noise": 0.004622,
+            "runner_up": "hist_gradient_boosting_classifier",
+            "interpretation": "The 0.0017 roc_auc gap between Logistic Regression and Histogram Gradient Boosting is within the 0.0046 cross-validation standard deviation, so the ranking is not supported by the evidence.",
+            "statistically_separated": false
+          },
+          "n_test_rows": 114,
+          "n_train_rows": 455,
+          "experiment_id": "dcdd1c61-a52a-4533-aef4-cc66aaa00b3c",
+          "primary_metric": "roc_auc",
+          "primary_metric_reason": "Classes are imbalanced (1.7:1), so accuracy is misleading. ROC-AUC is threshold-free and insensitive to the base rate, making it the appropriate selection metric."
+        }
+      },
+      "history": [
+        {
+          "iteration": 1,
+          "status": "complete",
+          "summary": "6 model(s) evaluated; Logistic Regression leads on ROC-AUC (0.9954).",
+          "duration_ms": 3760,
+          "finished_at": "2026-11-23T04:14:46.026832+00:00"
+        },
+        {
+          "iteration": 3,
+          "status": "complete",
+          "summary": "6 model(s) evaluated; Logistic Regression leads on ROC-AUC (0.9954).",
+          "duration_ms": 3732,
+          "finished_at": "2026-11-23T04:15:11.006446+00:00"
+        }
+      ]
+    },
+    {
+      "agent": "reflection_agent",
+      "name": "Self-Reflection Agent",
+      "role": "Audits the original recommendation against measured evidence",
+      "description": "Receives the original recommendation, the agent reasoning, the adversarial findings and the experimental results, and answers one question: was the original recommendation supported? If not, it identifies the failure, revises the candidate ranking and returns the pipeline to multi-agent analysis.",
+      "tools": [
+        "compare_models",
+        "evaluate_model"
+      ],
+      "order": 6,
+      "status": "complete",
+      "current_task": "Self-reflection on the recommendation",
+      "summary": "Original recommendation not supported; revising to Logistic Regression.",
+      "iteration": 3,
+      "reasoning_source": "deterministic",
+      "llm_model": null,
+      "duration_ms": 3028,
+      "started_at": "2026-11-23T04:15:11.007745+00:00",
+      "finished_at": "2026-11-23T04:15:14.036458+00:00",
+      "error": null,
+      "run_count": 2,
+      "detail": {
+        "rationale": [
+          "The original recommendation Decision Tree was outperformed by Logistic Regression on ROC-AUC (0.9496 vs 0.9954). The 0.0457 gap exceeds the 0.0291 cross-validation standard deviation, so the difference is supported by the evidence rather than being fold noise.",
+          "Cross-validation and the held-out split disagree about the winner (cross-validation favours logistic_regression, the held-out split favours extra_trees_classifier). ALTAIR selects on the cross-validated estimate, and this disagreement is recorded as a limitation.",
+          "1 unresolved blocking challenge(s) from adversarial verification remain: Is a near-perfect score believable?",
+          "The top two models are not statistically separated, so the final recommendation is reported with reduced confidence."
+        ],
+        "evidence": [
+          {
+            "note": "Classes are imbalanced (1.7:1), so accuracy is misleading. ROC-AUC is threshold-free and insensitive to the base rate, making it the appropriate selection metric.",
+            "value": "ROC-AUC",
+            "metric": "selection_metric",
+            "source": "experiment"
+          },
+          {
+            "note": "ROC-AUC=0.9954",
+            "value": "Logistic Regression",
+            "metric": "empirical_winner",
+            "source": "experiment"
+          },
+          {
+            "note": "cross-validation std 0.0291",
+            "value": 0.045717,
+            "metric": "gap_vs_cv_noise",
+            "source": "experiment"
+          },
+          {
+            "note": "CV: logistic_regression, holdout: extra_trees_classifier",
+            "value": "disagree",
+            "metric": "cv_vs_holdout_agreement",
+            "source": "experiment"
+          },
+          {
+            "note": "",
+            "value": 1,
+            "metric": "unresolved_blocking_challenges",
+            "source": "adversarial_verification"
+          },
+          {
+            "note": "The 0.0017 roc_auc gap between Logistic Regression and Histogram Gradient Boosting is within the 0.0046 cross-validation standard deviation, so the ranking is not supported by the evidence.",
+            "value": "within noise",
+            "metric": "ranking_separation",
+            "source": "experiment"
+          }
+        ],
+        "findings": [
+          {
+            "title": "Was the original recommendation supported?",
+            "detail": "NO. The original recommendation Decision Tree was outperformed by Logistic Regression on ROC-AUC (0.9496 vs 0.9954). The 0.0457 gap exceeds the 0.0291 cross-validation standard deviation, so the difference is supported by the evidence rather than being fold noise. Cross-validation and the held-out split disagree about the winner (cross-validation favours logistic_regression, the held-out split favours extra_trees_classifier). ALTAIR selects on the cross-validated estimate, and this disagreement is recorded as a limitation. 1 unresolved blocking challenge(s) from adversarial verification remain: Is a near-perfect score believable? The top two models are not statistically separated, so the final recommendation is reported with reduced confidence.",
+            "category": "reflection",
+            "severity": "high"
+          },
+          {
+            "title": "Should the recommendation change?",
+            "detail": "YES - revise to Logistic Regression.",
+            "category": "reflection",
+            "severity": "high"
+          },
+          {
+            "code": "outperformed_by_alternative",
+            "title": "Identified failure",
+            "detail": "A different candidate outperformed the original by more than cross-validation noise.",
+            "category": "failure_mode",
+            "severity": "high"
+          }
+        ],
+        "tool_calls": [
+          {
+            "tool": "compare_models",
+            "error": null,
+            "status": "ok",
+            "summary": "Ranked 6 models by roc_auc. Leader: Logistic Regression.",
+            "arguments": {},
+            "duration_ms": 0
+          },
+          {
+            "tool": "evaluate_model",
+            "error": null,
+            "status": "ok",
+            "summary": "logistic_regression: accuracy=0.9737, balanced_accuracy=0.9692, precision_macro=0.9741, recall_macro=0.9692",
+            "arguments": {
+              "algorithm": "logistic_regression"
+            },
+            "duration_ms": 0
+          }
+        ],
+        "output": {
+          "verdict": "revised",
+          "evidence": [
+            {
+              "note": "Classes are imbalanced (1.7:1), so accuracy is misleading. ROC-AUC is threshold-free and insensitive to the base rate, making it the appropriate selection metric.",
+              "value": "ROC-AUC",
+              "metric": "selection_metric",
+              "source": "experiment"
+            },
+            {
+              "note": "ROC-AUC=0.9954",
+              "value": "Logistic Regression",
+              "metric": "empirical_winner",
+              "source": "experiment"
+            },
+            {
+              "note": "cross-validation std 0.0291",
+              "value": 0.045717,
+              "metric": "gap_vs_cv_noise",
+              "source": "experiment"
+            },
+            {
+              "note": "CV: logistic_regression, holdout: extra_trees_classifier",
+              "value": "disagree",
+              "metric": "cv_vs_holdout_agreement",
+              "source": "experiment"
+            },
+            {
+              "note": "",
+              "value": 1,
+              "metric": "unresolved_blocking_challenges",
+              "source": "adversarial_verification"
+            },
+            {
+              "note": "The 0.0017 roc_auc gap between Logistic Regression and Histogram Gradient Boosting is within the 0.0046 cross-validation standard deviation, so the ranking is not supported by the evidence.",
+              "value": "within noise",
+              "metric": "ranking_separation",
+              "source": "experiment"
+            }
+          ],
+          "supported": false,
+          "explanation": "The original recommendation Decision Tree was outperformed by Logistic Regression on ROC-AUC (0.9496 vs 0.9954). The 0.0457 gap exceeds the 0.0291 cross-validation standard deviation, so the difference is supported by the evidence rather than being fold noise. Cross-validation and the held-out split disagree about the winner (cross-validation favours logistic_regression, the held-out split favours extra_trees_classifier). ALTAIR selects on the cross-validated estimate, and this disagreement is recorded as a limitation. 1 unresolved blocking challenge(s) from adversarial verification remain: Is a near-perfect score believable? The top two models are not statistically separated, so the final recommendation is reported with reduced confidence.",
+          "failure_mode": "outperformed_by_alternative",
+          "should_change": true,
+          "revised_ranking": [
+            {
+              "name": "Logistic Regression",
+              "rank": 1,
+              "cv_std": 0.004752,
+              "cv_mean": 0.995356,
+              "library": "scikit-learn",
+              "algorithm": "logistic_regression",
+              "primary_score": 0.995356
+            },
+            {
+              "name": "Histogram Gradient Boosting",
+              "rank": 2,
+              "cv_std": 0.004491,
+              "cv_mean": 0.993705,
+              "library": "scikit-learn",
+              "algorithm": "hist_gradient_boosting_classifier",
+              "primary_score": 0.993705
+            },
+            {
+              "name": "Extremely Randomised Trees",
+              "rank": 3,
+              "cv_std": 0.005185,
+              "cv_mean": 0.992157,
+              "library": "scikit-learn",
+              "algorithm": "extra_trees_classifier",
+              "primary_score": 0.992157
+            },
+            {
+              "name": "Random Forest",
+              "rank": 4,
+              "cv_std": 0.005653,
+              "cv_mean": 0.989628,
+              "library": "scikit-learn",
+              "algorithm": "random_forest_classifier",
+              "primary_score": 0.989628
+            },
+            {
+              "name": "Gaussian Naive Bayes",
+              "rank": 5,
+              "cv_std": 0.007475,
+              "cv_mean": 0.987822,
+              "library": "scikit-learn",
+              "algorithm": "gaussian_naive_bayes",
+              "primary_score": 0.987822
+            },
+            {
+              "name": "Decision Tree",
+              "rank": 6,
+              "cv_std": 0.029124,
+              "cv_mean": 0.949639,
+              "library": "scikit-learn",
+              "algorithm": "decision_tree_classifier",
+              "primary_score": 0.949639
+            }
+          ],
+          "empirical_winner": "logistic_regression",
+          "revised_algorithm": "Logistic Regression",
+          "original_algorithm": "Decision Tree",
+          "preferred_algorithm": "logistic_regression",
+          "original_algorithm_key": "decision_tree_classifier"
+        }
+      },
+      "history": [
+        {
+          "iteration": 1,
+          "status": "complete",
+          "summary": "Original recommendation not supported; revising to Logistic Regression.",
+          "duration_ms": 3022,
+          "finished_at": "2026-11-23T04:14:49.051280+00:00"
+        },
+        {
+          "iteration": 3,
+          "status": "complete",
+          "summary": "Original recommendation not supported; revising to Logistic Regression.",
+          "duration_ms": 3028,
+          "finished_at": "2026-11-23T04:15:14.036458+00:00"
+        }
+      ]
+    }
+  ]
+}

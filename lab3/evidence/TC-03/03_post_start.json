@@ -1,0 +1,21 @@
+{
+  "client": "clientTC03",
+  "method": "POST",
+  "url": "http://localhost:8000/api/analysis/baf375da-1c73-4c53-9bf1-0b58897ee1f8/start",
+  "request_json": {
+    "force": false
+  },
+  "request_form_fields": null,
+  "request_file_field": null,
+  "started_at": "2026-11-23T04:13:36.288903+00:00",
+  "finished_at": "2026-11-23T04:13:36.290864+00:00",
+  "status_code": 409,
+  "response_json": {
+    "detail": {
+      "code": "workflow_state",
+      "message": "This project has no dataset.",
+      "remedy": "Upload a CSV dataset before starting the analysis.",
+      "details": {}
+    }
+  }
+}

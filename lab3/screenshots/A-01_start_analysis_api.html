@@ -1,0 +1,70 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>A-01</title>
+<style>
+body { font-family: -apple-system, Segoe UI, sans-serif; margin: 24px; background: #fff; color: #111; }
+h1 { font-size: 18px; margin-bottom: 4px; }
+h2 { font-size: 13px; color: #555; font-weight: normal; margin-top: 0; }
+h3 { font-size: 13px; color: #333; margin: 20px 0 4px; }
+pre { background: #f6f6f6; border: 1px solid #ddd; padding: 10px; font-size: 12px;
+       white-space: pre-wrap; word-break: break-word; }
+.meta { font-size: 12px; color: #666; margin-bottom: 16px; }
+</style></head>
+<body>
+<h1>Captured raw output - not edited</h1>
+<h2>Test A-01: POST /api/analysis/{id}/start - request/response</h2>
+<div class="meta">Captured: 2026-11-23 04:09:53 UTC | Baseline commit: 21ab184</div>
+<h3>lab3/evidence/A/09_A01_start_response.json</h3><pre>{
+  &quot;request_time&quot;: &quot;2026-11-23T04:08:05.562457+00:00&quot;,
+  &quot;response_time&quot;: &quot;2026-11-23T04:08:05.572136+00:00&quot;,
+  &quot;status_code&quot;: 202,
+  &quot;body&quot;: {
+    &quot;started&quot;: true,
+    &quot;status&quot;: &quot;analyzing&quot;,
+    &quot;message&quot;: &quot;Multi-agent analysis started.&quot;
+  }
+}</pre><h3>lab3/evidence/A/11_A01_status_immediately_after_start.json</h3><pre>{
+  &quot;id&quot;: &quot;0428e887-e7d8-4252-81ec-7b0a21295a31&quot;,
+  &quot;name&quot;: &quot;LA3-A deterministic&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;status&quot;: &quot;analyzing&quot;,
+  &quot;status_detail&quot;: &quot;Starting multi-agent analysis.&quot;,
+  &quot;detected_task&quot;: &quot;binary_classification&quot;,
+  &quot;task_confidence&quot;: 0.96,
+  &quot;current_iteration&quot;: 0,
+  &quot;is_demo&quot;: false,
+  &quot;created_at&quot;: &quot;2026-11-23T04:08:03.497942Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-11-23T04:08:05.567570Z&quot;,
+  &quot;dataset&quot;: {
+    &quot;id&quot;: &quot;02928c23-cbae-42e0-9ece-42578984ebd2&quot;,
+    &quot;project_id&quot;: &quot;0428e887-e7d8-4252-81ec-7b0a21295a31&quot;,
+    &quot;name&quot;: &quot;breast_cancer.csv&quot;,
+    &quot;original_filename&quot;: &quot;breast_cancer.csv&quot;,
+    &quot;size_bytes&quot;: 124869,
+    &quot;file_format&quot;: &quot;csv&quot;,
+    &quot;n_rows&quot;: 569,
+    &quot;n_columns&quot;: 31,
+    &quot;target_column&quot;: &quot;diagnosis&quot;,
+    &quot;target_source&quot;: &quot;user&quot;,
+    &quot;profiling_status&quot;: &quot;profiled&quot;,
+    &quot;profiling_error&quot;: null,
+    &quot;created_at&quot;: &quot;2026-11-23T04:08:03.516619+00:00&quot;,
+    &quot;summary&quot;: {
+      &quot;rows&quot;: 569,
+      &quot;columns&quot;: 31,
+      &quot;numerical_features&quot;: 30,
+      &quot;categorical_features&quot;: 1,
+      &quot;datetime_features&quot;: 0,
+      &quot;text_features&quot;: 0,
+      &quot;missing_ratio&quot;: 0.0,
+      &quot;duplicate_rows&quot;: 0,
+      &quot;detected_task&quot;: &quot;binary_classification&quot;,
+      &quot;task_confidence&quot;: 0.96,
+      &quot;task_reason&quot;: &quot;Target variable has exactly 2 distinct values (malignant, benign).&quot;,
+      &quot;imbalance_ratio&quot;: 1.684
+    }
+  },
+  &quot;experiment_count&quot;: 0,
+  &quot;agent_run_count&quot;: 0,
+  &quot;recommendation&quot;: null
+}</pre>
+</body></html>

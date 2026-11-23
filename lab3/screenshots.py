@@ -45,7 +45,8 @@ def ui(name: str, path: str, wait_text: str | None = None, *, click_selectors: l
         context = new_context(browser)
     page = context.new_page()
     try:
-        page.goto(f"{FRONTEND_BASE}{path}", wait_until="networkidle", timeout=60000)
+        target = path if path.startswith("http") else f"{FRONTEND_BASE}{path}"
+        page.goto(target, wait_until="networkidle", timeout=60000)
         page.wait_for_timeout(2000)
         if wait_text:
             page.get_by_text(wait_text).first.wait_for(timeout=30000)

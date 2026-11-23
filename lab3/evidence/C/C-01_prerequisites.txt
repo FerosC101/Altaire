@@ -1,0 +1,11 @@
+=== git --version ===
+git version 2.54.0 (Apple Git-157)
+=== docker --version ===
+Docker version 29.9.3, build 5457199
+=== docker compose version ===
+Docker Compose version v5.7.0
+=== OS version ===
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+Darwin Ailas-MacBook-Pro.local 27.2.0 Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:58 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6050 arm64

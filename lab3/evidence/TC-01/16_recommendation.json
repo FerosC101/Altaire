@@ -1,0 +1,3146 @@
+{
+  "project_id": "0d797c2a-8c5c-4f88-9c15-ddc817e7cd8b",
+  "status": "complete",
+  "is_final": true,
+  "iteration": 3,
+  "initial": {
+    "id": "1d12f0c0-2e1b-4eda-861c-bfea2a4c5023",
+    "iteration": 1,
+    "stage": "initial",
+    "algorithm": "decision_tree_classifier",
+    "algorithm_name": "Decision Tree",
+    "library": "scikit-learn",
+    "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning.",
+    "confidence": 0.7125,
+    "score_breakdown": {
+      "weights": {
+        "adversarial": 0.25,
+        "dataset_fit": 0.55,
+        "agent_reasoning": 0.2
+      },
+      "components": {
+        "adversarial": 0.9,
+        "dataset_fit": 0.65,
+        "agent_reasoning": 0.65
+      },
+      "explanation": "Initial confidence combines dataset evidence only - dataset fit 0.65 (weight 55%), agent reasoning 0.65 (weight 20%), adversarial 0.90 (weight 25%).",
+      "promotion_note": null,
+      "selection_metric": null,
+      "selection_metric_label": null
+    },
+    "justifications": [
+      "Captures interactions among the 1 categorical feature(s) automatically.",
+      "Tree-based splits are insensitive to the outliers found in 5 feature(s).",
+      "Supports the detected task (binary classification) and is implemented in Scikit-learn.",
+      "No experiment has been run yet, so this ranking reflects dataset fit and agent reasoning only.",
+      "Passed adversarial verification: 9 challenge categories were tested with no blocking defect found."
+    ],
+    "alternatives": [
+      {
+        "name": "Random Forest",
+        "library": "scikit-learn",
+        "measured": null,
+        "untested": false,
+        "algorithm": "random_forest_classifier",
+        "confidence": 0.725
+      },
+      {
+        "name": "Extremely Randomised Trees",
+        "library": "scikit-learn",
+        "measured": null,
+        "untested": false,
+        "algorithm": "extra_trees_classifier",
+        "confidence": 0.725
+      },
+      {
+        "name": "Logistic Regression",
+        "library": "scikit-learn",
+        "measured": null,
+        "untested": false,
+        "algorithm": "logistic_regression",
+        "confidence": 0.68
+      },
+      {
+        "name": "Gaussian Naive Bayes",
+        "library": "scikit-learn",
+        "measured": null,
+        "untested": false,
+        "algorithm": "gaussian_naive_bayes",
+        "confidence": 0.68
+      },
+      {
+        "name": "Histogram Gradient Boosting",
+        "library": "scikit-learn",
+        "measured": null,
+        "untested": false,
+        "algorithm": "hist_gradient_boosting_classifier",
+        "confidence": 0.665
+      }
+    ],
+    "candidates": [
+      {
+        "name": "Decision Tree",
+        "family": "tree",
+        "caveats": [],
+        "library": "scikit-learn",
+        "weights": {
+          "adversarial": 0.25,
+          "dataset_fit": 0.55,
+          "agent_reasoning": 0.2
+        },
+        "measured": null,
+        "research": {
+          "strengths": [
+            "Fully inspectable decision path",
+            "Handles mixed feature scales without preprocessing",
+            "Captures interactions automatically"
+          ],
+          "weaknesses": [
+            "High variance: small data changes reshape the tree",
+            "Overfits without depth or leaf-size constraints",
+            "Piecewise-constant predictions"
+          ],
+          "preprocessing": [
+            "median imputation",
+            "one-hot encoding"
+          ],
+          "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+        },
+        "untested": false,
+        "algorithm": "decision_tree_classifier",
+        "components": {
+          "adversarial": 0.9,
+          "dataset_fit": 0.65,
+          "agent_reasoning": 0.65
+        },
+        "confidence": 0.7125,
+        "why_appropriate": [
+          "Captures interactions among the 1 categorical feature(s) automatically.",
+          "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+        ],
+        "adversarial_notes": [
+          "Is this recommendation based on evidence, or on assumptions about the algorithm?"
+        ]
+      },
+      {
+        "name": "Random Forest",
+        "family": "bagging_ensemble",
+        "caveats": [],
+        "library": "scikit-learn",
+        "weights": {
+          "adversarial": 0.25,
+          "dataset_fit": 0.55,
+          "agent_reasoning": 0.2
+        },
+        "measured": null,
+        "research": {
+          "strengths": [
+            "Strong out-of-the-box accuracy with almost no tuning",
+            "Bagging suppresses the variance of individual trees",
+            "Handles mixed feature types and outliers without scaling",
+            "Provides impurity- and permutation-based feature importance"
+          ],
+          "weaknesses": [
+            "Larger memory footprint than a single model",
+            "Impurity importances are biased toward high-cardinality features",
+            "Usually a step behind tuned gradient boosting on tabular benchmarks"
+          ],
+          "preprocessing": [
+            "median imputation",
+            "one-hot encoding"
+          ],
+          "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+        },
+        "untested": false,
+        "algorithm": "random_forest_classifier",
+        "components": {
+          "adversarial": 0.95,
+          "dataset_fit": 0.65,
+          "agent_reasoning": 0.65
+        },
+        "confidence": 0.725,
+        "why_appropriate": [
+          "Captures interactions among the 1 categorical feature(s) automatically.",
+          "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+        ],
+        "adversarial_notes": [
+          "Is this recommendation based on evidence, or on assumptions about the algorithm?"
+        ]
+      },
+      {
+        "name": "Extremely Randomised Trees",
+        "family": "bagging_ensemble",
+        "caveats": [],
+        "library": "scikit-learn",
+        "weights": {
+          "adversarial": 0.25,
+          "dataset_fit": 0.55,
+          "agent_reasoning": 0.2
+        },
+        "measured": null,
+        "research": {
+          "strengths": [
+            "Randomised split thresholds reduce variance further than bagging alone",
+            "Faster to train than Random Forest",
+            "Strong on noisy features"
+          ],
+          "weaknesses": [
+            "Higher bias than Random Forest",
+            "Less interpretable",
+            "Still needs many trees"
+          ],
+          "preprocessing": [
+            "median imputation",
+            "one-hot encoding"
+          ],
+          "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+        },
+        "untested": false,
+        "algorithm": "extra_trees_classifier",
+        "components": {
+          "adversarial": 0.95,
+          "dataset_fit": 0.65,
+          "agent_reasoning": 0.65
+        },
+        "confidence": 0.725,
+        "why_appropriate": [
+          "Captures interactions among the 1 categorical feature(s) automatically.",
+          "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+        ],
+        "adversarial_notes": [
+          "Is this recommendation based on evidence, or on assumptions about the algorithm?"
+        ]
+      },
+      {
+        "name": "Logistic Regression",
+        "family": "linear",
+        "caveats": [
+          "Squared-error / distance objectives are distorted by outliers in 5 feature(s)."
+        ],
+        "library": "scikit-learn",
+        "weights": {
+          "adversarial": 0.25,
+          "dataset_fit": 0.55,
+          "agent_reasoning": 0.2
+        },
+        "measured": null,
+        "research": {
+          "strengths": [
+            "Calibrated probability estimates",
+            "Coefficients are directly interpretable",
+            "Strong, low-variance baseline on small samples",
+            "Trains in seconds and provides a floor every other model must beat"
+          ],
+          "weaknesses": [
+            "Assumes a linear decision boundary in feature space",
+            "Cannot represent feature interactions unless they are engineered",
+            "Sensitive to multicollinearity and to unscaled features"
+          ],
+          "preprocessing": [
+            "median imputation",
+            "standard scaling",
+            "one-hot encoding"
+          ],
+          "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+        },
+        "untested": false,
+        "algorithm": "logistic_regression",
+        "components": {
+          "adversarial": 0.95,
+          "dataset_fit": 0.59,
+          "agent_reasoning": 0.59
+        },
+        "confidence": 0.68,
+        "why_appropriate": [
+          "Low-variance linear models are well matched to a 569-row sample."
+        ],
+        "adversarial_notes": [
+          "Is this recommendation based on evidence, or on assumptions about the algorithm?"
+        ]
+      },
+      {
+        "name": "Gaussian Naive Bayes",
+        "family": "probabilistic",
+        "caveats": [
+          "Squared-error / distance objectives are distorted by outliers in 5 feature(s)."
+        ],
+        "library": "scikit-learn",
+        "weights": {
+          "adversarial": 0.25,
+          "dataset_fit": 0.55,
+          "agent_reasoning": 0.2
+        },
+        "measured": null,
+        "research": {
+          "strengths": [
+            "Trains in a single pass over the data",
+            "Works surprisingly well with very few samples",
+            "Naturally multiclass"
+          ],
+          "weaknesses": [
+            "Assumes conditional independence of features, rarely true in tabular data",
+            "Assumes per-class Gaussian likelihoods",
+            "Probabilities are typically poorly calibrated"
+          ],
+          "preprocessing": [
+            "median imputation",
+            "one-hot encoding"
+          ],
+          "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+        },
+        "untested": false,
+        "algorithm": "gaussian_naive_bayes",
+        "components": {
+          "adversarial": 0.95,
+          "dataset_fit": 0.59,
+          "agent_reasoning": 0.59
+        },
+        "confidence": 0.68,
+        "why_appropriate": [
+          "Low-variance probabilistic models are well matched to a 569-row sample."
+        ],
+        "adversarial_notes": [
+          "Is this recommendation based on evidence, or on assumptions about the algorithm?"
+        ]
+      },
+      {
+        "name": "Histogram Gradient Boosting",
+        "family": "boosting_ensemble",
+        "caveats": [
+          "Boosting can overfit a 569-row sample without early stopping."
+        ],
+        "library": "scikit-learn",
+        "weights": {
+          "adversarial": 0.25,
+          "dataset_fit": 0.55,
+          "agent_reasoning": 0.2
+        },
+        "measured": null,
+        "research": {
+          "strengths": [
+            "Histogram binning gives near-linear scaling in sample count",
+            "Native missing-value handling with learned default directions",
+            "Sequential boosting corrects the residual errors of earlier trees",
+            "Competitive with XGBoost without an extra dependency"
+          ],
+          "weaknesses": [
+            "Opaque compared with a single tree",
+            "More hyperparameters to tune",
+            "Can overfit small datasets without early stopping"
+          ],
+          "preprocessing": [
+            "one-hot encoding"
+          ],
+          "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+        },
+        "untested": false,
+        "algorithm": "hist_gradient_boosting_classifier",
+        "components": {
+          "adversarial": 0.95,
+          "dataset_fit": 0.57,
+          "agent_reasoning": 0.57
+        },
+        "confidence": 0.665,
+        "why_appropriate": [
+          "Captures interactions among the 1 categorical feature(s) automatically.",
+          "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+        ],
+        "adversarial_notes": [
+          "Is this recommendation based on evidence, or on assumptions about the algorithm?"
+        ]
+      }
+    ],
+    "adversarial_verdict": "PASS",
+    "superseded": true,
+    "created_at": "2026-11-23T04:12:14.392569+00:00"
+  },
+  "final": {
+    "id": "36434844-e05a-4cfe-a493-fc8b2771777e",
+    "iteration": 3,
+    "stage": "final",
+    "algorithm": "logistic_regression",
+    "algorithm_name": "Logistic Regression",
+    "library": "scikit-learn",
+    "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning.",
+    "confidence": 0.8073,
+    "score_breakdown": {
+      "weights": {
+        "empirical": 0.4,
+        "reflection": 0.15,
+        "adversarial": 0.15,
+        "dataset_fit": 0.2,
+        "agent_reasoning": 0.1
+      },
+      "components": {
+        "empirical": 0.9981,
+        "reflection": 0.9,
+        "adversarial": 0.8,
+        "dataset_fit": 0.47,
+        "agent_reasoning": 0.59
+      },
+      "explanation": "Final confidence combines dataset fit 0.47 (weight 20%), agent reasoning 0.59 (weight 10%), adversarial 0.80 (weight 15%), empirical 1.00 (weight 40%), reflection 0.90 (weight 15%).",
+      "promotion_note": null,
+      "selection_metric": "roc_auc",
+      "selection_metric_label": "ROC-AUC"
+    },
+    "justifications": [
+      "Low-variance linear models are well matched to a 569-row sample.",
+      "Supports the detected task (binary classification) and is implemented in Scikit-learn.",
+      "Selected on a cross-validated ROC-AUC of 0.9954 +/- 0.0048, confirmed by 0.9954 on the untouched held-out test split.",
+      "Outperformed 5 alternative candidate(s) evaluated under identical preprocessing, splits and random seed.",
+      "Adversarial verification raised blocking challenges, which are recorded with the recommendation.",
+      "Self-reflection revised the original recommendation based on measured results."
+    ],
+    "alternatives": [
+      {
+        "name": "Extremely Randomised Trees",
+        "library": "scikit-learn",
+        "measured": {
+          "cv_std": 0.005185,
+          "cv_mean": 0.992157,
+          "metrics": {
+            "roc_auc": 0.9986772486772486,
+            "accuracy": 0.9649122807017544,
+            "f1_macro": 0.9614864864864865,
+            "log_loss": 0.10099595345644383,
+            "f1_weighted": 0.9645092460881936,
+            "recall_macro": 0.9523809523809523,
+            "precision_macro": 0.9736842105263157,
+            "average_precision": 0.9978103292056781,
+            "balanced_accuracy": 0.9523809523809523,
+            "matthews_corrcoef": 0.9258200997725514
+          },
+          "holdout_score": 0.9986772486772486,
+          "primary_score": 0.992157,
+          "train_seconds": 0.116
+        },
+        "untested": false,
+        "algorithm": "extra_trees_classifier",
+        "confidence": 0.7428
+      },
+      {
+        "name": "Random Forest",
+        "library": "scikit-learn",
+        "measured": {
+          "cv_std": 0.005653,
+          "cv_mean": 0.989628,
+          "metrics": {
+            "roc_auc": 0.9980158730158729,
+            "accuracy": 0.9736842105263158,
+            "f1_macro": 0.9712773998488284,
+            "log_loss": 0.10272996523774976,
+            "f1_weighted": 0.9734654095556351,
+            "recall_macro": 0.9642857142857143,
+            "precision_macro": 0.98,
+            "average_precision": 0.9967245586077123,
+            "balanced_accuracy": 0.9642857142857143,
+            "matthews_corrcoef": 0.9441549509633318
+          },
+          "holdout_score": 0.9980158730158729,
+          "primary_score": 0.989628,
+          "train_seconds": 0.1498
+        },
+        "untested": false,
+        "algorithm": "random_forest_classifier",
+        "confidence": 0.7358
+      },
+      {
+        "name": "Histogram Gradient Boosting",
+        "library": "scikit-learn",
+        "measured": {
+          "cv_std": 0.004491,
+          "cv_mean": 0.993705,
+          "metrics": {
+            "roc_auc": 0.996031746031746,
+            "accuracy": 0.9736842105263158,
+            "f1_macro": 0.9712773998488284,
+            "log_loss": 0.13449238961850646,
+            "f1_weighted": 0.9734654095556351,
+            "recall_macro": 0.9642857142857143,
+            "precision_macro": 0.98,
+            "average_precision": 0.9947089947089948,
+            "balanced_accuracy": 0.9642857142857143,
+            "matthews_corrcoef": 0.9441549509633318
+          },
+          "holdout_score": 0.996031746031746,
+          "primary_score": 0.993705,
+          "train_seconds": 0.5163
+        },
+        "untested": false,
+        "algorithm": "hist_gradient_boosting_classifier",
+        "confidence": 0.7232
+      },
+      {
+        "name": "Gaussian Naive Bayes",
+        "library": "scikit-learn",
+        "measured": {
+          "cv_std": 0.007475,
+          "cv_mean": 0.987822,
+          "metrics": {
+            "roc_auc": 0.9933862433862434,
+            "accuracy": 0.9385964912280702,
+            "f1_macro": 0.9313666465984347,
+            "log_loss": 0.4085819365648878,
+            "f1_weighted": 0.9372286827846255,
+            "recall_macro": 0.9166666666666667,
+            "precision_macro": 0.9556962025316456,
+            "average_precision": 0.9889766326402534,
+            "balanced_accuracy": 0.9166666666666667,
+            "matthews_corrcoef": 0.8714893406611902
+          },
+          "holdout_score": 0.9933862433862434,
+          "primary_score": 0.987822,
+          "train_seconds": 0.0029
+        },
+        "untested": false,
+        "algorithm": "gaussian_naive_bayes",
+        "confidence": 0.7128
+      },
+      {
+        "name": "Decision Tree",
+        "library": "scikit-learn",
+        "measured": {
+          "cv_std": 0.029124,
+          "cv_mean": 0.949639,
+          "metrics": {
+            "roc_auc": 0.9232804232804233,
+            "accuracy": 0.9122807017543859,
+            "f1_macro": 0.9057539682539683,
+            "log_loss": 2.244455058786389,
+            "f1_weighted": 0.9122807017543859,
+            "recall_macro": 0.9057539682539683,
+            "precision_macro": 0.9057539682539683,
+            "average_precision": 0.8796349848981427,
+            "balanced_accuracy": 0.9057539682539683,
+            "matthews_corrcoef": 0.8115079365079365
+          },
+          "holdout_score": 0.9232804232804233,
+          "primary_score": 0.949639,
+          "train_seconds": 0.0051
+        },
+        "untested": false,
+        "algorithm": "decision_tree_classifier",
+        "confidence": 0.5719
+      }
+    ],
+    "candidates": [
+      {
+        "name": "Logistic Regression",
+        "family": "linear",
+        "caveats": [
+          "Squared-error / distance objectives are distorted by outliers in 5 feature(s)."
+        ],
+        "library": "scikit-learn",
+        "weights": {
+          "empirical": 0.4,
+          "reflection": 0.15,
+          "adversarial": 0.15,
+          "dataset_fit": 0.2,
+          "agent_reasoning": 0.1
+        },
+        "measured": {
+          "cv_std": 0.004752,
+          "cv_mean": 0.995356,
+          "metrics": {
+            "roc_auc": 0.9953703703703703,
+            "accuracy": 0.9736842105263158,
+            "f1_macro": 0.9715828832571666,
+            "log_loss": 0.07861971003234423,
+            "f1_weighted": 0.9736164257756981,
+            "recall_macro": 0.9692460317460317,
+            "precision_macro": 0.9741062479117941,
+            "average_precision": 0.9931011971184138,
+            "balanced_accuracy": 0.9692460317460317,
+            "matthews_corrcoef": 0.9433397594898876
+          },
+          "holdout_score": 0.9953703703703703,
+          "primary_score": 0.995356,
+          "train_seconds": 0.0046
+        },
+        "research": {
+          "strengths": [
+            "Calibrated probability estimates",
+            "Coefficients are directly interpretable",
+            "Strong, low-variance baseline on small samples",
+            "Trains in seconds and provides a floor every other model must beat"
+          ],
+          "weaknesses": [
+            "Assumes a linear decision boundary in feature space",
+            "Cannot represent feature interactions unless they are engineered",
+            "Sensitive to multicollinearity and to unscaled features"
+          ],
+          "preprocessing": [
+            "median imputation",
+            "standard scaling",
+            "one-hot encoding"
+          ],
+          "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+        },
+        "untested": false,
+        "algorithm": "logistic_regression",
+        "components": {
+          "empirical": 0.9981,
+          "reflection": 0.9,
+          "adversarial": 0.8,
+          "dataset_fit": 0.47,
+          "agent_reasoning": 0.59
+        },
+        "confidence": 0.8073,
+        "why_appropriate": [
+          "Low-variance linear models are well matched to a 569-row sample."
+        ],
+        "adversarial_notes": [
+          "Is a near-perfect score believable?"
+        ]
+      },
+      {
+        "name": "Extremely Randomised Trees",
+        "family": "bagging_ensemble",
+        "caveats": [],
+        "library": "scikit-learn",
+        "weights": {
+          "empirical": 0.4,
+          "reflection": 0.15,
+          "adversarial": 0.15,
+          "dataset_fit": 0.2,
+          "agent_reasoning": 0.1
+        },
+        "measured": {
+          "cv_std": 0.005185,
+          "cv_mean": 0.992157,
+          "metrics": {
+            "roc_auc": 0.9986772486772486,
+            "accuracy": 0.9649122807017544,
+            "f1_macro": 0.9614864864864865,
+            "log_loss": 0.10099595345644383,
+            "f1_weighted": 0.9645092460881936,
+            "recall_macro": 0.9523809523809523,
+            "precision_macro": 0.9736842105263157,
+            "average_precision": 0.9978103292056781,
+            "balanced_accuracy": 0.9523809523809523,
+            "matthews_corrcoef": 0.9258200997725514
+          },
+          "holdout_score": 0.9986772486772486,
+          "primary_score": 0.992157,
+          "train_seconds": 0.116
+        },
+        "research": {
+          "strengths": [
+            "Randomised split thresholds reduce variance further than bagging alone",
+            "Faster to train than Random Forest",
+            "Strong on noisy features"
+          ],
+          "weaknesses": [
+            "Higher bias than Random Forest",
+            "Less interpretable",
+            "Still needs many trees"
+          ],
+          "preprocessing": [
+            "median imputation",
+            "one-hot encoding"
+          ],
+          "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+        },
+        "untested": false,
+        "algorithm": "extra_trees_classifier",
+        "components": {
+          "empirical": 0.9759,
+          "reflection": 0.25,
+          "adversarial": 0.8,
+          "dataset_fit": 0.65,
+          "agent_reasoning": 0.65
+        },
+        "confidence": 0.7428,
+        "why_appropriate": [
+          "Captures interactions among the 1 categorical feature(s) automatically.",
+          "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+        ],
+        "adversarial_notes": [
+          "Is a near-perfect score believable?"
+        ]
+      },
+      {
+        "name": "Random Forest",
+        "family": "bagging_ensemble",
+        "caveats": [],
+        "library": "scikit-learn",
+        "weights": {
+          "empirical": 0.4,
+          "reflection": 0.15,
+          "adversarial": 0.15,
+          "dataset_fit": 0.2,
+          "agent_reasoning": 0.1
+        },
+        "measured": {
+          "cv_std": 0.005653,
+          "cv_mean": 0.989628,
+          "metrics": {
+            "roc_auc": 0.9980158730158729,
+            "accuracy": 0.9736842105263158,
+            "f1_macro": 0.9712773998488284,
+            "log_loss": 0.10272996523774976,
+            "f1_weighted": 0.9734654095556351,
+            "recall_macro": 0.9642857142857143,
+            "precision_macro": 0.98,
+            "average_precision": 0.9967245586077123,
+            "balanced_accuracy": 0.9642857142857143,
+            "matthews_corrcoef": 0.9441549509633318
+          },
+          "holdout_score": 0.9980158730158729,
+          "primary_score": 0.989628,
+          "train_seconds": 0.1498
+        },
+        "research": {
+          "strengths": [
+            "Strong out-of-the-box accuracy with almost no tuning",
+            "Bagging suppresses the variance of individual trees",
+            "Handles mixed feature types and outliers without scaling",
+            "Provides impurity- and permutation-based feature importance"
+          ],
+          "weaknesses": [
+            "Larger memory footprint than a single model",
+            "Impurity importances are biased toward high-cardinality features",
+            "Usually a step behind tuned gradient boosting on tabular benchmarks"
+          ],
+          "preprocessing": [
+            "median imputation",
+            "one-hot encoding"
+          ],
+          "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+        },
+        "untested": false,
+        "algorithm": "random_forest_classifier",
+        "components": {
+          "empirical": 0.9583,
+          "reflection": 0.25,
+          "adversarial": 0.8,
+          "dataset_fit": 0.65,
+          "agent_reasoning": 0.65
+        },
+        "confidence": 0.7358,
+        "why_appropriate": [
+          "Captures interactions among the 1 categorical feature(s) automatically.",
+          "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+        ],
+        "adversarial_notes": [
+          "Is a near-perfect score believable?"
+        ]
+      },
+      {
+        "name": "Histogram Gradient Boosting",
+        "family": "boosting_ensemble",
+        "caveats": [
+          "Boosting can overfit a 569-row sample without early stopping."
+        ],
+        "library": "scikit-learn",
+        "weights": {
+          "empirical": 0.4,
+          "reflection": 0.15,
+          "adversarial": 0.15,
+          "dataset_fit": 0.2,
+          "agent_reasoning": 0.1
+        },
+        "measured": {
+          "cv_std": 0.004491,
+          "cv_mean": 0.993705,
+          "metrics": {
+            "roc_auc": 0.996031746031746,
+            "accuracy": 0.9736842105263158,
+            "f1_macro": 0.9712773998488284,
+            "log_loss": 0.13449238961850646,
+            "f1_weighted": 0.9734654095556351,
+            "recall_macro": 0.9642857142857143,
+            "precision_macro": 0.98,
+            "average_precision": 0.9947089947089948,
+            "balanced_accuracy": 0.9642857142857143,
+            "matthews_corrcoef": 0.9441549509633318
+          },
+          "holdout_score": 0.996031746031746,
+          "primary_score": 0.993705,
+          "train_seconds": 0.5163
+        },
+        "research": {
+          "strengths": [
+            "Histogram binning gives near-linear scaling in sample count",
+            "Native missing-value handling with learned default directions",
+            "Sequential boosting corrects the residual errors of earlier trees",
+            "Competitive with XGBoost without an extra dependency"
+          ],
+          "weaknesses": [
+            "Opaque compared with a single tree",
+            "More hyperparameters to tune",
+            "Can overfit small datasets without early stopping"
+          ],
+          "preprocessing": [
+            "one-hot encoding"
+          ],
+          "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+        },
+        "untested": false,
+        "algorithm": "hist_gradient_boosting_classifier",
+        "components": {
+          "empirical": 0.9866,
+          "reflection": 0.25,
+          "adversarial": 0.8,
+          "dataset_fit": 0.57,
+          "agent_reasoning": 0.57
+        },
+        "confidence": 0.7232,
+        "why_appropriate": [
+          "Captures interactions among the 1 categorical feature(s) automatically.",
+          "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+        ],
+        "adversarial_notes": [
+          "Is a near-perfect score believable?"
+        ]
+      },
+      {
+        "name": "Gaussian Naive Bayes",
+        "family": "probabilistic",
+        "caveats": [
+          "Squared-error / distance objectives are distorted by outliers in 5 feature(s)."
+        ],
+        "library": "scikit-learn",
+        "weights": {
+          "empirical": 0.4,
+          "reflection": 0.15,
+          "adversarial": 0.15,
+          "dataset_fit": 0.2,
+          "agent_reasoning": 0.1
+        },
+        "measured": {
+          "cv_std": 0.007475,
+          "cv_mean": 0.987822,
+          "metrics": {
+            "roc_auc": 0.9933862433862434,
+            "accuracy": 0.9385964912280702,
+            "f1_macro": 0.9313666465984347,
+            "log_loss": 0.4085819365648878,
+            "f1_weighted": 0.9372286827846255,
+            "recall_macro": 0.9166666666666667,
+            "precision_macro": 0.9556962025316456,
+            "average_precision": 0.9889766326402534,
+            "balanced_accuracy": 0.9166666666666667,
+            "matthews_corrcoef": 0.8714893406611902
+          },
+          "holdout_score": 0.9933862433862434,
+          "primary_score": 0.987822,
+          "train_seconds": 0.0029
+        },
+        "research": {
+          "strengths": [
+            "Trains in a single pass over the data",
+            "Works surprisingly well with very few samples",
+            "Naturally multiclass"
+          ],
+          "weaknesses": [
+            "Assumes conditional independence of features, rarely true in tabular data",
+            "Assumes per-class Gaussian likelihoods",
+            "Probabilities are typically poorly calibrated"
+          ],
+          "preprocessing": [
+            "median imputation",
+            "one-hot encoding"
+          ],
+          "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+        },
+        "untested": false,
+        "algorithm": "gaussian_naive_bayes",
+        "components": {
+          "empirical": 0.9457,
+          "reflection": 0.25,
+          "adversarial": 0.8,
+          "dataset_fit": 0.59,
+          "agent_reasoning": 0.59
+        },
+        "confidence": 0.7128,
+        "why_appropriate": [
+          "Low-variance probabilistic models are well matched to a 569-row sample."
+        ],
+        "adversarial_notes": [
+          "Is a near-perfect score believable?"
+        ]
+      },
+      {
+        "name": "Decision Tree",
+        "family": "tree",
+        "caveats": [],
+        "library": "scikit-learn",
+        "weights": {
+          "empirical": 0.4,
+          "reflection": 0.15,
+          "adversarial": 0.15,
+          "dataset_fit": 0.2,
+          "agent_reasoning": 0.1
+        },
+        "measured": {
+          "cv_std": 0.029124,
+          "cv_mean": 0.949639,
+          "metrics": {
+            "roc_auc": 0.9232804232804233,
+            "accuracy": 0.9122807017543859,
+            "f1_macro": 0.9057539682539683,
+            "log_loss": 2.244455058786389,
+            "f1_weighted": 0.9122807017543859,
+            "recall_macro": 0.9057539682539683,
+            "precision_macro": 0.9057539682539683,
+            "average_precision": 0.8796349848981427,
+            "balanced_accuracy": 0.9057539682539683,
+            "matthews_corrcoef": 0.8115079365079365
+          },
+          "holdout_score": 0.9232804232804233,
+          "primary_score": 0.949639,
+          "train_seconds": 0.0051
+        },
+        "research": {
+          "strengths": [
+            "Fully inspectable decision path",
+            "Handles mixed feature scales without preprocessing",
+            "Captures interactions automatically"
+          ],
+          "weaknesses": [
+            "High variance: small data changes reshape the tree",
+            "Overfits without depth or leaf-size constraints",
+            "Piecewise-constant predictions"
+          ],
+          "preprocessing": [
+            "median imputation",
+            "one-hot encoding"
+          ],
+          "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+        },
+        "untested": false,
+        "algorithm": "decision_tree_classifier",
+        "components": {
+          "empirical": 0.6799,
+          "reflection": 0.25,
+          "adversarial": 0.45,
+          "dataset_fit": 0.65,
+          "agent_reasoning": 0.65
+        },
+        "confidence": 0.5719,
+        "why_appropriate": [
+          "Captures interactions among the 1 categorical feature(s) automatically.",
+          "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+        ],
+        "adversarial_notes": [
+          "Is a near-perfect score believable?"
+        ]
+      }
+    ],
+    "adversarial_verdict": "REJECT",
+    "superseded": false,
+    "created_at": "2026-11-23T04:12:24.949145+00:00"
+  },
+  "current": {
+    "id": "36434844-e05a-4cfe-a493-fc8b2771777e",
+    "iteration": 3,
+    "stage": "final",
+    "algorithm": "logistic_regression",
+    "algorithm_name": "Logistic Regression",
+    "library": "scikit-learn",
+    "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning.",
+    "confidence": 0.8073,
+    "score_breakdown": {
+      "weights": {
+        "empirical": 0.4,
+        "reflection": 0.15,
+        "adversarial": 0.15,
+        "dataset_fit": 0.2,
+        "agent_reasoning": 0.1
+      },
+      "components": {
+        "empirical": 0.9981,
+        "reflection": 0.9,
+        "adversarial": 0.8,
+        "dataset_fit": 0.47,
+        "agent_reasoning": 0.59
+      },
+      "explanation": "Final confidence combines dataset fit 0.47 (weight 20%), agent reasoning 0.59 (weight 10%), adversarial 0.80 (weight 15%), empirical 1.00 (weight 40%), reflection 0.90 (weight 15%).",
+      "promotion_note": null,
+      "selection_metric": "roc_auc",
+      "selection_metric_label": "ROC-AUC"
+    },
+    "justifications": [
+      "Low-variance linear models are well matched to a 569-row sample.",
+      "Supports the detected task (binary classification) and is implemented in Scikit-learn.",
+      "Selected on a cross-validated ROC-AUC of 0.9954 +/- 0.0048, confirmed by 0.9954 on the untouched held-out test split.",
+      "Outperformed 5 alternative candidate(s) evaluated under identical preprocessing, splits and random seed.",
+      "Adversarial verification raised blocking challenges, which are recorded with the recommendation.",
+      "Self-reflection revised the original recommendation based on measured results."
+    ],
+    "alternatives": [
+      {
+        "name": "Extremely Randomised Trees",
+        "library": "scikit-learn",
+        "measured": {
+          "cv_std": 0.005185,
+          "cv_mean": 0.992157,
+          "metrics": {
+            "roc_auc": 0.9986772486772486,
+            "accuracy": 0.9649122807017544,
+            "f1_macro": 0.9614864864864865,
+            "log_loss": 0.10099595345644383,
+            "f1_weighted": 0.9645092460881936,
+            "recall_macro": 0.9523809523809523,
+            "precision_macro": 0.9736842105263157,
+            "average_precision": 0.9978103292056781,
+            "balanced_accuracy": 0.9523809523809523,
+            "matthews_corrcoef": 0.9258200997725514
+          },
+          "holdout_score": 0.9986772486772486,
+          "primary_score": 0.992157,
+          "train_seconds": 0.116
+        },
+        "untested": false,
+        "algorithm": "extra_trees_classifier",
+        "confidence": 0.7428
+      },
+      {
+        "name": "Random Forest",
+        "library": "scikit-learn",
+        "measured": {
+          "cv_std": 0.005653,
+          "cv_mean": 0.989628,
+          "metrics": {
+            "roc_auc": 0.9980158730158729,
+            "accuracy": 0.9736842105263158,
+            "f1_macro": 0.9712773998488284,
+            "log_loss": 0.10272996523774976,
+            "f1_weighted": 0.9734654095556351,
+            "recall_macro": 0.9642857142857143,
+            "precision_macro": 0.98,
+            "average_precision": 0.9967245586077123,
+            "balanced_accuracy": 0.9642857142857143,
+            "matthews_corrcoef": 0.9441549509633318
+          },
+          "holdout_score": 0.9980158730158729,
+          "primary_score": 0.989628,
+          "train_seconds": 0.1498
+        },
+        "untested": false,
+        "algorithm": "random_forest_classifier",
+        "confidence": 0.7358
+      },
+      {
+        "name": "Histogram Gradient Boosting",
+        "library": "scikit-learn",
+        "measured": {
+          "cv_std": 0.004491,
+          "cv_mean": 0.993705,
+          "metrics": {
+            "roc_auc": 0.996031746031746,
+            "accuracy": 0.9736842105263158,
+            "f1_macro": 0.9712773998488284,
+            "log_loss": 0.13449238961850646,
+            "f1_weighted": 0.9734654095556351,
+            "recall_macro": 0.9642857142857143,
+            "precision_macro": 0.98,
+            "average_precision": 0.9947089947089948,
+            "balanced_accuracy": 0.9642857142857143,
+            "matthews_corrcoef": 0.9441549509633318
+          },
+          "holdout_score": 0.996031746031746,
+          "primary_score": 0.993705,
+          "train_seconds": 0.5163
+        },
+        "untested": false,
+        "algorithm": "hist_gradient_boosting_classifier",
+        "confidence": 0.7232
+      },
+      {
+        "name": "Gaussian Naive Bayes",
+        "library": "scikit-learn",
+        "measured": {
+          "cv_std": 0.007475,
+          "cv_mean": 0.987822,
+          "metrics": {
+            "roc_auc": 0.9933862433862434,
+            "accuracy": 0.9385964912280702,
+            "f1_macro": 0.9313666465984347,
+            "log_loss": 0.4085819365648878,
+            "f1_weighted": 0.9372286827846255,
+            "recall_macro": 0.9166666666666667,
+            "precision_macro": 0.9556962025316456,
+            "average_precision": 0.9889766326402534,
+            "balanced_accuracy": 0.9166666666666667,
+            "matthews_corrcoef": 0.8714893406611902
+          },
+          "holdout_score": 0.9933862433862434,
+          "primary_score": 0.987822,
+          "train_seconds": 0.0029
+        },
+        "untested": false,
+        "algorithm": "gaussian_naive_bayes",
+        "confidence": 0.7128
+      },
+      {
+        "name": "Decision Tree",
+        "library": "scikit-learn",
+        "measured": {
+          "cv_std": 0.029124,
+          "cv_mean": 0.949639,
+          "metrics": {
+            "roc_auc": 0.9232804232804233,
+            "accuracy": 0.9122807017543859,
+            "f1_macro": 0.9057539682539683,
+            "log_loss": 2.244455058786389,
+            "f1_weighted": 0.9122807017543859,
+            "recall_macro": 0.9057539682539683,
+            "precision_macro": 0.9057539682539683,
+            "average_precision": 0.8796349848981427,
+            "balanced_accuracy": 0.9057539682539683,
+            "matthews_corrcoef": 0.8115079365079365
+          },
+          "holdout_score": 0.9232804232804233,
+          "primary_score": 0.949639,
+          "train_seconds": 0.0051
+        },
+        "untested": false,
+        "algorithm": "decision_tree_classifier",
+        "confidence": 0.5719
+      }
+    ],
+    "candidates": [
+      {
+        "name": "Logistic Regression",
+        "family": "linear",
+        "caveats": [
+          "Squared-error / distance objectives are distorted by outliers in 5 feature(s)."
+        ],
+        "library": "scikit-learn",
+        "weights": {
+          "empirical": 0.4,
+          "reflection": 0.15,
+          "adversarial": 0.15,
+          "dataset_fit": 0.2,
+          "agent_reasoning": 0.1
+        },
+        "measured": {
+          "cv_std": 0.004752,
+          "cv_mean": 0.995356,
+          "metrics": {
+            "roc_auc": 0.9953703703703703,
+            "accuracy": 0.9736842105263158,
+            "f1_macro": 0.9715828832571666,
+            "log_loss": 0.07861971003234423,
+            "f1_weighted": 0.9736164257756981,
+            "recall_macro": 0.9692460317460317,
+            "precision_macro": 0.9741062479117941,
+            "average_precision": 0.9931011971184138,
+            "balanced_accuracy": 0.9692460317460317,
+            "matthews_corrcoef": 0.9433397594898876
+          },
+          "holdout_score": 0.9953703703703703,
+          "primary_score": 0.995356,
+          "train_seconds": 0.0046
+        },
+        "research": {
+          "strengths": [
+            "Calibrated probability estimates",
+            "Coefficients are directly interpretable",
+            "Strong, low-variance baseline on small samples",
+            "Trains in seconds and provides a floor every other model must beat"
+          ],
+          "weaknesses": [
+            "Assumes a linear decision boundary in feature space",
+            "Cannot represent feature interactions unless they are engineered",
+            "Sensitive to multicollinearity and to unscaled features"
+          ],
+          "preprocessing": [
+            "median imputation",
+            "standard scaling",
+            "one-hot encoding"
+          ],
+          "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+        },
+        "untested": false,
+        "algorithm": "logistic_regression",
+        "components": {
+          "empirical": 0.9981,
+          "reflection": 0.9,
+          "adversarial": 0.8,
+          "dataset_fit": 0.47,
+          "agent_reasoning": 0.59
+        },
+        "confidence": 0.8073,
+        "why_appropriate": [
+          "Low-variance linear models are well matched to a 569-row sample."
+        ],
+        "adversarial_notes": [
+          "Is a near-perfect score believable?"
+        ]
+      },
+      {
+        "name": "Extremely Randomised Trees",
+        "family": "bagging_ensemble",
+        "caveats": [],
+        "library": "scikit-learn",
+        "weights": {
+          "empirical": 0.4,
+          "reflection": 0.15,
+          "adversarial": 0.15,
+          "dataset_fit": 0.2,
+          "agent_reasoning": 0.1
+        },
+        "measured": {
+          "cv_std": 0.005185,
+          "cv_mean": 0.992157,
+          "metrics": {
+            "roc_auc": 0.9986772486772486,
+            "accuracy": 0.9649122807017544,
+            "f1_macro": 0.9614864864864865,
+            "log_loss": 0.10099595345644383,
+            "f1_weighted": 0.9645092460881936,
+            "recall_macro": 0.9523809523809523,
+            "precision_macro": 0.9736842105263157,
+            "average_precision": 0.9978103292056781,
+            "balanced_accuracy": 0.9523809523809523,
+            "matthews_corrcoef": 0.9258200997725514
+          },
+          "holdout_score": 0.9986772486772486,
+          "primary_score": 0.992157,
+          "train_seconds": 0.116
+        },
+        "research": {
+          "strengths": [
+            "Randomised split thresholds reduce variance further than bagging alone",
+            "Faster to train than Random Forest",
+            "Strong on noisy features"
+          ],
+          "weaknesses": [
+            "Higher bias than Random Forest",
+            "Less interpretable",
+            "Still needs many trees"
+          ],
+          "preprocessing": [
+            "median imputation",
+            "one-hot encoding"
+          ],
+          "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+        },
+        "untested": false,
+        "algorithm": "extra_trees_classifier",
+        "components": {
+          "empirical": 0.9759,
+          "reflection": 0.25,
+          "adversarial": 0.8,
+          "dataset_fit": 0.65,
+          "agent_reasoning": 0.65
+        },
+        "confidence": 0.7428,
+        "why_appropriate": [
+          "Captures interactions among the 1 categorical feature(s) automatically.",
+          "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+        ],
+        "adversarial_notes": [
+          "Is a near-perfect score believable?"
+        ]
+      },
+      {
+        "name": "Random Forest",
+        "family": "bagging_ensemble",
+        "caveats": [],
+        "library": "scikit-learn",
+        "weights": {
+          "empirical": 0.4,
+          "reflection": 0.15,
+          "adversarial": 0.15,
+          "dataset_fit": 0.2,
+          "agent_reasoning": 0.1
+        },
+        "measured": {
+          "cv_std": 0.005653,
+          "cv_mean": 0.989628,
+          "metrics": {
+            "roc_auc": 0.9980158730158729,
+            "accuracy": 0.9736842105263158,
+            "f1_macro": 0.9712773998488284,
+            "log_loss": 0.10272996523774976,
+            "f1_weighted": 0.9734654095556351,
+            "recall_macro": 0.9642857142857143,
+            "precision_macro": 0.98,
+            "average_precision": 0.9967245586077123,
+            "balanced_accuracy": 0.9642857142857143,
+            "matthews_corrcoef": 0.9441549509633318
+          },
+          "holdout_score": 0.9980158730158729,
+          "primary_score": 0.989628,
+          "train_seconds": 0.1498
+        },
+        "research": {
+          "strengths": [
+            "Strong out-of-the-box accuracy with almost no tuning",
+            "Bagging suppresses the variance of individual trees",
+            "Handles mixed feature types and outliers without scaling",
+            "Provides impurity- and permutation-based feature importance"
+          ],
+          "weaknesses": [
+            "Larger memory footprint than a single model",
+            "Impurity importances are biased toward high-cardinality features",
+            "Usually a step behind tuned gradient boosting on tabular benchmarks"
+          ],
+          "preprocessing": [
+            "median imputation",
+            "one-hot encoding"
+          ],
+          "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+        },
+        "untested": false,
+        "algorithm": "random_forest_classifier",
+        "components": {
+          "empirical": 0.9583,
+          "reflection": 0.25,
+          "adversarial": 0.8,
+          "dataset_fit": 0.65,
+          "agent_reasoning": 0.65
+        },
+        "confidence": 0.7358,
+        "why_appropriate": [
+          "Captures interactions among the 1 categorical feature(s) automatically.",
+          "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+        ],
+        "adversarial_notes": [
+          "Is a near-perfect score believable?"
+        ]
+      },
+      {
+        "name": "Histogram Gradient Boosting",
+        "family": "boosting_ensemble",
+        "caveats": [
+          "Boosting can overfit a 569-row sample without early stopping."
+        ],
+        "library": "scikit-learn",
+        "weights": {
+          "empirical": 0.4,
+          "reflection": 0.15,
+          "adversarial": 0.15,
+          "dataset_fit": 0.2,
+          "agent_reasoning": 0.1
+        },
+        "measured": {
+          "cv_std": 0.004491,
+          "cv_mean": 0.993705,
+          "metrics": {
+            "roc_auc": 0.996031746031746,
+            "accuracy": 0.9736842105263158,
+            "f1_macro": 0.9712773998488284,
+            "log_loss": 0.13449238961850646,
+            "f1_weighted": 0.9734654095556351,
+            "recall_macro": 0.9642857142857143,
+            "precision_macro": 0.98,
+            "average_precision": 0.9947089947089948,
+            "balanced_accuracy": 0.9642857142857143,
+            "matthews_corrcoef": 0.9441549509633318
+          },
+          "holdout_score": 0.996031746031746,
+          "primary_score": 0.993705,
+          "train_seconds": 0.5163
+        },
+        "research": {
+          "strengths": [
+            "Histogram binning gives near-linear scaling in sample count",
+            "Native missing-value handling with learned default directions",
+            "Sequential boosting corrects the residual errors of earlier trees",
+            "Competitive with XGBoost without an extra dependency"
+          ],
+          "weaknesses": [
+            "Opaque compared with a single tree",
+            "More hyperparameters to tune",
+            "Can overfit small datasets without early stopping"
+          ],
+          "preprocessing": [
+            "one-hot encoding"
+          ],
+          "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+        },
+        "untested": false,
+        "algorithm": "hist_gradient_boosting_classifier",
+        "components": {
+          "empirical": 0.9866,
+          "reflection": 0.25,
+          "adversarial": 0.8,
+          "dataset_fit": 0.57,
+          "agent_reasoning": 0.57
+        },
+        "confidence": 0.7232,
+        "why_appropriate": [
+          "Captures interactions among the 1 categorical feature(s) automatically.",
+          "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+        ],
+        "adversarial_notes": [
+          "Is a near-perfect score believable?"
+        ]
+      },
+      {
+        "name": "Gaussian Naive Bayes",
+        "family": "probabilistic",
+        "caveats": [
+          "Squared-error / distance objectives are distorted by outliers in 5 feature(s)."
+        ],
+        "library": "scikit-learn",
+        "weights": {
+          "empirical": 0.4,
+          "reflection": 0.15,
+          "adversarial": 0.15,
+          "dataset_fit": 0.2,
+          "agent_reasoning": 0.1
+        },
+        "measured": {
+          "cv_std": 0.007475,
+          "cv_mean": 0.987822,
+          "metrics": {
+            "roc_auc": 0.9933862433862434,
+            "accuracy": 0.9385964912280702,
+            "f1_macro": 0.9313666465984347,
+            "log_loss": 0.4085819365648878,
+            "f1_weighted": 0.9372286827846255,
+            "recall_macro": 0.9166666666666667,
+            "precision_macro": 0.9556962025316456,
+            "average_precision": 0.9889766326402534,
+            "balanced_accuracy": 0.9166666666666667,
+            "matthews_corrcoef": 0.8714893406611902
+          },
+          "holdout_score": 0.9933862433862434,
+          "primary_score": 0.987822,
+          "train_seconds": 0.0029
+        },
+        "research": {
+          "strengths": [
+            "Trains in a single pass over the data",
+            "Works surprisingly well with very few samples",
+            "Naturally multiclass"
+          ],
+          "weaknesses": [
+            "Assumes conditional independence of features, rarely true in tabular data",
+            "Assumes per-class Gaussian likelihoods",
+            "Probabilities are typically poorly calibrated"
+          ],
+          "preprocessing": [
+            "median imputation",
+            "one-hot encoding"
+          ],
+          "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+        },
+        "untested": false,
+        "algorithm": "gaussian_naive_bayes",
+        "components": {
+          "empirical": 0.9457,
+          "reflection": 0.25,
+          "adversarial": 0.8,
+          "dataset_fit": 0.59,
+          "agent_reasoning": 0.59
+        },
+        "confidence": 0.7128,
+        "why_appropriate": [
+          "Low-variance probabilistic models are well matched to a 569-row sample."
+        ],
+        "adversarial_notes": [
+          "Is a near-perfect score believable?"
+        ]
+      },
+      {
+        "name": "Decision Tree",
+        "family": "tree",
+        "caveats": [],
+        "library": "scikit-learn",
+        "weights": {
+          "empirical": 0.4,
+          "reflection": 0.15,
+          "adversarial": 0.15,
+          "dataset_fit": 0.2,
+          "agent_reasoning": 0.1
+        },
+        "measured": {
+          "cv_std": 0.029124,
+          "cv_mean": 0.949639,
+          "metrics": {
+            "roc_auc": 0.9232804232804233,
+            "accuracy": 0.9122807017543859,
+            "f1_macro": 0.9057539682539683,
+            "log_loss": 2.244455058786389,
+            "f1_weighted": 0.9122807017543859,
+            "recall_macro": 0.9057539682539683,
+            "precision_macro": 0.9057539682539683,
+            "average_precision": 0.8796349848981427,
+            "balanced_accuracy": 0.9057539682539683,
+            "matthews_corrcoef": 0.8115079365079365
+          },
+          "holdout_score": 0.9232804232804233,
+          "primary_score": 0.949639,
+          "train_seconds": 0.0051
+        },
+        "research": {
+          "strengths": [
+            "Fully inspectable decision path",
+            "Handles mixed feature scales without preprocessing",
+            "Captures interactions automatically"
+          ],
+          "weaknesses": [
+            "High variance: small data changes reshape the tree",
+            "Overfits without depth or leaf-size constraints",
+            "Piecewise-constant predictions"
+          ],
+          "preprocessing": [
+            "median imputation",
+            "one-hot encoding"
+          ],
+          "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+        },
+        "untested": false,
+        "algorithm": "decision_tree_classifier",
+        "components": {
+          "empirical": 0.6799,
+          "reflection": 0.25,
+          "adversarial": 0.45,
+          "dataset_fit": 0.65,
+          "agent_reasoning": 0.65
+        },
+        "confidence": 0.5719,
+        "why_appropriate": [
+          "Captures interactions among the 1 categorical feature(s) automatically.",
+          "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+        ],
+        "adversarial_notes": [
+          "Is a near-perfect score believable?"
+        ]
+      }
+    ],
+    "adversarial_verdict": "REJECT",
+    "superseded": false,
+    "created_at": "2026-11-23T04:12:24.949145+00:00"
+  },
+  "decision_changed": true,
+  "history": [
+    {
+      "id": "1d12f0c0-2e1b-4eda-861c-bfea2a4c5023",
+      "iteration": 1,
+      "stage": "initial",
+      "algorithm": "decision_tree_classifier",
+      "algorithm_name": "Decision Tree",
+      "library": "scikit-learn",
+      "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning.",
+      "confidence": 0.7125,
+      "score_breakdown": {
+        "weights": {
+          "adversarial": 0.25,
+          "dataset_fit": 0.55,
+          "agent_reasoning": 0.2
+        },
+        "components": {
+          "adversarial": 0.9,
+          "dataset_fit": 0.65,
+          "agent_reasoning": 0.65
+        },
+        "explanation": "Initial confidence combines dataset evidence only - dataset fit 0.65 (weight 55%), agent reasoning 0.65 (weight 20%), adversarial 0.90 (weight 25%).",
+        "promotion_note": null,
+        "selection_metric": null,
+        "selection_metric_label": null
+      },
+      "justifications": [
+        "Captures interactions among the 1 categorical feature(s) automatically.",
+        "Tree-based splits are insensitive to the outliers found in 5 feature(s).",
+        "Supports the detected task (binary classification) and is implemented in Scikit-learn.",
+        "No experiment has been run yet, so this ranking reflects dataset fit and agent reasoning only.",
+        "Passed adversarial verification: 9 challenge categories were tested with no blocking defect found."
+      ],
+      "alternatives": [
+        {
+          "name": "Random Forest",
+          "library": "scikit-learn",
+          "measured": null,
+          "untested": false,
+          "algorithm": "random_forest_classifier",
+          "confidence": 0.725
+        },
+        {
+          "name": "Extremely Randomised Trees",
+          "library": "scikit-learn",
+          "measured": null,
+          "untested": false,
+          "algorithm": "extra_trees_classifier",
+          "confidence": 0.725
+        },
+        {
+          "name": "Logistic Regression",
+          "library": "scikit-learn",
+          "measured": null,
+          "untested": false,
+          "algorithm": "logistic_regression",
+          "confidence": 0.68
+        },
+        {
+          "name": "Gaussian Naive Bayes",
+          "library": "scikit-learn",
+          "measured": null,
+          "untested": false,
+          "algorithm": "gaussian_naive_bayes",
+          "confidence": 0.68
+        },
+        {
+          "name": "Histogram Gradient Boosting",
+          "library": "scikit-learn",
+          "measured": null,
+          "untested": false,
+          "algorithm": "hist_gradient_boosting_classifier",
+          "confidence": 0.665
+        }
+      ],
+      "candidates": [
+        {
+          "name": "Decision Tree",
+          "family": "tree",
+          "caveats": [],
+          "library": "scikit-learn",
+          "weights": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.2
+          },
+          "measured": null,
+          "research": {
+            "strengths": [
+              "Fully inspectable decision path",
+              "Handles mixed feature scales without preprocessing",
+              "Captures interactions automatically"
+            ],
+            "weaknesses": [
+              "High variance: small data changes reshape the tree",
+              "Overfits without depth or leaf-size constraints",
+              "Piecewise-constant predictions"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "decision_tree_classifier",
+          "components": {
+            "adversarial": 0.9,
+            "dataset_fit": 0.65,
+            "agent_reasoning": 0.65
+          },
+          "confidence": 0.7125,
+          "why_appropriate": [
+            "Captures interactions among the 1 categorical feature(s) automatically.",
+            "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+          ],
+          "adversarial_notes": [
+            "Is this recommendation based on evidence, or on assumptions about the algorithm?"
+          ]
+        },
+        {
+          "name": "Random Forest",
+          "family": "bagging_ensemble",
+          "caveats": [],
+          "library": "scikit-learn",
+          "weights": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.2
+          },
+          "measured": null,
+          "research": {
+            "strengths": [
+              "Strong out-of-the-box accuracy with almost no tuning",
+              "Bagging suppresses the variance of individual trees",
+              "Handles mixed feature types and outliers without scaling",
+              "Provides impurity- and permutation-based feature importance"
+            ],
+            "weaknesses": [
+              "Larger memory footprint than a single model",
+              "Impurity importances are biased toward high-cardinality features",
+              "Usually a step behind tuned gradient boosting on tabular benchmarks"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "random_forest_classifier",
+          "components": {
+            "adversarial": 0.95,
+            "dataset_fit": 0.65,
+            "agent_reasoning": 0.65
+          },
+          "confidence": 0.725,
+          "why_appropriate": [
+            "Captures interactions among the 1 categorical feature(s) automatically.",
+            "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+          ],
+          "adversarial_notes": [
+            "Is this recommendation based on evidence, or on assumptions about the algorithm?"
+          ]
+        },
+        {
+          "name": "Extremely Randomised Trees",
+          "family": "bagging_ensemble",
+          "caveats": [],
+          "library": "scikit-learn",
+          "weights": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.2
+          },
+          "measured": null,
+          "research": {
+            "strengths": [
+              "Randomised split thresholds reduce variance further than bagging alone",
+              "Faster to train than Random Forest",
+              "Strong on noisy features"
+            ],
+            "weaknesses": [
+              "Higher bias than Random Forest",
+              "Less interpretable",
+              "Still needs many trees"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "extra_trees_classifier",
+          "components": {
+            "adversarial": 0.95,
+            "dataset_fit": 0.65,
+            "agent_reasoning": 0.65
+          },
+          "confidence": 0.725,
+          "why_appropriate": [
+            "Captures interactions among the 1 categorical feature(s) automatically.",
+            "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+          ],
+          "adversarial_notes": [
+            "Is this recommendation based on evidence, or on assumptions about the algorithm?"
+          ]
+        },
+        {
+          "name": "Logistic Regression",
+          "family": "linear",
+          "caveats": [
+            "Squared-error / distance objectives are distorted by outliers in 5 feature(s)."
+          ],
+          "library": "scikit-learn",
+          "weights": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.2
+          },
+          "measured": null,
+          "research": {
+            "strengths": [
+              "Calibrated probability estimates",
+              "Coefficients are directly interpretable",
+              "Strong, low-variance baseline on small samples",
+              "Trains in seconds and provides a floor every other model must beat"
+            ],
+            "weaknesses": [
+              "Assumes a linear decision boundary in feature space",
+              "Cannot represent feature interactions unless they are engineered",
+              "Sensitive to multicollinearity and to unscaled features"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "standard scaling",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "logistic_regression",
+          "components": {
+            "adversarial": 0.95,
+            "dataset_fit": 0.59,
+            "agent_reasoning": 0.59
+          },
+          "confidence": 0.68,
+          "why_appropriate": [
+            "Low-variance linear models are well matched to a 569-row sample."
+          ],
+          "adversarial_notes": [
+            "Is this recommendation based on evidence, or on assumptions about the algorithm?"
+          ]
+        },
+        {
+          "name": "Gaussian Naive Bayes",
+          "family": "probabilistic",
+          "caveats": [
+            "Squared-error / distance objectives are distorted by outliers in 5 feature(s)."
+          ],
+          "library": "scikit-learn",
+          "weights": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.2
+          },
+          "measured": null,
+          "research": {
+            "strengths": [
+              "Trains in a single pass over the data",
+              "Works surprisingly well with very few samples",
+              "Naturally multiclass"
+            ],
+            "weaknesses": [
+              "Assumes conditional independence of features, rarely true in tabular data",
+              "Assumes per-class Gaussian likelihoods",
+              "Probabilities are typically poorly calibrated"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "gaussian_naive_bayes",
+          "components": {
+            "adversarial": 0.95,
+            "dataset_fit": 0.59,
+            "agent_reasoning": 0.59
+          },
+          "confidence": 0.68,
+          "why_appropriate": [
+            "Low-variance probabilistic models are well matched to a 569-row sample."
+          ],
+          "adversarial_notes": [
+            "Is this recommendation based on evidence, or on assumptions about the algorithm?"
+          ]
+        },
+        {
+          "name": "Histogram Gradient Boosting",
+          "family": "boosting_ensemble",
+          "caveats": [
+            "Boosting can overfit a 569-row sample without early stopping."
+          ],
+          "library": "scikit-learn",
+          "weights": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.2
+          },
+          "measured": null,
+          "research": {
+            "strengths": [
+              "Histogram binning gives near-linear scaling in sample count",
+              "Native missing-value handling with learned default directions",
+              "Sequential boosting corrects the residual errors of earlier trees",
+              "Competitive with XGBoost without an extra dependency"
+            ],
+            "weaknesses": [
+              "Opaque compared with a single tree",
+              "More hyperparameters to tune",
+              "Can overfit small datasets without early stopping"
+            ],
+            "preprocessing": [
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "hist_gradient_boosting_classifier",
+          "components": {
+            "adversarial": 0.95,
+            "dataset_fit": 0.57,
+            "agent_reasoning": 0.57
+          },
+          "confidence": 0.665,
+          "why_appropriate": [
+            "Captures interactions among the 1 categorical feature(s) automatically.",
+            "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+          ],
+          "adversarial_notes": [
+            "Is this recommendation based on evidence, or on assumptions about the algorithm?"
+          ]
+        }
+      ],
+      "adversarial_verdict": "PASS",
+      "superseded": true,
+      "created_at": "2026-11-23T04:12:14.392569+00:00"
+    },
+    {
+      "id": "7996b937-b757-4a01-b163-30d942acb3e9",
+      "iteration": 2,
+      "stage": "initial",
+      "algorithm": "logistic_regression",
+      "algorithm_name": "Logistic Regression",
+      "library": "scikit-learn",
+      "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning.",
+      "confidence": 0.555,
+      "score_breakdown": {
+        "weights": {
+          "adversarial": 0.25,
+          "dataset_fit": 0.55,
+          "agent_reasoning": 0.2
+        },
+        "components": {
+          "adversarial": 0.45,
+          "dataset_fit": 0.59,
+          "agent_reasoning": 0.59
+        },
+        "explanation": "Initial confidence combines dataset evidence only - dataset fit 0.59 (weight 55%), agent reasoning 0.59 (weight 20%), adversarial 0.45 (weight 25%).",
+        "promotion_note": null,
+        "selection_metric": null,
+        "selection_metric_label": null
+      },
+      "justifications": [
+        "Low-variance linear models are well matched to a 569-row sample.",
+        "Supports the detected task (binary classification) and is implemented in Scikit-learn.",
+        "No experiment has been run yet, so this ranking reflects dataset fit and agent reasoning only.",
+        "Adversarial verification raised blocking challenges, which are recorded with the recommendation."
+      ],
+      "alternatives": [
+        {
+          "name": "Random Forest",
+          "library": "scikit-learn",
+          "measured": null,
+          "untested": false,
+          "algorithm": "random_forest_classifier",
+          "confidence": 0.6875
+        },
+        {
+          "name": "Extremely Randomised Trees",
+          "library": "scikit-learn",
+          "measured": null,
+          "untested": false,
+          "algorithm": "extra_trees_classifier",
+          "confidence": 0.6875
+        },
+        {
+          "name": "Gaussian Naive Bayes",
+          "library": "scikit-learn",
+          "measured": null,
+          "untested": false,
+          "algorithm": "gaussian_naive_bayes",
+          "confidence": 0.6425
+        },
+        {
+          "name": "Histogram Gradient Boosting",
+          "library": "scikit-learn",
+          "measured": null,
+          "untested": false,
+          "algorithm": "hist_gradient_boosting_classifier",
+          "confidence": 0.6275
+        },
+        {
+          "name": "Decision Tree",
+          "library": "scikit-learn",
+          "measured": null,
+          "untested": false,
+          "algorithm": "decision_tree_classifier",
+          "confidence": 0.6215
+        }
+      ],
+      "candidates": [
+        {
+          "name": "Logistic Regression",
+          "family": "linear",
+          "caveats": [
+            "Squared-error / distance objectives are distorted by outliers in 5 feature(s)."
+          ],
+          "library": "scikit-learn",
+          "weights": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.2
+          },
+          "measured": null,
+          "research": {
+            "strengths": [
+              "Calibrated probability estimates",
+              "Coefficients are directly interpretable",
+              "Strong, low-variance baseline on small samples",
+              "Trains in seconds and provides a floor every other model must beat"
+            ],
+            "weaknesses": [
+              "Assumes a linear decision boundary in feature space",
+              "Cannot represent feature interactions unless they are engineered",
+              "Sensitive to multicollinearity and to unscaled features"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "standard scaling",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "logistic_regression",
+          "components": {
+            "adversarial": 0.45,
+            "dataset_fit": 0.59,
+            "agent_reasoning": 0.59
+          },
+          "confidence": 0.555,
+          "why_appropriate": [
+            "Low-variance linear models are well matched to a 569-row sample."
+          ],
+          "adversarial_notes": [
+            "Is a near-perfect score believable?"
+          ]
+        },
+        {
+          "name": "Random Forest",
+          "family": "bagging_ensemble",
+          "caveats": [],
+          "library": "scikit-learn",
+          "weights": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.2
+          },
+          "measured": null,
+          "research": {
+            "strengths": [
+              "Strong out-of-the-box accuracy with almost no tuning",
+              "Bagging suppresses the variance of individual trees",
+              "Handles mixed feature types and outliers without scaling",
+              "Provides impurity- and permutation-based feature importance"
+            ],
+            "weaknesses": [
+              "Larger memory footprint than a single model",
+              "Impurity importances are biased toward high-cardinality features",
+              "Usually a step behind tuned gradient boosting on tabular benchmarks"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "random_forest_classifier",
+          "components": {
+            "adversarial": 0.8,
+            "dataset_fit": 0.65,
+            "agent_reasoning": 0.65
+          },
+          "confidence": 0.6875,
+          "why_appropriate": [
+            "Captures interactions among the 1 categorical feature(s) automatically.",
+            "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+          ],
+          "adversarial_notes": [
+            "Is a near-perfect score believable?"
+          ]
+        },
+        {
+          "name": "Extremely Randomised Trees",
+          "family": "bagging_ensemble",
+          "caveats": [],
+          "library": "scikit-learn",
+          "weights": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.2
+          },
+          "measured": null,
+          "research": {
+            "strengths": [
+              "Randomised split thresholds reduce variance further than bagging alone",
+              "Faster to train than Random Forest",
+              "Strong on noisy features"
+            ],
+            "weaknesses": [
+              "Higher bias than Random Forest",
+              "Less interpretable",
+              "Still needs many trees"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "extra_trees_classifier",
+          "components": {
+            "adversarial": 0.8,
+            "dataset_fit": 0.65,
+            "agent_reasoning": 0.65
+          },
+          "confidence": 0.6875,
+          "why_appropriate": [
+            "Captures interactions among the 1 categorical feature(s) automatically.",
+            "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+          ],
+          "adversarial_notes": [
+            "Is a near-perfect score believable?"
+          ]
+        },
+        {
+          "name": "Gaussian Naive Bayes",
+          "family": "probabilistic",
+          "caveats": [
+            "Squared-error / distance objectives are distorted by outliers in 5 feature(s)."
+          ],
+          "library": "scikit-learn",
+          "weights": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.2
+          },
+          "measured": null,
+          "research": {
+            "strengths": [
+              "Trains in a single pass over the data",
+              "Works surprisingly well with very few samples",
+              "Naturally multiclass"
+            ],
+            "weaknesses": [
+              "Assumes conditional independence of features, rarely true in tabular data",
+              "Assumes per-class Gaussian likelihoods",
+              "Probabilities are typically poorly calibrated"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "gaussian_naive_bayes",
+          "components": {
+            "adversarial": 0.8,
+            "dataset_fit": 0.59,
+            "agent_reasoning": 0.59
+          },
+          "confidence": 0.6425,
+          "why_appropriate": [
+            "Low-variance probabilistic models are well matched to a 569-row sample."
+          ],
+          "adversarial_notes": [
+            "Is a near-perfect score believable?"
+          ]
+        },
+        {
+          "name": "Histogram Gradient Boosting",
+          "family": "boosting_ensemble",
+          "caveats": [
+            "Boosting can overfit a 569-row sample without early stopping."
+          ],
+          "library": "scikit-learn",
+          "weights": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.2
+          },
+          "measured": null,
+          "research": {
+            "strengths": [
+              "Histogram binning gives near-linear scaling in sample count",
+              "Native missing-value handling with learned default directions",
+              "Sequential boosting corrects the residual errors of earlier trees",
+              "Competitive with XGBoost without an extra dependency"
+            ],
+            "weaknesses": [
+              "Opaque compared with a single tree",
+              "More hyperparameters to tune",
+              "Can overfit small datasets without early stopping"
+            ],
+            "preprocessing": [
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "hist_gradient_boosting_classifier",
+          "components": {
+            "adversarial": 0.8,
+            "dataset_fit": 0.57,
+            "agent_reasoning": 0.57
+          },
+          "confidence": 0.6275,
+          "why_appropriate": [
+            "Captures interactions among the 1 categorical feature(s) automatically.",
+            "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+          ],
+          "adversarial_notes": [
+            "Is a near-perfect score believable?"
+          ]
+        },
+        {
+          "name": "Decision Tree",
+          "family": "tree",
+          "caveats": [],
+          "library": "scikit-learn",
+          "weights": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.2
+          },
+          "measured": null,
+          "research": {
+            "strengths": [
+              "Fully inspectable decision path",
+              "Handles mixed feature scales without preprocessing",
+              "Captures interactions automatically"
+            ],
+            "weaknesses": [
+              "High variance: small data changes reshape the tree",
+              "Overfits without depth or leaf-size constraints",
+              "Piecewise-constant predictions"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "decision_tree_classifier",
+          "components": {
+            "adversarial": 0.8,
+            "dataset_fit": 0.53,
+            "agent_reasoning": 0.65
+          },
+          "confidence": 0.6215,
+          "why_appropriate": [
+            "Captures interactions among the 1 categorical feature(s) automatically.",
+            "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+          ],
+          "adversarial_notes": [
+            "Is a near-perfect score believable?"
+          ]
+        }
+      ],
+      "adversarial_verdict": "REJECT",
+      "superseded": true,
+      "created_at": "2026-11-23T04:12:19.494809+00:00"
+    },
+    {
+      "id": "36434844-e05a-4cfe-a493-fc8b2771777e",
+      "iteration": 3,
+      "stage": "final",
+      "algorithm": "logistic_regression",
+      "algorithm_name": "Logistic Regression",
+      "library": "scikit-learn",
+      "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning.",
+      "confidence": 0.8073,
+      "score_breakdown": {
+        "weights": {
+          "empirical": 0.4,
+          "reflection": 0.15,
+          "adversarial": 0.15,
+          "dataset_fit": 0.2,
+          "agent_reasoning": 0.1
+        },
+        "components": {
+          "empirical": 0.9981,
+          "reflection": 0.9,
+          "adversarial": 0.8,
+          "dataset_fit": 0.47,
+          "agent_reasoning": 0.59
+        },
+        "explanation": "Final confidence combines dataset fit 0.47 (weight 20%), agent reasoning 0.59 (weight 10%), adversarial 0.80 (weight 15%), empirical 1.00 (weight 40%), reflection 0.90 (weight 15%).",
+        "promotion_note": null,
+        "selection_metric": "roc_auc",
+        "selection_metric_label": "ROC-AUC"
+      },
+      "justifications": [
+        "Low-variance linear models are well matched to a 569-row sample.",
+        "Supports the detected task (binary classification) and is implemented in Scikit-learn.",
+        "Selected on a cross-validated ROC-AUC of 0.9954 +/- 0.0048, confirmed by 0.9954 on the untouched held-out test split.",
+        "Outperformed 5 alternative candidate(s) evaluated under identical preprocessing, splits and random seed.",
+        "Adversarial verification raised blocking challenges, which are recorded with the recommendation.",
+        "Self-reflection revised the original recommendation based on measured results."
+      ],
+      "alternatives": [
+        {
+          "name": "Extremely Randomised Trees",
+          "library": "scikit-learn",
+          "measured": {
+            "cv_std": 0.005185,
+            "cv_mean": 0.992157,
+            "metrics": {
+              "roc_auc": 0.9986772486772486,
+              "accuracy": 0.9649122807017544,
+              "f1_macro": 0.9614864864864865,
+              "log_loss": 0.10099595345644383,
+              "f1_weighted": 0.9645092460881936,
+              "recall_macro": 0.9523809523809523,
+              "precision_macro": 0.9736842105263157,
+              "average_precision": 0.9978103292056781,
+              "balanced_accuracy": 0.9523809523809523,
+              "matthews_corrcoef": 0.9258200997725514
+            },
+            "holdout_score": 0.9986772486772486,
+            "primary_score": 0.992157,
+            "train_seconds": 0.116
+          },
+          "untested": false,
+          "algorithm": "extra_trees_classifier",
+          "confidence": 0.7428
+        },
+        {
+          "name": "Random Forest",
+          "library": "scikit-learn",
+          "measured": {
+            "cv_std": 0.005653,
+            "cv_mean": 0.989628,
+            "metrics": {
+              "roc_auc": 0.9980158730158729,
+              "accuracy": 0.9736842105263158,
+              "f1_macro": 0.9712773998488284,
+              "log_loss": 0.10272996523774976,
+              "f1_weighted": 0.9734654095556351,
+              "recall_macro": 0.9642857142857143,
+              "precision_macro": 0.98,
+              "average_precision": 0.9967245586077123,
+              "balanced_accuracy": 0.9642857142857143,
+              "matthews_corrcoef": 0.9441549509633318
+            },
+            "holdout_score": 0.9980158730158729,
+            "primary_score": 0.989628,
+            "train_seconds": 0.1498
+          },
+          "untested": false,
+          "algorithm": "random_forest_classifier",
+          "confidence": 0.7358
+        },
+        {
+          "name": "Histogram Gradient Boosting",
+          "library": "scikit-learn",
+          "measured": {
+            "cv_std": 0.004491,
+            "cv_mean": 0.993705,
+            "metrics": {
+              "roc_auc": 0.996031746031746,
+              "accuracy": 0.9736842105263158,
+              "f1_macro": 0.9712773998488284,
+              "log_loss": 0.13449238961850646,
+              "f1_weighted": 0.9734654095556351,
+              "recall_macro": 0.9642857142857143,
+              "precision_macro": 0.98,
+              "average_precision": 0.9947089947089948,
+              "balanced_accuracy": 0.9642857142857143,
+              "matthews_corrcoef": 0.9441549509633318
+            },
+            "holdout_score": 0.996031746031746,
+            "primary_score": 0.993705,
+            "train_seconds": 0.5163
+          },
+          "untested": false,
+          "algorithm": "hist_gradient_boosting_classifier",
+          "confidence": 0.7232
+        },
+        {
+          "name": "Gaussian Naive Bayes",
+          "library": "scikit-learn",
+          "measured": {
+            "cv_std": 0.007475,
+            "cv_mean": 0.987822,
+            "metrics": {
+              "roc_auc": 0.9933862433862434,
+              "accuracy": 0.9385964912280702,
+              "f1_macro": 0.9313666465984347,
+              "log_loss": 0.4085819365648878,
+              "f1_weighted": 0.9372286827846255,
+              "recall_macro": 0.9166666666666667,
+              "precision_macro": 0.9556962025316456,
+              "average_precision": 0.9889766326402534,
+              "balanced_accuracy": 0.9166666666666667,
+              "matthews_corrcoef": 0.8714893406611902
+            },
+            "holdout_score": 0.9933862433862434,
+            "primary_score": 0.987822,
+            "train_seconds": 0.0029
+          },
+          "untested": false,
+          "algorithm": "gaussian_naive_bayes",
+          "confidence": 0.7128
+        },
+        {
+          "name": "Decision Tree",
+          "library": "scikit-learn",
+          "measured": {
+            "cv_std": 0.029124,
+            "cv_mean": 0.949639,
+            "metrics": {
+              "roc_auc": 0.9232804232804233,
+              "accuracy": 0.9122807017543859,
+              "f1_macro": 0.9057539682539683,
+              "log_loss": 2.244455058786389,
+              "f1_weighted": 0.9122807017543859,
+              "recall_macro": 0.9057539682539683,
+              "precision_macro": 0.9057539682539683,
+              "average_precision": 0.8796349848981427,
+              "balanced_accuracy": 0.9057539682539683,
+              "matthews_corrcoef": 0.8115079365079365
+            },
+            "holdout_score": 0.9232804232804233,
+            "primary_score": 0.949639,
+            "train_seconds": 0.0051
+          },
+          "untested": false,
+          "algorithm": "decision_tree_classifier",
+          "confidence": 0.5719
+        }
+      ],
+      "candidates": [
+        {
+          "name": "Logistic Regression",
+          "family": "linear",
+          "caveats": [
+            "Squared-error / distance objectives are distorted by outliers in 5 feature(s)."
+          ],
+          "library": "scikit-learn",
+          "weights": {
+            "empirical": 0.4,
+            "reflection": 0.15,
+            "adversarial": 0.15,
+            "dataset_fit": 0.2,
+            "agent_reasoning": 0.1
+          },
+          "measured": {
+            "cv_std": 0.004752,
+            "cv_mean": 0.995356,
+            "metrics": {
+              "roc_auc": 0.9953703703703703,
+              "accuracy": 0.9736842105263158,
+              "f1_macro": 0.9715828832571666,
+              "log_loss": 0.07861971003234423,
+              "f1_weighted": 0.9736164257756981,
+              "recall_macro": 0.9692460317460317,
+              "precision_macro": 0.9741062479117941,
+              "average_precision": 0.9931011971184138,
+              "balanced_accuracy": 0.9692460317460317,
+              "matthews_corrcoef": 0.9433397594898876
+            },
+            "holdout_score": 0.9953703703703703,
+            "primary_score": 0.995356,
+            "train_seconds": 0.0046
+          },
+          "research": {
+            "strengths": [
+              "Calibrated probability estimates",
+              "Coefficients are directly interpretable",
+              "Strong, low-variance baseline on small samples",
+              "Trains in seconds and provides a floor every other model must beat"
+            ],
+            "weaknesses": [
+              "Assumes a linear decision boundary in feature space",
+              "Cannot represent feature interactions unless they are engineered",
+              "Sensitive to multicollinearity and to unscaled features"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "standard scaling",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "logistic_regression",
+          "components": {
+            "empirical": 0.9981,
+            "reflection": 0.9,
+            "adversarial": 0.8,
+            "dataset_fit": 0.47,
+            "agent_reasoning": 0.59
+          },
+          "confidence": 0.8073,
+          "why_appropriate": [
+            "Low-variance linear models are well matched to a 569-row sample."
+          ],
+          "adversarial_notes": [
+            "Is a near-perfect score believable?"
+          ]
+        },
+        {
+          "name": "Extremely Randomised Trees",
+          "family": "bagging_ensemble",
+          "caveats": [],
+          "library": "scikit-learn",
+          "weights": {
+            "empirical": 0.4,
+            "reflection": 0.15,
+            "adversarial": 0.15,
+            "dataset_fit": 0.2,
+            "agent_reasoning": 0.1
+          },
+          "measured": {
+            "cv_std": 0.005185,
+            "cv_mean": 0.992157,
+            "metrics": {
+              "roc_auc": 0.9986772486772486,
+              "accuracy": 0.9649122807017544,
+              "f1_macro": 0.9614864864864865,
+              "log_loss": 0.10099595345644383,
+              "f1_weighted": 0.9645092460881936,
+              "recall_macro": 0.9523809523809523,
+              "precision_macro": 0.9736842105263157,
+              "average_precision": 0.9978103292056781,
+              "balanced_accuracy": 0.9523809523809523,
+              "matthews_corrcoef": 0.9258200997725514
+            },
+            "holdout_score": 0.9986772486772486,
+            "primary_score": 0.992157,
+            "train_seconds": 0.116
+          },
+          "research": {
+            "strengths": [
+              "Randomised split thresholds reduce variance further than bagging alone",
+              "Faster to train than Random Forest",
+              "Strong on noisy features"
+            ],
+            "weaknesses": [
+              "Higher bias than Random Forest",
+              "Less interpretable",
+              "Still needs many trees"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "extra_trees_classifier",
+          "components": {
+            "empirical": 0.9759,
+            "reflection": 0.25,
+            "adversarial": 0.8,
+            "dataset_fit": 0.65,
+            "agent_reasoning": 0.65
+          },
+          "confidence": 0.7428,
+          "why_appropriate": [
+            "Captures interactions among the 1 categorical feature(s) automatically.",
+            "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+          ],
+          "adversarial_notes": [
+            "Is a near-perfect score believable?"
+          ]
+        },
+        {
+          "name": "Random Forest",
+          "family": "bagging_ensemble",
+          "caveats": [],
+          "library": "scikit-learn",
+          "weights": {
+            "empirical": 0.4,
+            "reflection": 0.15,
+            "adversarial": 0.15,
+            "dataset_fit": 0.2,
+            "agent_reasoning": 0.1
+          },
+          "measured": {
+            "cv_std": 0.005653,
+            "cv_mean": 0.989628,
+            "metrics": {
+              "roc_auc": 0.9980158730158729,
+              "accuracy": 0.9736842105263158,
+              "f1_macro": 0.9712773998488284,
+              "log_loss": 0.10272996523774976,
+              "f1_weighted": 0.9734654095556351,
+              "recall_macro": 0.9642857142857143,
+              "precision_macro": 0.98,
+              "average_precision": 0.9967245586077123,
+              "balanced_accuracy": 0.9642857142857143,
+              "matthews_corrcoef": 0.9441549509633318
+            },
+            "holdout_score": 0.9980158730158729,
+            "primary_score": 0.989628,
+            "train_seconds": 0.1498
+          },
+          "research": {
+            "strengths": [
+              "Strong out-of-the-box accuracy with almost no tuning",
+              "Bagging suppresses the variance of individual trees",
+              "Handles mixed feature types and outliers without scaling",
+              "Provides impurity- and permutation-based feature importance"
+            ],
+            "weaknesses": [
+              "Larger memory footprint than a single model",
+              "Impurity importances are biased toward high-cardinality features",
+              "Usually a step behind tuned gradient boosting on tabular benchmarks"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "random_forest_classifier",
+          "components": {
+            "empirical": 0.9583,
+            "reflection": 0.25,
+            "adversarial": 0.8,
+            "dataset_fit": 0.65,
+            "agent_reasoning": 0.65
+          },
+          "confidence": 0.7358,
+          "why_appropriate": [
+            "Captures interactions among the 1 categorical feature(s) automatically.",
+            "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+          ],
+          "adversarial_notes": [
+            "Is a near-perfect score believable?"
+          ]
+        },
+        {
+          "name": "Histogram Gradient Boosting",
+          "family": "boosting_ensemble",
+          "caveats": [
+            "Boosting can overfit a 569-row sample without early stopping."
+          ],
+          "library": "scikit-learn",
+          "weights": {
+            "empirical": 0.4,
+            "reflection": 0.15,
+            "adversarial": 0.15,
+            "dataset_fit": 0.2,
+            "agent_reasoning": 0.1
+          },
+          "measured": {
+            "cv_std": 0.004491,
+            "cv_mean": 0.993705,
+            "metrics": {
+              "roc_auc": 0.996031746031746,
+              "accuracy": 0.9736842105263158,
+              "f1_macro": 0.9712773998488284,
+              "log_loss": 0.13449238961850646,
+              "f1_weighted": 0.9734654095556351,
+              "recall_macro": 0.9642857142857143,
+              "precision_macro": 0.98,
+              "average_precision": 0.9947089947089948,
+              "balanced_accuracy": 0.9642857142857143,
+              "matthews_corrcoef": 0.9441549509633318
+            },
+            "holdout_score": 0.996031746031746,
+            "primary_score": 0.993705,
+            "train_seconds": 0.5163
+          },
+          "research": {
+            "strengths": [
+              "Histogram binning gives near-linear scaling in sample count",
+              "Native missing-value handling with learned default directions",
+              "Sequential boosting corrects the residual errors of earlier trees",
+              "Competitive with XGBoost without an extra dependency"
+            ],
+            "weaknesses": [
+              "Opaque compared with a single tree",
+              "More hyperparameters to tune",
+              "Can overfit small datasets without early stopping"
+            ],
+            "preprocessing": [
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "hist_gradient_boosting_classifier",
+          "components": {
+            "empirical": 0.9866,
+            "reflection": 0.25,
+            "adversarial": 0.8,
+            "dataset_fit": 0.57,
+            "agent_reasoning": 0.57
+          },
+          "confidence": 0.7232,
+          "why_appropriate": [
+            "Captures interactions among the 1 categorical feature(s) automatically.",
+            "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+          ],
+          "adversarial_notes": [
+            "Is a near-perfect score believable?"
+          ]
+        },
+        {
+          "name": "Gaussian Naive Bayes",
+          "family": "probabilistic",
+          "caveats": [
+            "Squared-error / distance objectives are distorted by outliers in 5 feature(s)."
+          ],
+          "library": "scikit-learn",
+          "weights": {
+            "empirical": 0.4,
+            "reflection": 0.15,
+            "adversarial": 0.15,
+            "dataset_fit": 0.2,
+            "agent_reasoning": 0.1
+          },
+          "measured": {
+            "cv_std": 0.007475,
+            "cv_mean": 0.987822,
+            "metrics": {
+              "roc_auc": 0.9933862433862434,
+              "accuracy": 0.9385964912280702,
+              "f1_macro": 0.9313666465984347,
+              "log_loss": 0.4085819365648878,
+              "f1_weighted": 0.9372286827846255,
+              "recall_macro": 0.9166666666666667,
+              "precision_macro": 0.9556962025316456,
+              "average_precision": 0.9889766326402534,
+              "balanced_accuracy": 0.9166666666666667,
+              "matthews_corrcoef": 0.8714893406611902
+            },
+            "holdout_score": 0.9933862433862434,
+            "primary_score": 0.987822,
+            "train_seconds": 0.0029
+          },
+          "research": {
+            "strengths": [
+              "Trains in a single pass over the data",
+              "Works surprisingly well with very few samples",
+              "Naturally multiclass"
+            ],
+            "weaknesses": [
+              "Assumes conditional independence of features, rarely true in tabular data",
+              "Assumes per-class Gaussian likelihoods",
+              "Probabilities are typically poorly calibrated"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "gaussian_naive_bayes",
+          "components": {
+            "empirical": 0.9457,
+            "reflection": 0.25,
+            "adversarial": 0.8,
+            "dataset_fit": 0.59,
+            "agent_reasoning": 0.59
+          },
+          "confidence": 0.7128,
+          "why_appropriate": [
+            "Low-variance probabilistic models are well matched to a 569-row sample."
+          ],
+          "adversarial_notes": [
+            "Is a near-perfect score believable?"
+          ]
+        },
+        {
+          "name": "Decision Tree",
+          "family": "tree",
+          "caveats": [],
+          "library": "scikit-learn",
+          "weights": {
+            "empirical": 0.4,
+            "reflection": 0.15,
+            "adversarial": 0.15,
+            "dataset_fit": 0.2,
+            "agent_reasoning": 0.1
+          },
+          "measured": {
+            "cv_std": 0.029124,
+            "cv_mean": 0.949639,
+            "metrics": {
+              "roc_auc": 0.9232804232804233,
+              "accuracy": 0.9122807017543859,
+              "f1_macro": 0.9057539682539683,
+              "log_loss": 2.244455058786389,
+              "f1_weighted": 0.9122807017543859,
+              "recall_macro": 0.9057539682539683,
+              "precision_macro": 0.9057539682539683,
+              "average_precision": 0.8796349848981427,
+              "balanced_accuracy": 0.9057539682539683,
+              "matthews_corrcoef": 0.8115079365079365
+            },
+            "holdout_score": 0.9232804232804233,
+            "primary_score": 0.949639,
+            "train_seconds": 0.0051
+          },
+          "research": {
+            "strengths": [
+              "Fully inspectable decision path",
+              "Handles mixed feature scales without preprocessing",
+              "Captures interactions automatically"
+            ],
+            "weaknesses": [
+              "High variance: small data changes reshape the tree",
+              "Overfits without depth or leaf-size constraints",
+              "Piecewise-constant predictions"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "decision_tree_classifier",
+          "components": {
+            "empirical": 0.6799,
+            "reflection": 0.25,
+            "adversarial": 0.45,
+            "dataset_fit": 0.65,
+            "agent_reasoning": 0.65
+          },
+          "confidence": 0.5719,
+          "why_appropriate": [
+            "Captures interactions among the 1 categorical feature(s) automatically.",
+            "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+          ],
+          "adversarial_notes": [
+            "Is a near-perfect score believable?"
+          ]
+        }
+      ],
+      "adversarial_verdict": "REJECT",
+      "superseded": false,
+      "created_at": "2026-11-23T04:12:24.949145+00:00"
+    },
+    {
+      "id": "70cabe2f-565a-4e75-ae96-feb8cba78bc0",
+      "iteration": 3,
+      "stage": "initial",
+      "algorithm": "decision_tree_classifier",
+      "algorithm_name": "Decision Tree",
+      "library": "scikit-learn",
+      "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning.",
+      "confidence": 0.6,
+      "score_breakdown": {
+        "weights": {
+          "adversarial": 0.25,
+          "dataset_fit": 0.55,
+          "agent_reasoning": 0.2
+        },
+        "components": {
+          "adversarial": 0.45,
+          "dataset_fit": 0.65,
+          "agent_reasoning": 0.65
+        },
+        "explanation": "Initial confidence combines dataset evidence only - dataset fit 0.65 (weight 55%), agent reasoning 0.65 (weight 20%), adversarial 0.45 (weight 25%).",
+        "promotion_note": null,
+        "selection_metric": null,
+        "selection_metric_label": null
+      },
+      "justifications": [
+        "Captures interactions among the 1 categorical feature(s) automatically.",
+        "Tree-based splits are insensitive to the outliers found in 5 feature(s).",
+        "Supports the detected task (binary classification) and is implemented in Scikit-learn.",
+        "No experiment has been run yet, so this ranking reflects dataset fit and agent reasoning only.",
+        "Adversarial verification raised blocking challenges, which are recorded with the recommendation."
+      ],
+      "alternatives": [
+        {
+          "name": "Random Forest",
+          "library": "scikit-learn",
+          "measured": null,
+          "untested": false,
+          "algorithm": "random_forest_classifier",
+          "confidence": 0.6875
+        },
+        {
+          "name": "Extremely Randomised Trees",
+          "library": "scikit-learn",
+          "measured": null,
+          "untested": false,
+          "algorithm": "extra_trees_classifier",
+          "confidence": 0.6875
+        },
+        {
+          "name": "Gaussian Naive Bayes",
+          "library": "scikit-learn",
+          "measured": null,
+          "untested": false,
+          "algorithm": "gaussian_naive_bayes",
+          "confidence": 0.6425
+        },
+        {
+          "name": "Histogram Gradient Boosting",
+          "library": "scikit-learn",
+          "measured": null,
+          "untested": false,
+          "algorithm": "hist_gradient_boosting_classifier",
+          "confidence": 0.6275
+        },
+        {
+          "name": "Logistic Regression",
+          "library": "scikit-learn",
+          "measured": null,
+          "untested": false,
+          "algorithm": "logistic_regression",
+          "confidence": 0.5765
+        }
+      ],
+      "candidates": [
+        {
+          "name": "Decision Tree",
+          "family": "tree",
+          "caveats": [],
+          "library": "scikit-learn",
+          "weights": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.2
+          },
+          "measured": null,
+          "research": {
+            "strengths": [
+              "Fully inspectable decision path",
+              "Handles mixed feature scales without preprocessing",
+              "Captures interactions automatically"
+            ],
+            "weaknesses": [
+              "High variance: small data changes reshape the tree",
+              "Overfits without depth or leaf-size constraints",
+              "Piecewise-constant predictions"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "decision_tree_classifier",
+          "components": {
+            "adversarial": 0.45,
+            "dataset_fit": 0.65,
+            "agent_reasoning": 0.65
+          },
+          "confidence": 0.6,
+          "why_appropriate": [
+            "Captures interactions among the 1 categorical feature(s) automatically.",
+            "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+          ],
+          "adversarial_notes": [
+            "Is a near-perfect score believable?"
+          ]
+        },
+        {
+          "name": "Random Forest",
+          "family": "bagging_ensemble",
+          "caveats": [],
+          "library": "scikit-learn",
+          "weights": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.2
+          },
+          "measured": null,
+          "research": {
+            "strengths": [
+              "Strong out-of-the-box accuracy with almost no tuning",
+              "Bagging suppresses the variance of individual trees",
+              "Handles mixed feature types and outliers without scaling",
+              "Provides impurity- and permutation-based feature importance"
+            ],
+            "weaknesses": [
+              "Larger memory footprint than a single model",
+              "Impurity importances are biased toward high-cardinality features",
+              "Usually a step behind tuned gradient boosting on tabular benchmarks"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "random_forest_classifier",
+          "components": {
+            "adversarial": 0.8,
+            "dataset_fit": 0.65,
+            "agent_reasoning": 0.65
+          },
+          "confidence": 0.6875,
+          "why_appropriate": [
+            "Captures interactions among the 1 categorical feature(s) automatically.",
+            "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+          ],
+          "adversarial_notes": [
+            "Is a near-perfect score believable?"
+          ]
+        },
+        {
+          "name": "Extremely Randomised Trees",
+          "family": "bagging_ensemble",
+          "caveats": [],
+          "library": "scikit-learn",
+          "weights": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.2
+          },
+          "measured": null,
+          "research": {
+            "strengths": [
+              "Randomised split thresholds reduce variance further than bagging alone",
+              "Faster to train than Random Forest",
+              "Strong on noisy features"
+            ],
+            "weaknesses": [
+              "Higher bias than Random Forest",
+              "Less interpretable",
+              "Still needs many trees"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "extra_trees_classifier",
+          "components": {
+            "adversarial": 0.8,
+            "dataset_fit": 0.65,
+            "agent_reasoning": 0.65
+          },
+          "confidence": 0.6875,
+          "why_appropriate": [
+            "Captures interactions among the 1 categorical feature(s) automatically.",
+            "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+          ],
+          "adversarial_notes": [
+            "Is a near-perfect score believable?"
+          ]
+        },
+        {
+          "name": "Gaussian Naive Bayes",
+          "family": "probabilistic",
+          "caveats": [
+            "Squared-error / distance objectives are distorted by outliers in 5 feature(s)."
+          ],
+          "library": "scikit-learn",
+          "weights": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.2
+          },
+          "measured": null,
+          "research": {
+            "strengths": [
+              "Trains in a single pass over the data",
+              "Works surprisingly well with very few samples",
+              "Naturally multiclass"
+            ],
+            "weaknesses": [
+              "Assumes conditional independence of features, rarely true in tabular data",
+              "Assumes per-class Gaussian likelihoods",
+              "Probabilities are typically poorly calibrated"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "gaussian_naive_bayes",
+          "components": {
+            "adversarial": 0.8,
+            "dataset_fit": 0.59,
+            "agent_reasoning": 0.59
+          },
+          "confidence": 0.6425,
+          "why_appropriate": [
+            "Low-variance probabilistic models are well matched to a 569-row sample."
+          ],
+          "adversarial_notes": [
+            "Is a near-perfect score believable?"
+          ]
+        },
+        {
+          "name": "Histogram Gradient Boosting",
+          "family": "boosting_ensemble",
+          "caveats": [
+            "Boosting can overfit a 569-row sample without early stopping."
+          ],
+          "library": "scikit-learn",
+          "weights": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.2
+          },
+          "measured": null,
+          "research": {
+            "strengths": [
+              "Histogram binning gives near-linear scaling in sample count",
+              "Native missing-value handling with learned default directions",
+              "Sequential boosting corrects the residual errors of earlier trees",
+              "Competitive with XGBoost without an extra dependency"
+            ],
+            "weaknesses": [
+              "Opaque compared with a single tree",
+              "More hyperparameters to tune",
+              "Can overfit small datasets without early stopping"
+            ],
+            "preprocessing": [
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "hist_gradient_boosting_classifier",
+          "components": {
+            "adversarial": 0.8,
+            "dataset_fit": 0.57,
+            "agent_reasoning": 0.57
+          },
+          "confidence": 0.6275,
+          "why_appropriate": [
+            "Captures interactions among the 1 categorical feature(s) automatically.",
+            "Tree-based splits are insensitive to the outliers found in 5 feature(s)."
+          ],
+          "adversarial_notes": [
+            "Is a near-perfect score believable?"
+          ]
+        },
+        {
+          "name": "Logistic Regression",
+          "family": "linear",
+          "caveats": [
+            "Squared-error / distance objectives are distorted by outliers in 5 feature(s)."
+          ],
+          "library": "scikit-learn",
+          "weights": {
+            "adversarial": 0.25,
+            "dataset_fit": 0.55,
+            "agent_reasoning": 0.2
+          },
+          "measured": null,
+          "research": {
+            "strengths": [
+              "Calibrated probability estimates",
+              "Coefficients are directly interpretable",
+              "Strong, low-variance baseline on small samples",
+              "Trains in seconds and provides a floor every other model must beat"
+            ],
+            "weaknesses": [
+              "Assumes a linear decision boundary in feature space",
+              "Cannot represent feature interactions unless they are engineered",
+              "Sensitive to multicollinearity and to unscaled features"
+            ],
+            "preprocessing": [
+              "median imputation",
+              "standard scaling",
+              "one-hot encoding"
+            ],
+            "library_reason": "Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning."
+          },
+          "untested": false,
+          "algorithm": "logistic_regression",
+          "components": {
+            "adversarial": 0.8,
+            "dataset_fit": 0.47,
+            "agent_reasoning": 0.59
+          },
+          "confidence": 0.5765,
+          "why_appropriate": [
+            "Low-variance linear models are well matched to a 569-row sample."
+          ],
+          "adversarial_notes": [
+            "Is a near-perfect score believable?"
+          ]
+        }
+      ],
+      "adversarial_verdict": "REJECT",
+      "superseded": false,
+      "created_at": "2026-11-23T04:12:19.503991+00:00"
+    }
+  ]
+}

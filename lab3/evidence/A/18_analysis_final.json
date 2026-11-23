@@ -1,0 +1,27 @@
+{
+  "project_id": "0428e887-e7d8-4252-81ec-7b0a21295a31",
+  "status": "complete",
+  "status_detail": "Final recommendation: Logistic Regression (81% confidence)",
+  "running": false,
+  "iteration": 3,
+  "detected_task": "binary_classification",
+  "task_confidence": 0.96,
+  "progress": 0.7143,
+  "agents_completed": [
+    "algorithm_selector",
+    "experiment_agent",
+    "reflection_agent",
+    "research_agent",
+    "skeptic_agent"
+  ],
+  "agents_expected": [
+    "dataset_analyst",
+    "task_classifier",
+    "algorithm_selector",
+    "research_agent",
+    "skeptic_agent",
+    "experiment_agent",
+    "reflection_agent"
+  ],
+  "dataset_status": "profiled"
+}

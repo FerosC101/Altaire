@@ -1,0 +1,14 @@
+[
+  {
+    "observed_at": "2026-11-23T04:23:14.664868+00:00",
+    "status": "analyzing",
+    "status_detail": "Starting multi-agent analysis.",
+    "progress": 0.0
+  },
+  {
+    "observed_at": "2026-11-23T04:23:17.687420+00:00",
+    "status": "complete",
+    "status_detail": "Final recommendation: Lasso Regression (82% confidence)",
+    "progress": 0.7143
+  }
+]

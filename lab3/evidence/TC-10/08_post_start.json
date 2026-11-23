@@ -1,0 +1,18 @@
+{
+  "client": "clientTC10",
+  "method": "POST",
+  "url": "http://localhost:8000/api/analysis/c48c2b81-9a04-465f-957e-a7f69f58d95f/start",
+  "request_json": {
+    "force": false
+  },
+  "request_form_fields": null,
+  "request_file_field": null,
+  "started_at": "2026-11-23T04:27:30.155921+00:00",
+  "finished_at": "2026-11-23T04:27:30.165035+00:00",
+  "status_code": 202,
+  "response_json": {
+    "started": false,
+    "status": "analyzing",
+    "message": "An analysis is already running for this project."
+  }
+}

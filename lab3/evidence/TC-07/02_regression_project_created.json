@@ -1,0 +1,17 @@
+{
+  "id": "5998ecf5-3006-4093-a23f-10db531ac187",
+  "name": "LA3-TC07 regression leakage",
+  "description": "",
+  "status": "created",
+  "status_detail": "Awaiting dataset upload.",
+  "detected_task": null,
+  "task_confidence": null,
+  "current_iteration": 0,
+  "is_demo": false,
+  "created_at": "2026-11-23T04:23:12.603497Z",
+  "updated_at": "2026-11-23T04:23:12.603500Z",
+  "dataset": null,
+  "experiment_count": 0,
+  "agent_run_count": 0,
+  "recommendation": null
+}

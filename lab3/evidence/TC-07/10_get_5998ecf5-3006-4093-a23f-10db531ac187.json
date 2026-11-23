@@ -1,0 +1,32 @@
+{
+  "client": "clientTC07_regression",
+  "method": "GET",
+  "url": "http://localhost:8000/api/analysis/5998ecf5-3006-4093-a23f-10db531ac187",
+  "request_json": null,
+  "request_form_fields": null,
+  "request_file_field": null,
+  "started_at": "2026-11-23T04:23:14.658739+00:00",
+  "finished_at": "2026-11-23T04:23:14.664441+00:00",
+  "status_code": 200,
+  "response_json": {
+    "project_id": "5998ecf5-3006-4093-a23f-10db531ac187",
+    "status": "analyzing",
+    "status_detail": "Starting multi-agent analysis.",
+    "running": true,
+    "iteration": 0,
+    "detected_task": "regression",
+    "task_confidence": 0.95,
+    "progress": 0.0,
+    "agents_completed": [],
+    "agents_expected": [
+      "dataset_analyst",
+      "task_classifier",
+      "algorithm_selector",
+      "research_agent",
+      "skeptic_agent",
+      "experiment_agent",
+      "reflection_agent"
+    ],
+    "dataset_status": "profiled"
+  }
+}

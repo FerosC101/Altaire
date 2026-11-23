@@ -1,0 +1,13 @@
+backend-1  | 2026-11-23 04:14:25,990 INFO    altair: ALTAIR ready. LLM provider: openai_compatible. Database: db:5432/altair.
+backend-1  | 2026-11-23 04:14:33,134 WARNING altair.agents: [dataset_analyst] LLM augmentation unavailable: Could not reach the LLM provider: ConnectError.
+backend-1  | 2026-11-23 04:14:36,176 WARNING altair.agents: [algorithm_selector] LLM augmentation unavailable: Could not reach the LLM provider: ConnectError.
+backend-1  | 2026-11-23 04:14:39,210 WARNING altair.agents: [research_agent] LLM augmentation unavailable: Could not reach the LLM provider: ConnectError.
+backend-1  | 2026-11-23 04:14:42,256 WARNING altair.agents: [skeptic_agent] LLM augmentation unavailable: Could not reach the LLM provider: ConnectError.
+backend-1  | 2026-11-23 04:14:49,051 WARNING altair.agents: [reflection_agent] LLM augmentation unavailable: Could not reach the LLM provider: ConnectError.
+backend-1  | 2026-11-23 04:14:52,092 WARNING altair.agents: [algorithm_selector] LLM augmentation unavailable: Could not reach the LLM provider: ConnectError.
+backend-1  | 2026-11-23 04:14:55,133 WARNING altair.agents: [research_agent] LLM augmentation unavailable: Could not reach the LLM provider: ConnectError.
+backend-1  | 2026-11-23 04:14:58,163 WARNING altair.agents: [skeptic_agent] LLM augmentation unavailable: Could not reach the LLM provider: ConnectError.
+backend-1  | 2026-11-23 04:15:01,196 WARNING altair.agents: [algorithm_selector] LLM augmentation unavailable: Could not reach the LLM provider: ConnectError.
+backend-1  | 2026-11-23 04:15:04,227 WARNING altair.agents: [research_agent] LLM augmentation unavailable: Could not reach the LLM provider: ConnectError.
+backend-1  | 2026-11-23 04:15:07,263 WARNING altair.agents: [skeptic_agent] LLM augmentation unavailable: Could not reach the LLM provider: ConnectError.
+backend-1  | 2026-11-23 04:15:14,036 WARNING altair.agents: [reflection_agent] LLM augmentation unavailable: Could not reach the LLM provider: ConnectError.

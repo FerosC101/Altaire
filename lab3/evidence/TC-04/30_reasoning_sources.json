@@ -1,0 +1,9 @@
+{
+  "dataset_analyst": "deterministic",
+  "task_classifier": "deterministic",
+  "algorithm_selector": "deterministic",
+  "research_agent": "deterministic",
+  "skeptic_agent": "deterministic",
+  "experiment_agent": "deterministic",
+  "reflection_agent": "deterministic"
+}

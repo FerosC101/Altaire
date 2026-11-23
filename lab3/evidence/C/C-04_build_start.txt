@@ -1,0 +1,701 @@
+start: 2026-11-23T04:04:32Z
+Command: docker compose -p altair-lab3 -f docker-compose.yml -f lab3/docker-compose.lab3.yml up -d --build
+ Image python:3.12-slim Pulling 
+ Image postgres:16-alpine Pulling 
+ 70b4f81c82dc Pulling fs layer 0B
+ acd43e9bebc3 Pulling fs layer 0B
+ 0ba3a3e89cd9 Pulling fs layer 0B
+ 0373269344dc Pulling fs layer 0B
+ 0373269344dc Download complete 0B
+ acd43e9bebc3 Downloading 1.049MB
+ acd43e9bebc3 Downloading 1.049MB
+ 0ba3a3e89cd9 Downloading 1.049MB
+ acd43e9bebc3 Downloading 2.097MB
+ 0ba3a3e89cd9 Downloading 2.097MB
+ acd43e9bebc3 Downloading 2.097MB
+ 0ba3a3e89cd9 Downloading 2.097MB
+ 70b4f81c82dc Download complete 0B
+ acd43e9bebc3 Downloading 3.146MB
+ 0ba3a3e89cd9 Downloading 3.146MB
+ acd43e9bebc3 Downloading 3.146MB
+ 0ba3a3e89cd9 Downloading 3.146MB
+ acd43e9bebc3 Downloading 4.194MB
+ 0ba3a3e89cd9 Downloading 4.194MB
+ acd43e9bebc3 Downloading 4.194MB
+ 0ba3a3e89cd9 Downloading 4.194MB
+ 0ba3a3e89cd9 Downloading 5.243MB
+ acd43e9bebc3 Downloading 5.243MB
+ acd43e9bebc3 Downloading 5.243MB
+ 0ba3a3e89cd9 Downloading 6.291MB
+ acd43e9bebc3 Downloading 6.291MB
+ 0ba3a3e89cd9 Downloading 6.291MB
+ acd43e9bebc3 Downloading 6.291MB
+ 0ba3a3e89cd9 Downloading 6.291MB
+ 0ba3a3e89cd9 Downloading 7.34MB
+ acd43e9bebc3 Downloading 7.34MB
+ acd43e9bebc3 Downloading 7.34MB
+ 0ba3a3e89cd9 Downloading 7.34MB
+ 2c4caf63822d Pulling fs layer 0B
+ d07e8323be0b Pulling fs layer 0B
+ a37be121ef1e Pulling fs layer 0B
+ a2890c6b1169 Pulling fs layer 0B
+ 9aaf72025461 Pulling fs layer 0B
+ 3293c7517e77 Pulling fs layer 0B
+ 5a23bde80647 Pulling fs layer 0B
+ b90627b8f429 Pulling fs layer 0B
+ 2a4ca402b55c Pulling fs layer 0B
+ 07c083e9bc2d Pulling fs layer 0B
+ acd43e9bebc3 Downloading 8.389MB
+ 0ba3a3e89cd9 Downloading 8.389MB
+ acd43e9bebc3 Downloading 9.437MB
+ 0ba3a3e89cd9 Downloading 8.389MB
+ acd43e9bebc3 Downloading 9.437MB
+ 0ba3a3e89cd9 Downloading 9.437MB
+ acd43e9bebc3 Downloading 10.49MB
+ 0ba3a3e89cd9 Downloading 10.49MB
+ acd43e9bebc3 Downloading 10.49MB
+ 0ba3a3e89cd9 Downloading 10.49MB
+ acd43e9bebc3 Downloading 11.53MB
+ 0ba3a3e89cd9 Downloading 11.53MB
+ acd43e9bebc3 Downloading 11.53MB
+ 0ba3a3e89cd9 Downloading 11.53MB
+ cf4b30a54e0f Download complete 0B
+ acd43e9bebc3 Downloading 12.58MB
+ 0ba3a3e89cd9 Download complete 0B
+ acd43e9bebc3 Downloading 13.63MB
+ acd43e9bebc3 Downloading 14.68MB
+ acd43e9bebc3 Downloading 15.73MB
+ acd43e9bebc3 Downloading 15.73MB
+ acd43e9bebc3 Downloading 16.78MB
+ bdec8a8ca49a Downloading 1.049MB
+ bdec8a8ca49a Downloading 1.049MB
+ acd43e9bebc3 Downloading 17.83MB
+ bdec8a8ca49a Download complete 0B
+ acd43e9bebc3 Downloading 18.87MB
+ acd43e9bebc3 Downloading 19.92MB
+ 2c4caf63822d Download complete 0B
+ acd43e9bebc3 Downloading 20.97MB
+ acd43e9bebc3 Downloading 22.02MB
+ acd43e9bebc3 Downloading 23.07MB
+ a37be121ef1e Download complete 0B
+ acd43e9bebc3 Downloading 24.12MB
+ acd43e9bebc3 Downloading 25.17MB
+ acd43e9bebc3 Downloading 26.21MB
+ acd43e9bebc3 Downloading 27.26MB
+ acd43e9bebc3 Downloading 28.31MB
+ acd43e9bebc3 Download complete 0B
+ d07e8323be0b Download complete 0B
+ acd43e9bebc3 Extracting 1B
+ acd43e9bebc3 Extracting 1B
+ acd43e9bebc3 Extracting 1B
+ acd43e9bebc3 Extracting 1B
+ 0373269344dc Extracting 1B
+ 9aaf72025461 Download complete 0B
+ 5a23bde80647 Download complete 0B
+ acd43e9bebc3 Pull complete 0B
+ 0373269344dc Pull complete 0B
+ 0ba3a3e89cd9 Extracting 1B
+ 70b4f81c82dc Pull complete 0B
+ 0ba3a3e89cd9 Pull complete 0B
+ Image python:3.12-slim Pulled 
+ a2890c6b1169 Downloading 1.049MB
+ 3293c7517e77 Download complete 0B
+ a2890c6b1169 Downloading 1.049MB
+ a2890c6b1169 Downloading 1.049MB
+ 2a4ca402b55c Download complete 0B
+ a2890c6b1169 Downloading 1.049MB
+ 07c083e9bc2d Download complete 0B
+ a2890c6b1169 Downloading 2.097MB
+ a2890c6b1169 Downloading 2.097MB
+ a2890c6b1169 Downloading 3.146MB
+ b90627b8f429 Downloading 1.049MB
+ a2890c6b1169 Downloading 3.146MB
+ b90627b8f429 Downloading 1.049MB
+ a2890c6b1169 Downloading 3.146MB
+ b90627b8f429 Downloading 2.097MB
+ a2890c6b1169 Downloading 3.146MB
+ b90627b8f429 Downloading 2.097MB
+ a2890c6b1169 Downloading 4.194MB
+ b90627b8f429 Downloading 3.146MB
+ a2890c6b1169 Downloading 4.194MB
+ b90627b8f429 Download complete 0B
+ 5a23bde80647 Extracting 1B
+ b90627b8f429 Pull complete 0B
+ 8a79422ac955 Download complete 0B
+ a2890c6b1169 Downloading 5.243MB
+ 2c4caf63822d Pull complete 0B
+ a37be121ef1e Pull complete 0B
+ 5a23bde80647 Pull complete 0B
+ 2a4ca402b55c Pull complete 0B
+ a2890c6b1169 Downloading 6.291MB
+ a2890c6b1169 Downloading 6.291MB
+ 949f07bb049c Download complete 0B
+ a2890c6b1169 Downloading 7.34MB
+ a2890c6b1169 Downloading 8.389MB
+ a2890c6b1169 Downloading 8.389MB
+ a2890c6b1169 Downloading 9.437MB
+ a2890c6b1169 Downloading 10.49MB
+ a2890c6b1169 Downloading 11.53MB
+ a2890c6b1169 Downloading 12.58MB
+ a2890c6b1169 Downloading 14.68MB
+ a2890c6b1169 Downloading 15.73MB
+ a2890c6b1169 Downloading 16.78MB
+ a2890c6b1169 Downloading 17.83MB
+ a2890c6b1169 Downloading 18.87MB
+ a2890c6b1169 Downloading 19.92MB
+ a2890c6b1169 Downloading 20.97MB
+ a2890c6b1169 Downloading 22.02MB
+ a2890c6b1169 Downloading 23.07MB
+ a2890c6b1169 Downloading 24.12MB
+ a2890c6b1169 Downloading 26.21MB
+ a2890c6b1169 Downloading 27.26MB
+ a2890c6b1169 Downloading 28.31MB
+ a2890c6b1169 Downloading 29.36MB
+ a2890c6b1169 Downloading 30.41MB
+ a2890c6b1169 Downloading 32.51MB
+ a2890c6b1169 Downloading 33.55MB
+ a2890c6b1169 Downloading 33.55MB
+ a2890c6b1169 Downloading 34.6MB
+ a2890c6b1169 Downloading 36.7MB
+ a2890c6b1169 Downloading 37.75MB
+ a2890c6b1169 Downloading 38.8MB
+ a2890c6b1169 Downloading 39.85MB
+ a2890c6b1169 Downloading 40.89MB
+ a2890c6b1169 Downloading 42.99MB
+ a2890c6b1169 Downloading 44.04MB
+ a2890c6b1169 Downloading 45.09MB
+ a2890c6b1169 Downloading 46.14MB
+ a2890c6b1169 Downloading 47.19MB
+ a2890c6b1169 Downloading 48.23MB
+ a2890c6b1169 Downloading 49.28MB
+ a2890c6b1169 Downloading 51.38MB
+ a2890c6b1169 Downloading 52.43MB
+ a2890c6b1169 Downloading 53.48MB
+ a2890c6b1169 Downloading 54.53MB
+ a2890c6b1169 Downloading 55.57MB
+ a2890c6b1169 Downloading 57.67MB
+ a2890c6b1169 Downloading 58.72MB
+ a2890c6b1169 Downloading 58.72MB
+ a2890c6b1169 Downloading 60.82MB
+ a2890c6b1169 Downloading 61.87MB
+ a2890c6b1169 Downloading 62.91MB
+ a2890c6b1169 Downloading 63.96MB
+ a2890c6b1169 Downloading 63.96MB
+ a2890c6b1169 Downloading 65.01MB
+ a2890c6b1169 Downloading 66.06MB
+ a2890c6b1169 Downloading 66.06MB
+ a2890c6b1169 Downloading 67.11MB
+ a2890c6b1169 Downloading 68.16MB
+ a2890c6b1169 Downloading 68.16MB
+ a2890c6b1169 Downloading 70.25MB
+ a2890c6b1169 Downloading 71.3MB
+ a2890c6b1169 Downloading 72.35MB
+ a2890c6b1169 Downloading 73.4MB
+ a2890c6b1169 Downloading 73.4MB
+ a2890c6b1169 Downloading 74.45MB
+ a2890c6b1169 Downloading 75.5MB
+ a2890c6b1169 Downloading 76.55MB
+ a2890c6b1169 Downloading 76.55MB
+ a2890c6b1169 Downloading 77.59MB
+ a2890c6b1169 Downloading 78.64MB
+ a2890c6b1169 Downloading 79.69MB
+ a2890c6b1169 Downloading 80.74MB
+ a2890c6b1169 Downloading 82.84MB
+ a2890c6b1169 Downloading 83.89MB
+ a2890c6b1169 Downloading 84.93MB
+ a2890c6b1169 Downloading 85.98MB
+ a2890c6b1169 Downloading 87.03MB
+ a2890c6b1169 Downloading 88.08MB
+ a2890c6b1169 Downloading 89.13MB
+ a2890c6b1169 Downloading 90.18MB
+ a2890c6b1169 Downloading 91.23MB
+ a2890c6b1169 Downloading 93.32MB
+ a2890c6b1169 Downloading 94.37MB
+ a2890c6b1169 Downloading 94.37MB
+ a2890c6b1169 Downloading 94.37MB
+ a2890c6b1169 Downloading 95.42MB
+ a2890c6b1169 Downloading 96.47MB
+ a2890c6b1169 Downloading 97.52MB
+ a2890c6b1169 Downloading 98.57MB
+ a2890c6b1169 Downloading 99.61MB
+ a2890c6b1169 Downloading 100.7MB
+ a2890c6b1169 Downloading 101.7MB
+ a2890c6b1169 Downloading 103.8MB
+ a2890c6b1169 Downloading 104.9MB
+ a2890c6b1169 Downloading 105.9MB
+ a2890c6b1169 Downloading 107MB
+ a2890c6b1169 Downloading 108MB
+ a2890c6b1169 Download complete 0B
+ a2890c6b1169 Extracting 1B
+ a2890c6b1169 Extracting 1B
+ a2890c6b1169 Extracting 1B
+ a2890c6b1169 Extracting 1B
+ a2890c6b1169 Extracting 1B
+ a2890c6b1169 Extracting 1B
+ a2890c6b1169 Extracting 1B
+ a2890c6b1169 Extracting 1B
+ d07e8323be0b Pull complete 0B
+ 9aaf72025461 Pull complete 0B
+ 3293c7517e77 Pull complete 0B
+ 07c083e9bc2d Pull complete 0B
+ a2890c6b1169 Pull complete 0B
+ Image postgres:16-alpine Pulled 
+ Image altair-lab3-frontend Building 
+ Image altair-lab3-backend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.22kB done
+#1 DONE 0.0s
+
+#2 [backend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 748B done
+#2 DONE 0.0s
+
+#3 [frontend internal] load build definition from Dockerfile
+#3 transferring dockerfile: 663B done
+#3 DONE 0.0s
+
+#4 [backend internal] load metadata for docker.io/library/python:3.12-slim
+#4 DONE 0.0s
+
+#5 [backend internal] load .dockerignore
+#5 transferring context: 68B done
+#5 DONE 0.0s
+
+#6 [backend internal] load build context
+#6 transferring context: 945.35kB 0.0s done
+#6 DONE 0.0s
+
+#7 [backend 1/7] FROM docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+#7 resolve docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b done
+#7 extracting sha256:acd43e9bebc37bc4ba7a5f47bd7598913337803e53d468f37d940f11f5d5f1ef
+#7 extracting sha256:acd43e9bebc37bc4ba7a5f47bd7598913337803e53d468f37d940f11f5d5f1ef 0.4s done
+#7 DONE 0.4s
+
+#8 [frontend internal] load metadata for docker.io/library/node:22-alpine
+#8 ...
+
+#7 [backend 1/7] FROM docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+#7 extracting sha256:0373269344dc260a94623aecbafee3cf336984ad3bbe8a49ac047d85aa69be9b 0.0s done
+#7 extracting sha256:0ba3a3e89cd986f09d548ebfd13261fd4ad86bb310bb69923010538e0c5ce222 0.2s done
+#7 DONE 0.6s
+
+#7 [backend 1/7] FROM docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+#7 extracting sha256:70b4f81c82dc6ea2a5fc08c59c75940cc3f45dad8e2038b7773cd1b6ac24c7a0 done
+#7 DONE 0.6s
+
+#9 [backend 2/7] RUN apt-get update     && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+#9 0.235 Get:1 http://deb.debian.org/debian trixie InRelease [140 kB]
+#9 ...
+
+#10 [auth] library/node:pull token for registry-1.docker.io
+#10 DONE 0.0s
+
+#9 [backend 2/7] RUN apt-get update     && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+#9 0.270 Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+#9 0.283 Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+#9 0.305 Get:4 http://deb.debian.org/debian trixie/main arm64 Packages [9615 kB]
+#9 1.542 Get:5 http://deb.debian.org/debian trixie-updates/main arm64 Packages [1108 B]
+#9 1.573 Get:6 http://deb.debian.org/debian-security trixie-security/main arm64 Packages [311 kB]
+#9 ...
+
+#8 [frontend internal] load metadata for docker.io/library/node:22-alpine
+#8 DONE 2.6s
+
+#11 [frontend internal] load .dockerignore
+#11 transferring context: 70B done
+#11 DONE 0.0s
+
+#12 [frontend internal] load build context
+#12 transferring context: 421.14kB done
+#12 DONE 0.0s
+
+#9 [backend 2/7] RUN apt-get update     && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+#9 2.074 Fetched 10.2 MB in 2s (5072 kB/s)
+#9 2.074 Reading package lists...
+#9 2.319 Reading package lists...
+#9 2.534 Building dependency tree...
+#9 2.594 Reading state information...
+#9 2.692 The following NEW packages will be installed:
+#9 2.692   libgomp1
+#9 2.727 0 upgraded, 1 newly installed, 0 to remove and 7 not upgraded.
+#9 2.727 Need to get 124 kB of archives.
+#9 2.727 After this operation, 360 kB of additional disk space will be used.
+#9 2.727 Get:1 http://deb.debian.org/debian trixie/main arm64 libgomp1 arm64 14.2.0-19 [124 kB]
+#9 2.791 debconf: unable to initialize frontend: Dialog
+#9 2.791 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#9 2.791 debconf: falling back to frontend: Readline
+#9 2.791 debconf: unable to initialize frontend: Readline
+#9 2.791 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/aarch64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/aarch64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/aarch64-linux-gnu/perl-base /usr/lib/aarch64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 1.)
+#9 2.791 debconf: falling back to frontend: Teletype
+#9 2.793 debconf: unable to initialize frontend: Teletype
+#9 2.793 debconf: (This frontend requires a controlling tty.)
+#9 2.793 debconf: falling back to frontend: Noninteractive
+#9 3.033 Fetched 124 kB in 0s (2693 kB/s)
+#9 3.041 Selecting previously unselected package libgomp1:arm64.
+#9 3.041 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5655 files and directories currently installed.)
+#9 3.043 Preparing to unpack .../libgomp1_14.2.0-19_arm64.deb ...
+#9 3.045 Unpacking libgomp1:arm64 (14.2.0-19) ...
+#9 3.056 Setting up libgomp1:arm64 (14.2.0-19) ...
+#9 3.058 Processing triggers for libc-bin (2.41-12+deb13u4) ...
+#9 DONE 3.6s
+
+#13 [backend 3/7] WORKDIR /app
+#13 DONE 0.0s
+
+#14 [backend 4/7] COPY requirements.txt requirements-optional.txt ./
+#14 DONE 0.0s
+
+#15 [backend 5/7] RUN pip install --no-cache-dir -r requirements.txt     && pip install --no-cache-dir xgboost
+#15 1.004 Collecting fastapi>=0.115 (from -r requirements.txt (line 2))
+#15 1.263   Downloading fastapi-0.165.0-py3-none-any.whl.metadata (27 kB)
+#15 1.435 Collecting uvicorn>=0.30 (from uvicorn[standard]>=0.30->-r requirements.txt (line 3))
+#15 1.513   Downloading uvicorn-0.54.0-py3-none-any.whl.metadata (6.6 kB)
+#15 1.634 Collecting python-multipart>=0.0.9 (from -r requirements.txt (line 4))
+#15 1.699   Downloading python_multipart-0.0.34-py3-none-any.whl.metadata (6.3 kB)
+#15 2.068 Collecting pydantic>=2.7 (from -r requirements.txt (line 5))
+#15 2.146   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#15 2.456 Collecting pydantic-settings>=2.3 (from -r requirements.txt (line 6))
+#15 2.582   Downloading pydantic_settings-2.16.3-py3-none-any.whl.metadata (4.0 kB)
+#15 3.301 Collecting SQLAlchemy>=2.0.30 (from -r requirements.txt (line 9))
+#15 3.413   Downloading sqlalchemy-2.1.9-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (9.7 kB)
+#15 3.539 Collecting psycopg>=3.1 (from psycopg[binary]>=3.1->-r requirements.txt (line 10))
+#15 3.648   Downloading psycopg-3.3.9-py3-none-any.whl.metadata (4.4 kB)
+#15 4.017 Collecting pandas>=2.2 (from -r requirements.txt (line 13))
+#15 4.095   Downloading pandas-3.1.1-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl.metadata (16 kB)
+#15 4.329 Collecting numpy>=1.26 (from -r requirements.txt (line 14))
+#15 4.370   Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (6.6 kB)
+#15 4.484 Collecting scipy>=1.13 (from -r requirements.txt (line 15))
+#15 4.528   Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (62 kB)
+#15 4.653 Collecting scikit-learn>=1.5 (from -r requirements.txt (line 16))
+#15 ...
+
+#16 [frontend deps 1/4] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#16 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a done
+#16 extracting sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9 0.1s done
+#16 sha256:d7c36ecc3656baea124618f97c50a789bc3876090882a45ef8fb1d053deb7c38 443B / 443B 0.3s done
+#16 sha256:bec7aaabd7f9f12cfce96e50f7ed6cca9da43db1dcce21d8b302e2d16db7cd6e 1.26MB / 1.26MB 0.7s done
+#16 sha256:1d0a7305242947ff5acc28f1d1658e557b48f99d0f8173d83cdb90950dd8a154 55.70MB / 55.70MB 5.7s done
+#16 extracting sha256:1d0a7305242947ff5acc28f1d1658e557b48f99d0f8173d83cdb90950dd8a154 0.5s done
+#16 extracting sha256:bec7aaabd7f9f12cfce96e50f7ed6cca9da43db1dcce21d8b302e2d16db7cd6e 0.0s done
+#16 extracting sha256:d7c36ecc3656baea124618f97c50a789bc3876090882a45ef8fb1d053deb7c38 done
+#16 DONE 6.3s
+
+#17 [frontend deps 2/4] WORKDIR /app
+#17 DONE 0.1s
+
+#15 [backend 5/7] RUN pip install --no-cache-dir -r requirements.txt     && pip install --no-cache-dir xgboost
+#15 4.690   Downloading scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (9.3 kB)
+#15 4.733 Collecting httpx>=0.27 (from -r requirements.txt (line 19))
+#15 ...
+
+#18 [frontend deps 3/4] COPY package.json package-lock.json* ./
+#18 DONE 0.0s
+
+#15 [backend 5/7] RUN pip install --no-cache-dir -r requirements.txt     && pip install --no-cache-dir xgboost
+#15 4.786   Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+#15 4.837 Collecting starlette>=1.6.0 (from fastapi>=0.115->-r requirements.txt (line 2))
+#15 4.874   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#15 4.915 Collecting anyio>=4.1.0 (from fastapi>=0.115->-r requirements.txt (line 2))
+#15 4.953   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#15 5.036 Collecting typing-extensions>=4.8.0 (from fastapi>=0.115->-r requirements.txt (line 2))
+#15 5.098   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#15 5.134 Collecting typing-inspection>=0.4.2 (from fastapi>=0.115->-r requirements.txt (line 2))
+#15 5.171   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#15 5.235 Collecting annotated-doc>=0.0.2 (from fastapi>=0.115->-r requirements.txt (line 2))
+#15 5.309   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#15 5.392 Collecting opentelemetry-api>=1.44.0 (from fastapi>=0.115->-r requirements.txt (line 2))
+#15 5.510   Downloading opentelemetry_api-1.45.2-py3-none-any.whl.metadata (1.4 kB)
+#15 5.594 Collecting click>=7.0 (from uvicorn>=0.30->uvicorn[standard]>=0.30->-r requirements.txt (line 3))
+#15 5.673   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#15 5.742 Collecting h11>=0.8 (from uvicorn>=0.30->uvicorn[standard]>=0.30->-r requirements.txt (line 3))
+#15 5.805   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#15 5.897 Collecting annotated-types>=0.6.0 (from pydantic>=2.7->-r requirements.txt (line 5))
+#15 5.954   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#15 6.635 Collecting pydantic-core==2.50.5 (from pydantic>=2.7->-r requirements.txt (line 5))
+#15 6.690   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (6.6 kB)
+#15 6.759 Collecting python-dotenv>=1.2.2 (from pydantic-settings>=2.3->-r requirements.txt (line 6))
+#15 6.843   Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+#15 6.906 Collecting python-dateutil>=2.9.0 (from pandas>=2.2->-r requirements.txt (line 13))
+#15 6.955   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+#15 7.029 Collecting joblib>=1.4.0 (from scikit-learn>=1.5->-r requirements.txt (line 16))
+#15 7.791   Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+#15 7.915 Collecting narwhals>=2.0.1 (from scikit-learn>=1.5->-r requirements.txt (line 16))
+#15 7.994   Downloading narwhals-2.29.0-py3-none-any.whl.metadata (15 kB)
+#15 8.066 Collecting threadpoolctl>=3.5.0 (from scikit-learn>=1.5->-r requirements.txt (line 16))
+#15 8.162   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+#15 8.282 Collecting certifi (from httpx>=0.27->-r requirements.txt (line 19))
+#15 8.337   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#15 8.408 Collecting httpcore==1.* (from httpx>=0.27->-r requirements.txt (line 19))
+#15 8.483   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#15 8.603 Collecting idna (from httpx>=0.27->-r requirements.txt (line 19))
+#15 8.703   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#15 8.890 Collecting psycopg-binary==3.3.9 (from psycopg[binary]>=3.1->-r requirements.txt (line 10))
+#15 8.931   Downloading psycopg_binary-3.3.9-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (2.7 kB)
+#15 8.988 Collecting httptools>=0.8.0 (from uvicorn[standard]>=0.30->-r requirements.txt (line 3))
+#15 9.038   Downloading httptools-0.9.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (3.5 kB)
+#15 9.101 Collecting pyyaml>=5.1 (from uvicorn[standard]>=0.30->-r requirements.txt (line 3))
+#15 9.154   Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (2.3 kB)
+#15 9.351 Collecting uvloop>=0.15.1 (from uvicorn[standard]>=0.30->-r requirements.txt (line 3))
+#15 9.393   Downloading uvloop-0.23.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (5.1 kB)
+#15 9.501 Collecting watchfiles>=0.20 (from uvicorn[standard]>=0.30->-r requirements.txt (line 3))
+#15 9.544   Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (4.9 kB)
+#15 9.710 Collecting websockets>=13.0 (from uvicorn[standard]>=0.30->-r requirements.txt (line 3))
+#15 9.777   Downloading websockets-17.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (6.3 kB)
+#15 9.919 Collecting cloudpickle>=3.0 (from joblib>=1.4.0->scikit-learn>=1.5->-r requirements.txt (line 16))
+#15 10.02   Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+#15 10.09 Collecting tzdata (from python-dateutil>=2.9.0->pandas>=2.2->-r requirements.txt (line 13))
+#15 10.20   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#15 10.36 Downloading fastapi-0.165.0-py3-none-any.whl (159 kB)
+#15 10.61 Downloading uvicorn-0.54.0-py3-none-any.whl (87 kB)
+#15 10.75 Downloading python_multipart-0.0.34-py3-none-any.whl (32 kB)
+#15 10.90 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#15 11.61 Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (2.1 MB)
+#15 12.94    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 1.8 MB/s eta 0:00:00
+#15 12.98 Downloading pydantic_settings-2.16.3-py3-none-any.whl (82 kB)
+#15 13.04 Downloading sqlalchemy-2.1.9-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (4.7 MB)
+#15 14.82    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 2.6 MB/s eta 0:00:00
+#15 ...
+
+#19 [frontend deps 4/4] RUN npm ci --no-audit --no-fund
+#19 0.807 npm warn deprecated recharts@2.15.0: 1.x and 2.x branches are no longer active. Bump to Recharts v3 to receive latest features and bugfixes. See https://github.com/recharts/recharts/wiki/3.0-migration-guide
+#19 7.746 npm warn deprecated next@15.5.4: This version has a security vulnerability. Please upgrade to a patched version. See https://nextjs.org/blog/CVE-2025-66478 for more details.
+#19 ...
+
+#15 [backend 5/7] RUN pip install --no-cache-dir -r requirements.txt     && pip install --no-cache-dir xgboost
+#15 14.82    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 2.6 MB/s eta 0:00:00
+#15 14.90 Downloading psycopg-3.3.9-py3-none-any.whl (219 kB)
+#15 15.03 Downloading pandas-3.1.1-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl (11.5 MB)
+#15 ...
+
+#19 [frontend deps 4/4] RUN npm ci --no-audit --no-fund
+#19 10.54 
+#19 10.54 added 145 packages in 10s
+#19 10.54 npm notice
+#19 10.54 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#19 10.54 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#19 10.54 npm notice To update run: npm install -g npm@12.2.3
+#19 10.54 npm notice
+#19 DONE 10.8s
+
+#15 [backend 5/7] RUN pip install --no-cache-dir -r requirements.txt     && pip install --no-cache-dir xgboost
+#15 16.36    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.5/11.5 MB 8.9 MB/s eta 0:00:00
+#15 16.39 Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (15.3 MB)
+#15 ...
+
+#20 [frontend builder 3/5] COPY --from=deps /app/node_modules ./node_modules
+#20 DONE 0.8s
+
+#21 [frontend builder 4/5] COPY . .
+#21 DONE 0.0s
+
+#22 [frontend builder 5/5] RUN npm run build
+#22 0.188 
+#22 0.188 > altair-frontend@1.0.0 build
+#22 0.188 > next build
+#22 0.188 
+#22 0.441 Attention: Next.js now collects completely anonymous telemetry regarding usage.
+#22 0.441 This information is used to shape Next.js' roadmap and prioritize features.
+#22 0.441 You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+#22 0.441 https://nextjs.org/telemetry
+#22 0.441 
+#22 0.466    ▲ Next.js 15.5.4
+#22 0.466 
+#22 0.492    Creating an optimized production build ...
+#22 ...
+
+#15 [backend 5/7] RUN pip install --no-cache-dir -r requirements.txt     && pip install --no-cache-dir xgboost
+#15 17.84    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.3/15.3 MB 10.5 MB/s eta 0:00:00
+#15 17.88 Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (34.0 MB)
+#15 21.40    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 34.0/34.0 MB 9.7 MB/s eta 0:00:00
+#15 21.44 Downloading scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (8.9 MB)
+#15 22.24    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.9/8.9 MB 11.0 MB/s eta 0:00:00
+#15 22.28 Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+#15 22.32 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#15 22.37 Downloading psycopg_binary-3.3.9-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (4.1 MB)
+#15 22.70    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.1/4.1 MB 12.4 MB/s eta 0:00:00
+#15 22.74 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#15 22.82 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#15 22.86 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#15 22.92 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#15 22.97 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#15 23.01 Downloading httptools-0.9.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (549 kB)
+#15 23.05    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 549.2/549.2 kB 15.4 MB/s eta 0:00:00
+#15 23.09 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#15 23.13 Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+#15 23.19 Downloading narwhals-2.29.0-py3-none-any.whl (501 kB)
+#15 23.28 Downloading opentelemetry_api-1.45.2-py3-none-any.whl (60 kB)
+#15 23.33 Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+#15 23.37 Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+#15 23.41 Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (814 kB)
+#15 23.47    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 814.7/814.7 kB 13.9 MB/s eta 0:00:00
+#15 23.52 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#15 23.57 Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+#15 23.61 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#15 23.65 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#15 23.69 Downloading uvloop-0.23.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (4.4 MB)
+#15 24.13    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 10.0 MB/s eta 0:00:00
+#15 24.18 Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (454 kB)
+#15 24.26 Downloading websockets-17.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (227 kB)
+#15 24.31 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#15 24.36 Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+#15 24.41 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#15 24.54 Installing collected packages: websockets, uvloop, tzdata, typing-extensions, threadpoolctl, pyyaml, python-multipart, python-dotenv, psycopg-binary, numpy, narwhals, idna, httptools, h11, cloudpickle, click, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, SQLAlchemy, scipy, python-dateutil, pydantic-core, psycopg, opentelemetry-api, joblib, httpcore, anyio, watchfiles, starlette, scikit-learn, pydantic, pandas, httpx, pydantic-settings, fastapi
+#15 ...
+
+#22 [frontend builder 5/5] RUN npm run build
+#22 6.568  ✓ Compiled successfully in 5.0s
+#22 6.570    Skipping linting
+#22 6.571    Checking validity of types ...
+#22 8.369    Collecting page data ...
+#22 9.217    Generating static pages (0/11) ...
+#22 9.545    Generating static pages (2/11) 
+#22 9.545    Generating static pages (5/11) 
+#22 9.545    Generating static pages (8/11) 
+#22 9.545  ✓ Generating static pages (11/11)
+#22 9.731    Finalizing page optimization ...
+#22 9.731    Collecting build traces ...
+#22 12.27 
+#22 12.27 Route (app)                                 Size  First Load JS
+#22 12.27 ┌ ○ /                                    3.85 kB         114 kB
+#22 12.27 ├ ○ /_not-found                            996 B         103 kB
+#22 12.27 ├ ○ /dashboard                           2.01 kB         111 kB
+#22 12.27 ├ ○ /datasets                            1.14 kB         110 kB
+#22 12.27 ├ ○ /experiments                         1.23 kB         110 kB
+#22 12.27 ├ ƒ /experiments/[id]                      633 B         223 kB
+#22 12.27 ├ ○ /projects                             1.6 kB         111 kB
+#22 12.27 ├ ƒ /projects/[id]                       2.99 kB         112 kB
+#22 12.27 ├ ƒ /projects/[id]/agents                2.61 kB         108 kB
+#22 12.27 ├ ƒ /projects/[id]/analysis               2.6 kB         218 kB
+#22 12.27 ├ ƒ /projects/[id]/dataset               3.99 kB         219 kB
+#22 12.27 ├ ƒ /projects/[id]/experiments           1.21 kB         220 kB
+#22 12.27 ├ ƒ /projects/[id]/recommendation        2.96 kB         218 kB
+#22 12.27 ├ ƒ /projects/[id]/report                4.37 kB         110 kB
+#22 12.27 ├ ○ /projects/new                        2.63 kB         108 kB
+#22 12.27 ├ ○ /reports                             1.09 kB         110 kB
+#22 12.27 └ ○ /settings                            2.31 kB         108 kB
+#22 12.27 + First Load JS shared by all             102 kB
+#22 12.27   ├ chunks/255-5698b1ebe3a4fb99.js       45.5 kB
+#22 12.27   ├ chunks/4bd1b696-409494caf8c83275.js  54.2 kB
+#22 12.27   └ other shared chunks (total)          1.98 kB
+#22 12.27 
+#22 12.27 
+#22 12.27 ○  (Static)   prerendered as static content
+#22 12.27 ƒ  (Dynamic)  server-rendered on demand
+#22 12.27 
+#22 12.29 npm notice
+#22 12.29 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#22 12.29 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#22 12.29 npm notice To update run: npm install -g npm@12.2.3
+#22 12.29 npm notice
+#22 DONE 12.5s
+
+#23 [frontend runner 3/6] COPY --from=builder /app/package.json ./package.json
+#23 DONE 0.0s
+
+#15 [backend 5/7] RUN pip install --no-cache-dir -r requirements.txt     && pip install --no-cache-dir xgboost
+#15 ...
+
+#24 [frontend runner 4/6] COPY --from=builder /app/node_modules ./node_modules
+#24 DONE 0.8s
+
+#15 [backend 5/7] RUN pip install --no-cache-dir -r requirements.txt     && pip install --no-cache-dir xgboost
+#15 ...
+
+#25 [frontend runner 5/6] COPY --from=builder /app/.next ./.next
+#25 DONE 0.1s
+
+#26 [frontend runner 6/6] COPY --from=builder /app/public ./public
+#26 DONE 0.0s
+
+#27 [frontend] exporting to image
+#27 exporting layers
+#27 exporting layers 4.9s done
+#27 exporting manifest sha256:78ed7efcb983f4368fbdb1ce80dd00bd69e648099ba7365553357aa3ac2f6f5f done
+#27 exporting config sha256:5aa2e6ab4f16556a278b53242126da501ecd91f845ffbc3ff42634c9b295c678 done
+#27 exporting attestation manifest sha256:391a81d2df838d0e2455828d818b2c59f338808944197364fab7f7d78dca719f done
+#27 exporting manifest list sha256:1bf4b7d0123e4fedfc03f23c3c3019d5e2125ad75ec29c96124f9cc289b1e973 done
+#27 naming to docker.io/library/altair-lab3-frontend:latest done
+#27 unpacking to docker.io/library/altair-lab3-frontend:latest
+#27 unpacking to docker.io/library/altair-lab3-frontend:latest 2.1s done
+#27 DONE 7.1s
+
+#28 [frontend] resolving provenance for metadata file
+#28 DONE 0.0s
+
+#15 [backend 5/7] RUN pip install --no-cache-dir -r requirements.txt     && pip install --no-cache-dir xgboost
+#15 32.14 Successfully installed SQLAlchemy-2.1.9 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 click-8.5.1 cloudpickle-3.1.3 fastapi-0.165.0 h11-0.16.0 httpcore-1.0.9 httptools-0.9.0 httpx-0.28.1 idna-3.20 joblib-1.6.0 narwhals-2.29.0 numpy-2.5.5 opentelemetry-api-1.45.2 pandas-3.1.1 psycopg-3.3.9 psycopg-binary-3.3.9 pydantic-2.14.4 pydantic-core-2.50.5 pydantic-settings-2.16.3 python-dateutil-4.0.0 python-dotenv-1.2.4 python-multipart-0.0.34 pyyaml-6.0.4 scikit-learn-1.9.1 scipy-1.18.1 starlette-1.10.0 threadpoolctl-3.8.0 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 uvicorn-0.54.0 uvloop-0.23.0 watchfiles-1.3.0 websockets-17.4
+#15 32.14 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#15 32.43 
+#15 32.43 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#15 32.43 [notice] To update, run: pip install --upgrade pip
+#15 32.78 Collecting xgboost
+#15 32.93   Downloading xgboost-3.4.1-py3-none-manylinux_2_28_aarch64.whl.metadata (2.0 kB)
+#15 32.93 Requirement already satisfied: numpy in /usr/local/lib/python3.12/site-packages (from xgboost) (2.5.5)
+#15 32.93 Requirement already satisfied: scipy in /usr/local/lib/python3.12/site-packages (from xgboost) (1.18.1)
+#15 32.99 Collecting nvidia-nccl-cu13 (from xgboost)
+#15 33.04   Downloading nvidia_nccl_cu13-2.32.6-py3-none-manylinux_2_27_aarch64.whl.metadata (2.1 kB)
+#15 33.08 Downloading xgboost-3.4.1-py3-none-manylinux_2_28_aarch64.whl (57.2 MB)
+#15 39.25    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.2/57.2 MB 9.4 MB/s eta 0:00:00
+#15 39.29 Downloading nvidia_nccl_cu13-2.32.6-py3-none-manylinux_2_27_aarch64.whl (206.4 MB)
+#15 62.21    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 206.4/206.4 MB 9.0 MB/s eta 0:00:00
+#15 62.36 Installing collected packages: nvidia-nccl-cu13, xgboost
+#15 62.88 Successfully installed nvidia-nccl-cu13-2.32.6 xgboost-3.4.1
+#15 62.88 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#15 63.04 
+#15 63.04 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#15 63.04 [notice] To update, run: pip install --upgrade pip
+#15 DONE 63.2s
+
+#29 [backend 6/7] COPY app ./app
+#29 DONE 0.1s
+
+#30 [backend 7/7] RUN mkdir -p /data/datasets
+#30 DONE 0.1s
+
+#31 [backend] exporting to image
+#31 exporting layers
+#31 exporting layers 9.0s done
+#31 exporting manifest sha256:42737dccad9161400efccfa05931960245d070fb7cbbc3135fd7ea00ab0d0a7e done
+#31 exporting config sha256:bf31cbafacdfe73b07566030c7f408beb78b07d0f174b73163d852dcbeb1dee8 done
+#31 exporting attestation manifest sha256:d4275ce9133551674e4775c44b3b64f8d4c7520797664c551d73c028d5dd4231 done
+#31 exporting manifest list sha256:ef6b6e6c3cc092b483f36f3e544785ff74e534802a307cbcb0460bd9393051d3 done
+#31 naming to docker.io/library/altair-lab3-backend:latest done
+#31 unpacking to docker.io/library/altair-lab3-backend:latest
+#31 unpacking to docker.io/library/altair-lab3-backend:latest 2.0s done
+#31 DONE 11.1s
+
+#32 [backend] resolving provenance for metadata file
+#32 DONE 0.0s
+ Image altair-lab3-backend Built 
+ Image altair-lab3-frontend Built 
+ Volume altair-lab3_altair-data Creating 
+ Volume altair-lab3_altair-data Creating 
+ Volume altair-lab3_altair-pgdata Creating 
+ Volume altair-lab3_altair-pgdata Creating 
+ Network altair-lab3_default Creating 
+ Network altair-lab3_default Creating 
+ Volume altair-lab3_altair-data Created 
+ Volume altair-lab3_altair-data Created 
+ Volume altair-lab3_altair-pgdata Created 
+ Volume altair-lab3_altair-pgdata Created 
+ Network altair-lab3_default Created 
+ Network altair-lab3_default Created 
+ Container altair-lab3-mock-llm-1 Creating 
+ Container altair-lab3-db-1 Creating 
+ Container altair-lab3-mock-llm-1 Created 
+ Container altair-lab3-db-1 Created 
+ Container altair-lab3-backend-1 Creating 
+ Container altair-lab3-backend-1 Created 
+ Container altair-lab3-frontend-1 Creating 
+ Container altair-lab3-frontend-1 Created 
+ Container altair-lab3-mock-llm-1 Starting 
+ Container altair-lab3-db-1 Starting 
+ Container altair-lab3-mock-llm-1 Started 
+ Container altair-lab3-db-1 Started 
+ Container altair-lab3-db-1 Waiting 
+ Container altair-lab3-db-1 Healthy 
+ Container altair-lab3-backend-1 Starting 
+ Container altair-lab3-backend-1 Started 
+ Container altair-lab3-frontend-1 Starting 
+ Container altair-lab3-frontend-1 Started 
+end: 2026-11-23T04:06:21Z

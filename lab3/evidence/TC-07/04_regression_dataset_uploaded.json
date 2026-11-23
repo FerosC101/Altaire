@@ -1,0 +1,16 @@
+{
+  "id": "1729d0cc-5382-4269-8060-c67b422bb527",
+  "project_id": "5998ecf5-3006-4093-a23f-10db531ac187",
+  "name": "regression_leak.csv",
+  "original_filename": "regression_leak.csv",
+  "size_bytes": 98089,
+  "file_format": "csv",
+  "n_rows": null,
+  "n_columns": null,
+  "target_column": "outcome",
+  "target_source": "user",
+  "profiling_status": "pending",
+  "profiling_error": null,
+  "created_at": "2026-11-23T04:23:12.613177+00:00",
+  "auto_analyze": false
+}

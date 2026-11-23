@@ -238,7 +238,7 @@ def tc03() -> dict:
 
 
 def tc04(variant: str = "unreachable") -> dict:
-    recorder = Recorder("TC-04")
+    recorder = Recorder("TC-04" if variant == "unreachable" else f"TC-04-{variant.upper()}")
     if variant == "unreachable":
         env = {"ALTAIR_LLM_PROVIDER": "openai_compatible",
                "ALTAIR_LLM_BASE_URL": "http://mock-llm:9",
@@ -395,7 +395,7 @@ def tc06() -> dict:
 
 
 def tc07(variant: str = "classification") -> dict:
-    recorder = Recorder("TC-07")
+    recorder = Recorder("TC-07" if variant == "classification" else f"TC-07-{variant.upper()}")
     client = ApiClient(recorder, f"clientTC07_{variant}")
     if variant == "classification":
         csv_name, target = "breast_cancer_leak.csv", "diagnosis"

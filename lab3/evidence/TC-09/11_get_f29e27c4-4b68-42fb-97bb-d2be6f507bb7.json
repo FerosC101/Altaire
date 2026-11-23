@@ -1,0 +1,36 @@
+{
+  "client": "clientTC09",
+  "method": "GET",
+  "url": "http://localhost:8000/api/analysis/f29e27c4-4b68-42fb-97bb-d2be6f507bb7",
+  "request_json": null,
+  "request_form_fields": null,
+  "request_file_field": null,
+  "started_at": "2026-11-23T04:27:07.879773+00:00",
+  "finished_at": "2026-11-23T04:27:07.885767+00:00",
+  "status_code": 200,
+  "response_json": {
+    "project_id": "f29e27c4-4b68-42fb-97bb-d2be6f507bb7",
+    "status": "experimenting",
+    "status_detail": "Iteration 3: Experiment Agent training candidate models",
+    "running": true,
+    "iteration": 3,
+    "detected_task": "binary_classification",
+    "task_confidence": 0.96,
+    "progress": 0.4286,
+    "agents_completed": [
+      "algorithm_selector",
+      "research_agent",
+      "skeptic_agent"
+    ],
+    "agents_expected": [
+      "dataset_analyst",
+      "task_classifier",
+      "algorithm_selector",
+      "research_agent",
+      "skeptic_agent",
+      "experiment_agent",
+      "reflection_agent"
+    ],
+    "dataset_status": "profiled"
+  }
+}

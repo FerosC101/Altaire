@@ -1,0 +1,18 @@
+{
+  "client": "clientTC07_regression",
+  "method": "POST",
+  "url": "http://localhost:8000/api/analysis/5998ecf5-3006-4093-a23f-10db531ac187/start",
+  "request_json": {
+    "force": false
+  },
+  "request_form_fields": null,
+  "request_file_field": null,
+  "started_at": "2026-11-23T04:23:14.649011+00:00",
+  "finished_at": "2026-11-23T04:23:14.658167+00:00",
+  "status_code": 202,
+  "response_json": {
+    "started": true,
+    "status": "analyzing",
+    "message": "Multi-agent analysis started."
+  }
+}

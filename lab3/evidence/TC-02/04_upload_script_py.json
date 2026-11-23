@@ -1,0 +1,13 @@
+{
+  "status_code": 400,
+  "body": {
+    "detail": {
+      "code": "unsupported_file_type",
+      "message": "'.py' files are not accepted. ALTAIR never executes uploaded content.",
+      "remedy": "ALTAIR currently accepts .csv and .tsv files only.",
+      "details": {
+        "extension": ".py"
+      }
+    }
+  }
+}

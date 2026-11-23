@@ -1,0 +1,1125 @@
+mock-llm-1  | LAB3 mock LLM listening on :8080, mode=ok
+mock-llm-1  | 2026-11-23T04:11:03.008011+00:00 mode=ok adversarial_prompt=False
+mock-llm-1  | 2026-11-23T04:11:03.020395+00:00 mode=ok adversarial_prompt=False
+mock-llm-1  | 2026-11-23T04:11:03.025490+00:00 mode=ok adversarial_prompt=False
+mock-llm-1  | 2026-11-23T04:11:03.032539+00:00 mode=ok adversarial_prompt=True
+mock-llm-1  | 2026-11-23T04:11:06.973709+00:00 mode=ok adversarial_prompt=False
+mock-llm-1  | 2026-11-23T04:11:06.983111+00:00 mode=ok adversarial_prompt=False
+mock-llm-1  | 2026-11-23T04:11:06.988149+00:00 mode=ok adversarial_prompt=False
+mock-llm-1  | 2026-11-23T04:11:06.994120+00:00 mode=ok adversarial_prompt=True
+mock-llm-1  | 2026-11-23T04:11:07.001906+00:00 mode=ok adversarial_prompt=False
+mock-llm-1  | 2026-11-23T04:11:07.006625+00:00 mode=ok adversarial_prompt=False
+mock-llm-1  | 2026-11-23T04:11:07.012585+00:00 mode=ok adversarial_prompt=True
+mock-llm-1  | 2026-11-23T04:11:11.209980+00:00 mode=ok adversarial_prompt=False
+mock-llm-1  | 2026-11-23T04:16:07.787734+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | 2026-11-23T04:16:11.806303+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | 2026-11-23T04:16:16.823603+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 44292)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:16:19.854344+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 44308)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:16:23.865439+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 40458)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:16:28.885485+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 40474)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:16:31.904846+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 40484)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:16:35.921954+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 60566)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:16:40.940615+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 60580)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:16:43.969006+00:00 mode=slow adversarial_prompt=True
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 60582)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:16:47.991099+00:00 mode=slow adversarial_prompt=True
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 39408)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:16:53.014060+00:00 mode=slow adversarial_prompt=True
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 39424)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 50670)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:17:00.142569+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 50680)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:17:04.163821+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | 2026-11-23T04:17:09.182518+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 59906)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:17:12.214616+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 59916)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:17:16.232639+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 42694)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:17:21.253685+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 42704)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:17:24.276342+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 51894)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:17:28.296003+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 51910)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:17:33.306466+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 51922)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:17:38.291958+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 33084)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:17:42.307808+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 33098)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:17:47.330957+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 41112)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:17:50.369833+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 41120)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:17:54.387333+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 55492)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:17:59.415586+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 55504)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:18:02.433061+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 55510)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:18:06.451879+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 46422)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:18:11.472470+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 46426)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:18:14.504424+00:00 mode=slow adversarial_prompt=True
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 46438)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:18:18.521082+00:00 mode=slow adversarial_prompt=True
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 46442)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:18:23.534907+00:00 mode=slow adversarial_prompt=True
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 46452)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 45164)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:18:30.929000+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 45174)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:18:34.947017+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | 2026-11-23T04:18:39.966597+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 35182)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:18:42.996027+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 35196)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:18:47.020456+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 39014)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:18:52.031838+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 39020)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:18:55.045124+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 48442)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:18:59.068445+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 48444)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:19:04.097803+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 48460)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:19:07.130739+00:00 mode=slow adversarial_prompt=True
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 53482)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:19:11.147347+00:00 mode=slow adversarial_prompt=True
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 53484)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:19:16.165845+00:00 mode=slow adversarial_prompt=True
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 33794)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:19:19.194050+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 33804)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:19:23.214716+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 33820)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:19:28.241222+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 52594)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:19:31.261425+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 52610)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:19:35.276545+00:00 mode=slow adversarial_prompt=False
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 50222)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 50232)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | Exception occurred during processing of request from ('172.18.0.4', 50234)
+mock-llm-1  | Traceback (most recent call last):
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+mock-llm-1  |     self.finish_request(request, client_address)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+mock-llm-1  |     self.RequestHandlerClass(request, client_address, self)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+mock-llm-1  |     self.handle()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+mock-llm-1  |     self.handle_one_request()
+mock-llm-1  |   File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+mock-llm-1  |     method()
+mock-llm-1  |   File "/mock/server.py", line 113, in do_POST
+mock-llm-1  |     self._send_json(200, {
+mock-llm-1  |   File "/mock/server.py", line 64, in _send_json
+mock-llm-1  |     self.wfile.write(data)
+mock-llm-1  |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+mock-llm-1  |     self._sock.sendall(b)
+mock-llm-1  | BrokenPipeError: [Errno 32] Broken pipe
+mock-llm-1  | ----------------------------------------
+mock-llm-1  | 2026-11-23T04:27:01.878450+00:00 mode=garbage adversarial_prompt=False
+mock-llm-1  | 2026-11-23T04:27:01.891324+00:00 mode=garbage adversarial_prompt=False
+mock-llm-1  | 2026-11-23T04:27:01.896817+00:00 mode=garbage adversarial_prompt=False
+mock-llm-1  | 2026-11-23T04:27:01.904605+00:00 mode=garbage adversarial_prompt=True
+mock-llm-1  | 2026-11-23T04:27:05.817149+00:00 mode=garbage adversarial_prompt=False
+mock-llm-1  | 2026-11-23T04:27:05.826849+00:00 mode=garbage adversarial_prompt=False
+mock-llm-1  | 2026-11-23T04:27:05.831911+00:00 mode=garbage adversarial_prompt=False
+mock-llm-1  | 2026-11-23T04:27:05.838078+00:00 mode=garbage adversarial_prompt=True
+mock-llm-1  | 2026-11-23T04:27:05.846225+00:00 mode=garbage adversarial_prompt=False
+mock-llm-1  | 2026-11-23T04:27:05.851275+00:00 mode=garbage adversarial_prompt=False
+mock-llm-1  | 2026-11-23T04:27:05.857907+00:00 mode=garbage adversarial_prompt=True
+mock-llm-1  | 2026-11-23T04:27:09.989029+00:00 mode=garbage adversarial_prompt=False

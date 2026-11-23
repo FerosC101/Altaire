@@ -1,0 +1,28 @@
+{
+  "client": "clientTC08",
+  "method": "GET",
+  "url": "http://localhost:8000/api/datasets/e7db7c3a-a78a-460e-bddb-0517b190cacf/profile",
+  "request_json": null,
+  "request_form_fields": null,
+  "request_file_field": null,
+  "started_at": "2026-11-23T04:24:08.944323+00:00",
+  "finished_at": "2026-11-23T04:24:08.948112+00:00",
+  "status_code": 200,
+  "response_json": {
+    "id": "e7db7c3a-a78a-460e-bddb-0517b190cacf",
+    "project_id": "3de0b63b-5e03-44f9-9b4b-9ecc6eea8f3d",
+    "name": "large_synthetic.csv",
+    "original_filename": "large_synthetic.csv",
+    "size_bytes": 13620101,
+    "file_format": "csv",
+    "n_rows": null,
+    "n_columns": null,
+    "target_column": "target",
+    "target_source": "user",
+    "profiling_status": "profiling",
+    "profiling_error": null,
+    "created_at": "2026-11-23T04:24:08.935955+00:00",
+    "profile": null,
+    "message": "Profiling is profiling."
+  }
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>TC-09</title>
+<style>
+body { font-family: -apple-system, Segoe UI, sans-serif; margin: 24px; background: #fff; color: #111; }
+h1 { font-size: 18px; margin-bottom: 4px; }
+h2 { font-size: 13px; color: #555; font-weight: normal; margin-top: 0; }
+h3 { font-size: 13px; color: #333; margin: 20px 0 4px; }
+pre { background: #f6f6f6; border: 1px solid #ddd; padding: 10px; font-size: 12px;
+       white-space: pre-wrap; word-break: break-word; }
+.meta { font-size: 12px; color: #666; margin-bottom: 16px; }
+</style></head>
+<body>
+<h1>Captured raw output - not edited</h1>
+<h2>Test TC-09: Malformed (garbage) LLM output: validation rejects it, deterministic result kept</h2>
+<div class="meta">Captured: 2026-11-23 04:27:22 UTC | Baseline commit: 21ab184</div>
+<h3>lab3/evidence/TC-09/17_reasoning_sources.json</h3><pre>{
+  &quot;dataset_analyst&quot;: &quot;deterministic&quot;,
+  &quot;task_classifier&quot;: &quot;deterministic&quot;,
+  &quot;algorithm_selector&quot;: &quot;deterministic&quot;,
+  &quot;research_agent&quot;: &quot;deterministic&quot;,
+  &quot;skeptic_agent&quot;: &quot;deterministic&quot;,
+  &quot;experiment_agent&quot;: &quot;deterministic&quot;,
+  &quot;reflection_agent&quot;: &quot;deterministic&quot;
+}</pre><h3>lab3/evidence/TC-09/19_backend_log_json_lines.txt</h3><pre>backend-1  | 2026-11-23 04:27:01,879 INFO    altair.agents: [dataset_analyst] LLM returned unusable JSON; keeping deterministic reasoning.
+backend-1  | 2026-11-23 04:27:01,891 INFO    altair.agents: [algorithm_selector] LLM returned unusable JSON; keeping deterministic reasoning.
+backend-1  | 2026-11-23 04:27:01,897 INFO    altair.agents: [research_agent] LLM returned unusable JSON; keeping deterministic reasoning.
+backend-1  | 2026-11-23 04:27:01,904 INFO    altair.agents: [skeptic_agent] LLM returned unusable JSON; keeping deterministic reasoning.
+backend-1  | 2026-11-23 04:27:05,817 INFO    altair.agents: [reflection_agent] LLM returned unusable JSON; keeping deterministic reasoning.
+backend-1  | 2026-11-23 04:27:05,827 INFO    altair.agents: [algorithm_selector] LLM returned unusable JSON; keeping deterministic reasoning.
+backend-1  | 2026-11-23 04:27:05,832 INFO    altair.agents: [research_agent] LLM returned unusable JSON; keeping deterministic reasoning.
+backend-1  | 2026-11-23 04:27:05,838 INFO    altair.agents: [skeptic_agent] LLM returned unusable JSON; keeping deterministic reasoning.
+backend-1  | 2026-11-23 04:27:05,846 INFO    altair.agents: [algorithm_selector] LLM returned unusable JSON; keeping deterministic reasoning.
+backend-1  | 2026-11-23 04:27:05,851 INFO    altair.agents: [research_agent] LLM returned unusable JSON; keeping deterministic reasoning.
+backend-1  | 2026-11-23 04:27:05,858 INFO    altair.agents: [skeptic_agent] LLM returned unusable JSON; keeping deterministic reasoning.
+backend-1  | 2026-11-23 04:27:09,989 INFO    altair.agents: [reflection_agent] LLM returned unusable JSON; keeping deterministic reasoning.</pre>
+</body></html>

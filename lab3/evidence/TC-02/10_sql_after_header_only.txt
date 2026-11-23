@@ -1,0 +1,11 @@
+$ psql -c "SELECT id, original_filename, profiling_status, profiling_error FROM datasets WHERE project_id = '2f4728ab-15f1-4d01-a09f-dd680caefbef';"
+--- stdout ---
+                  id                  | original_filename | profiling_status |            profiling_error             
+--------------------------------------+-------------------+------------------+----------------------------------------
+ 12420b87-15ad-410a-965a-fa42d504d457 | header_only.csv   | failed           | The CSV has a header but no data rows.
+(1 row)
+
+
+--- stderr ---
+
+--- returncode: 0 ---

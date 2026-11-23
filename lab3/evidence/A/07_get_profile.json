@@ -1,0 +1,28 @@
+{
+  "client": "clientA_run2",
+  "method": "GET",
+  "url": "http://localhost:8000/api/datasets/f4c54cfb-33f4-40a9-84b4-3ea7fc708b96/profile",
+  "request_json": null,
+  "request_form_fields": null,
+  "request_file_field": null,
+  "started_at": "2026-11-23T04:11:00.907463+00:00",
+  "finished_at": "2026-11-23T04:11:00.910220+00:00",
+  "status_code": 200,
+  "response_json": {
+    "id": "f4c54cfb-33f4-40a9-84b4-3ea7fc708b96",
+    "project_id": "b0c8fd16-3fab-4fba-b360-5d101051de16",
+    "name": "breast_cancer.csv",
+    "original_filename": "breast_cancer.csv",
+    "size_bytes": 124869,
+    "file_format": "csv",
+    "n_rows": null,
+    "n_columns": null,
+    "target_column": "diagnosis",
+    "target_source": "user",
+    "profiling_status": "profiling",
+    "profiling_error": null,
+    "created_at": "2026-11-23T04:11:00.893793+00:00",
+    "profile": null,
+    "message": "Profiling is profiling."
+  }
+}

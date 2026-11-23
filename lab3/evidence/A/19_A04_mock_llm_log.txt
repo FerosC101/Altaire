@@ -1,0 +1,13 @@
+mock-llm-1  | LAB3 mock LLM listening on :8080, mode=ok
+mock-llm-1  | 2026-11-23T04:11:03.008011+00:00 mode=ok adversarial_prompt=False
+mock-llm-1  | 2026-11-23T04:11:03.020395+00:00 mode=ok adversarial_prompt=False
+mock-llm-1  | 2026-11-23T04:11:03.025490+00:00 mode=ok adversarial_prompt=False
+mock-llm-1  | 2026-11-23T04:11:03.032539+00:00 mode=ok adversarial_prompt=True
+mock-llm-1  | 2026-11-23T04:11:06.973709+00:00 mode=ok adversarial_prompt=False
+mock-llm-1  | 2026-11-23T04:11:06.983111+00:00 mode=ok adversarial_prompt=False
+mock-llm-1  | 2026-11-23T04:11:06.988149+00:00 mode=ok adversarial_prompt=False
+mock-llm-1  | 2026-11-23T04:11:06.994120+00:00 mode=ok adversarial_prompt=True
+mock-llm-1  | 2026-11-23T04:11:07.001906+00:00 mode=ok adversarial_prompt=False
+mock-llm-1  | 2026-11-23T04:11:07.006625+00:00 mode=ok adversarial_prompt=False
+mock-llm-1  | 2026-11-23T04:11:07.012585+00:00 mode=ok adversarial_prompt=True
+mock-llm-1  | 2026-11-23T04:11:11.209980+00:00 mode=ok adversarial_prompt=False

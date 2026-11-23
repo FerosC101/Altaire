@@ -1,0 +1,80 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>TC-06</title>
+<style>
+body { font-family: -apple-system, Segoe UI, sans-serif; margin: 24px; background: #fff; color: #111; }
+h1 { font-size: 18px; margin-bottom: 4px; }
+h2 { font-size: 13px; color: #555; font-weight: normal; margin-top: 0; }
+h3 { font-size: 13px; color: #333; margin: 20px 0 4px; }
+pre { background: #f6f6f6; border: 1px solid #ddd; padding: 10px; font-size: 12px;
+       white-space: pre-wrap; word-break: break-word; }
+.meta { font-size: 12px; color: #666; margin-bottom: 16px; }
+</style></head>
+<body>
+<h1>Captured raw output - not edited</h1>
+<h2>Test TC-06: Key exposure check: GET /api/system/status with LLM key configured</h2>
+<div class="meta">Captured: 2026-11-23 04:22:06 UTC | Baseline commit: 21ab184</div>
+<h3>lab3/evidence/TC-06/18_key_exposure_check.json</h3><pre>{
+  &quot;status_code&quot;: 200,
+  &quot;key_found_in_response&quot;: false,
+  &quot;body&quot;: {
+    &quot;app&quot;: &quot;ALTAIR&quot;,
+    &quot;environment&quot;: &quot;development&quot;,
+    &quot;database&quot;: {
+      &quot;engine&quot;: &quot;postgresql&quot;,
+      &quot;url&quot;: &quot;postgresql+psycopg://***@db:5432/altair&quot;,
+      &quot;using_fallback&quot;: false,
+      &quot;note&quot;: &quot;Connected to PostgreSQL.&quot;
+    },
+    &quot;llm&quot;: {
+      &quot;configured&quot;: true,
+      &quot;provider&quot;: &quot;openai_compatible&quot;,
+      &quot;model&quot;: &quot;mock-model&quot;,
+      &quot;supported_providers&quot;: [
+        &quot;none&quot;,
+        &quot;anthropic&quot;,
+        &quot;openai&quot;,
+        &quot;openai_compatible&quot;
+      ],
+      &quot;extra_body_keys&quot;: [],
+      &quot;mode&quot;: &quot;llm_augmented&quot;,
+      &quot;note&quot;: &quot;Agents combine deterministic analysis with LLM-generated reasoning.&quot;
+    },
+    &quot;tracking&quot;: {
+      &quot;backend&quot;: &quot;database&quot;,
+      &quot;mlflow_installed&quot;: false,
+      &quot;tracking_uri_configured&quot;: false,
+      &quot;experiment&quot;: &quot;altair&quot;,
+      &quot;note&quot;: &quot;MLflow is not active; ALTAIR&#x27;s database is the system of record. Install mlflow and set ALTAIR_MLFLOW_TRACKING_URI to enable it.&quot;
+    },
+    &quot;libraries&quot;: [
+      {
+        &quot;key&quot;: &quot;scikit-learn&quot;,
+        &quot;name&quot;: &quot;Scikit-learn&quot;,
+        &quot;module&quot;: &quot;sklearn&quot;,
+        &quot;homepage&quot;: &quot;https://scikit-learn.org/stable/&quot;,
+        &quot;available&quot;: true,
+        &quot;unavailable_reason&quot;: &quot;&quot;,
+        &quot;rationale&quot;: &quot;Mature, uniformly-tested reference implementations with a consistent estimator API, built-in cross-validation and pipeline support for tabular supervised learning.&quot;
+      },
+      {
+        &quot;key&quot;: &quot;xgboost&quot;,
+        &quot;name&quot;: &quot;XGBoost&quot;,
+        &quot;module&quot;: &quot;xgboost&quot;,
+        &quot;homepage&quot;: &quot;https://xgboost.readthedocs.io/&quot;,
+        &quot;available&quot;: true,
+        &quot;unavailable_reason&quot;: &quot;&quot;,
+        &quot;rationale&quot;: &quot;Regularised gradient-boosted trees with native sparse/missing-value handling, histogram-based split finding and strong empirical results on tabular data.&quot;
+      }
+    ],
+    &quot;limits&quot;: {
+      &quot;max_upload_mb&quot;: 200,
+      &quot;max_rows_hard_limit&quot;: 2000000,
+      &quot;profiling_sample_rows&quot;: 200000,
+      &quot;experiment_max_train_rows&quot;: 200000,
+      &quot;max_reflection_iterations&quot;: 3,
+      &quot;cv_folds&quot;: 5,
+      &quot;random_seed&quot;: 42
+    }
+  }
+}</pre>
+</body></html>

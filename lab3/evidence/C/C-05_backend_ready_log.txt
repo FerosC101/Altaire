@@ -1,0 +1,1 @@
+backend-1  | 2026-11-23 04:06:22,132 INFO    altair: ALTAIR ready. LLM provider: none. Database: db:5432/altair.
