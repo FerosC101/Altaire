@@ -9,22 +9,24 @@ from sqlalchemy import desc
 from sqlalchemy.orm import Session
 
 from ..core import algorithms as algo
+from ..auth import current_user
 from ..db import get_db, session_scope
 from ..errors import AltairError, NotFoundError, WorkflowStateError
-from ..models import Experiment, Project
+from ..models import Experiment, Project, User
 from ..schemas import ExperimentCreate
 from ..services import datasets as dataset_service
 from ..services import experiments as experiment_service
-from .deps import get_project
+from .deps import get_experiment, get_project
 
 log = logging.getLogger("altair.api.experiments")
 router = APIRouter(prefix="/experiments", tags=["experiments"])
 
 
 @router.post("", status_code=201)
-def create_experiment(payload: ExperimentCreate, db: Session = Depends(get_db)) -> dict:
+def create_experiment(payload: ExperimentCreate, db: Session = Depends(get_db),
+                      user: User = Depends(current_user)) -> dict:
     """Define an experiment manually. Training happens on POST /experiments/{id}/run."""
-    project = get_project(db, payload.project_id)
+    project = get_project(db, payload.project_id, user)
     dataset = project.active_dataset
     if dataset is None:
         raise WorkflowStateError("This project has no dataset.").as_http()
@@ -63,8 +65,10 @@ def list_experiments(
     db: Session = Depends(get_db),
     project_id: str | None = None,
     limit: int = Query(default=25, ge=1, le=100),
+    user: User = Depends(current_user),
 ) -> dict:
-    query = db.query(Experiment).order_by(desc(Experiment.created_at))
+    query = (db.query(Experiment).join(Project, Experiment.project_id == Project.id)
+             .filter(Project.owner_id == user.id).order_by(desc(Experiment.created_at)))
     if project_id:
         query = query.filter(Experiment.project_id == project_id)
     rows = query.limit(limit).all()
@@ -78,20 +82,14 @@ def list_experiments(
 
 
 @router.get("/{experiment_id}")
-def get_experiment(experiment_id: str, db: Session = Depends(get_db)) -> dict:
-    try:
-        experiment = experiment_service.get_experiment(db, experiment_id)
-    except AltairError as exc:
-        raise exc.as_http() from exc
+def get_experiment_detail(experiment_id: str, db: Session = Depends(get_db), user: User = Depends(current_user)) -> dict:
+    experiment = get_experiment(db, experiment_id, user)
     return experiment_service.serialize_experiment(experiment)
 
 
 @router.get("/{experiment_id}/results")
-def get_results(experiment_id: str, db: Session = Depends(get_db)) -> dict:
-    try:
-        experiment = experiment_service.get_experiment(db, experiment_id)
-    except AltairError as exc:
-        raise exc.as_http() from exc
+def get_results(experiment_id: str, db: Session = Depends(get_db), user: User = Depends(current_user)) -> dict:
+    experiment = get_experiment(db, experiment_id, user)
     payload = experiment_service.serialize_experiment(experiment, include_extras=True)
     completed = [m for m in payload["models"] if m["status"] == "complete"]
     payload["comparison"] = {
@@ -106,12 +104,9 @@ def get_results(experiment_id: str, db: Session = Depends(get_db)) -> dict:
 
 
 @router.post("/{experiment_id}/run", status_code=202)
-def run_experiment(experiment_id: str, db: Session = Depends(get_db)) -> dict:
+def run_experiment(experiment_id: str, db: Session = Depends(get_db), user: User = Depends(current_user)) -> dict:
     """Execute a persisted experiment in the background."""
-    try:
-        experiment = experiment_service.get_experiment(db, experiment_id)
-    except AltairError as exc:
-        raise exc.as_http() from exc
+    experiment = get_experiment(db, experiment_id, user)
     if experiment.status == "running":
         return {"started": False, "status": "running",
                 "message": "This experiment is already running."}

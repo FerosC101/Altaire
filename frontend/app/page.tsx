@@ -69,6 +69,11 @@ export default function LandingPage() {
       const project = await api.createDemo();
       router.push(`/projects/${project.id}/agents`);
     } catch (err) {
+      // The landing page is public; the demo belongs to a signed-in user.
+      if (err instanceof AltairApiError && err.status === 401) {
+        router.push("/login?next=/");
+        return;
+      }
       setDemoState("error");
       setDemoError(err instanceof AltairApiError
         ? `${err.message}${err.remedy ? ` — ${err.remedy}` : ""}`

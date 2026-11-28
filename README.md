@@ -57,7 +57,11 @@ cp .env.example .env      # optional; defaults work
 docker compose up --build
 ```
 
-Then open <http://localhost:3000>.
+Create your account, then open <http://localhost:3000> and sign in:
+
+```bash
+docker compose exec backend python -m app.cli create-user --email you@example.com --name "Your Name"
+```
 
 ### Option B — Local
 
@@ -74,7 +78,13 @@ skipped in experiments, and its tests are reported as skipped.
 make install          # backend venv + npm install
 make backend          # FastAPI on :8000
 make frontend         # Next.js on :3000  (second terminal)
+make create-user email=you@example.com   # prompts for a password (12+ characters)
 ```
+
+There is no public sign-up: an administrator creates every account. The first account becomes
+an administrator and takes ownership of any projects created before sign-in existed.
+`python -m app.cli set-password --email ...` (in `backend/`) resets a password and signs that
+user out everywhere.
 
 The dev server runs on Turbopack (`next dev --turbopack`). Webpack refuses to run from any
 path that contains a `!` (it is reserved for loader syntax), so plain `next dev` and
@@ -319,6 +329,17 @@ then apply to them normally.
 
 ## Security
 
+- Every API route requires a signed-in user except `POST /api/auth/login`, `POST /api/auth/logout`
+  and `GET /api/system/health`. A test walks the OpenAPI schema and fails if any other route
+  answers without a session.
+- Sessions are an HttpOnly, SameSite=Lax cookie holding a random 256-bit token. Only its
+  SHA-256 is stored, so a leaked database cannot be replayed as cookies. Sessions last 7 days
+  (`ALTAIR_SESSION_TTL_HOURS`) and logout ends them on the server. Set
+  `ALTAIR_SESSION_COOKIE_SECURE=true` whenever ALTAIR is served over HTTPS.
+- Passwords are hashed with scrypt (standard library). A failed sign-in gives the same answer and
+  takes the same time whether or not the account exists.
+- Users only see their own projects and everything under them. Another user's record answers
+  404, exactly like a missing one, so ids cannot be probed.
 - Uploads are treated as hostile input: extension and MIME allow-list, size capped before
   parsing, executable and deserialisable formats (`.py`, `.sh`, `.pkl`, `.joblib`, `.npy`, …)
   refused outright.
@@ -334,7 +355,7 @@ then apply to them normally.
 ## Tests
 
 ```bash
-make test          # 81 tests
+make test          # 100 tests
 ```
 
 Covering: profiling and target/task detection (including the continuous-target-as-identifier
@@ -354,9 +375,10 @@ Stated plainly rather than stubbed behind a UI:
 - **No hyperparameter search.** Models are compared at library defaults with a fixed seed, so
   the ranking reflects out-of-the-box behaviour, not tuned potential. This is disclosed in
   every report's Limitations section.
-- **No authentication.** The `users` table and ownership relations exist; there is no login,
-  and projects are visible to anyone who can reach the API. Do not expose this deployment
-  publicly as-is.
+- **Minimal authentication only.** Sign-in, sessions and per-user ownership exist. There is
+  no sign-in rate limiting or lockout, no password reset by email, no roles beyond the admin
+  flag, and no sharing between users. Put it behind HTTPS and a rate-limiting proxy before
+  exposing it beyond a trusted network.
 - **Supervised tabular only.** Classification and regression. Time series, clustering, ranking,
   text and image tasks are detected and refused with an explanation rather than mishandled.
 - **MLflow is optional and off by default.** ALTAIR's own database is always the system of

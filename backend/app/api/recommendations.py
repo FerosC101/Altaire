@@ -4,8 +4,10 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
+from ..auth import current_user
 from ..db import get_db
 from ..errors import AltairError, NotFoundError
+from ..models import User
 from ..services import reports as report_service
 from .deps import get_project
 
@@ -13,8 +15,8 @@ router = APIRouter(prefix="/projects", tags=["recommendations"])
 
 
 @router.get("/{project_id}/recommendation")
-def get_recommendation(project_id: str, db: Session = Depends(get_db)) -> dict:
-    project = get_project(db, project_id)
+def get_recommendation(project_id: str, db: Session = Depends(get_db), user: User = Depends(current_user)) -> dict:
+    project = get_project(db, project_id, user)
     recommendations = sorted(project.recommendations, key=lambda r: (r.iteration, r.stage))
     if not recommendations:
         raise NotFoundError(
@@ -41,8 +43,8 @@ def get_recommendation(project_id: str, db: Session = Depends(get_db)) -> dict:
 
 @router.get("/{project_id}/report")
 def get_report(project_id: str, regenerate: bool = Query(default=False),
-               db: Session = Depends(get_db)) -> dict:
-    project = get_project(db, project_id)
+               db: Session = Depends(get_db), user: User = Depends(current_user)) -> dict:
+    project = get_project(db, project_id, user)
     try:
         report = (report_service.generate_report(db, project) if regenerate
                   else report_service.latest_report(db, project))
@@ -64,8 +66,8 @@ def get_report(project_id: str, regenerate: bool = Query(default=False),
 
 
 @router.get("/{project_id}/reports")
-def list_reports(project_id: str, db: Session = Depends(get_db)) -> dict:
-    project = get_project(db, project_id)
+def list_reports(project_id: str, db: Session = Depends(get_db), user: User = Depends(current_user)) -> dict:
+    project = get_project(db, project_id, user)
     return {"reports": [
         {"id": r.id, "title": r.title, "version": r.version, "summary": r.summary,
          "decision_changed": r.decision_changed,

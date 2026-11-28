@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
-import { api } from "@/lib/api";
+import { useEffect, useState, type ReactNode } from "react";
+import { api, redirectToLogin } from "@/lib/api";
 import { useApi } from "@/lib/hooks";
 import { Pill, StatusDot, buttonClass } from "./ui";
 
@@ -32,7 +32,22 @@ export function BrandStar({ size = 28 }: { size?: number }) {
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const { data: session, error: sessionError } = useApi(() => api.me(), []);
   const { data: status } = useApi(() => api.getStatus(), []);
+  const [signingOut, setSigningOut] = useState(false);
+
+  useEffect(() => {
+    if (sessionError?.status === 401) redirectToLogin();
+  }, [sessionError]);
+
+  async function signOut() {
+    setSigningOut(true);
+    try {
+      await api.logout();
+    } finally {
+      window.location.assign("/login");
+    }
+  }
 
   // The operating mode is always visible: a researcher should never have to
   // guess whether an LLM was involved in what they are reading.
@@ -82,6 +97,18 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Link href="/projects/new" className={`${buttonClass("primary")} text-[15px]`}>
               New project
             </Link>
+            {session && (
+              <div className="flex items-center gap-2">
+                <span className="hidden max-w-[16ch] truncate text-[13px] text-ink-600 lg:inline"
+                      title={session.user.email}>
+                  {session.user.display_name || session.user.email}
+                </span>
+                <button type="button" onClick={signOut} disabled={signingOut}
+                        className={buttonClass("ghost", "sm")}>
+                  {signingOut ? "Signing out…" : "Sign out"}
+                </button>
+              </div>
+            )}
             <BrandStar />
           </div>
         </div>
@@ -90,7 +117,15 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* Re-keyed only when the top-level section changes, so project tabs and
           their data are not remounted. */}
       <main key={pathname.split("/")[1] ?? ""} className="page-enter mx-auto w-full max-w-[1280px] px-5 pb-16 pt-10 md:px-10">
-        {children}
+        {/* Pages render only once the session is confirmed, so a signed-out
+            visitor is redirected instead of seeing a page full of errors. */}
+        {session ? children : sessionError && sessionError.status !== 401 ? (
+          <p role="alert" className="text-[14px] text-accent-ink">
+            {sessionError.message}{sessionError.remedy ? ` ${sessionError.remedy}` : ""}
+          </p>
+        ) : (
+          <p className="text-[14px] text-ink-500">Checking your session…</p>
+        )}
       </main>
     </div>
   );

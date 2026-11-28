@@ -5,13 +5,14 @@ import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from .agents.orchestrator import seed_agents
-from .api import analysis, datasets, demo, experiments, projects, recommendations, system
+from .api import analysis, auth as auth_api, datasets, demo, experiments, projects, recommendations, system
+from .auth import current_user
 from .config import settings
 from .db import ACTIVE_DATABASE_URL, SessionLocal, init_db
 from .errors import AltairError
@@ -95,9 +96,13 @@ async def unhandled_error_handler(request: Request, exc: Exception) -> JSONRespo
 
 
 
+# Default-deny: every API router requires a signed-in user. Only sign-in itself
+# and the liveness probe are reachable without a session.
 for router in (projects.router, datasets.router, analysis.router, experiments.router,
                recommendations.router, system.router, demo.router):
-    app.include_router(router, prefix=settings.api_prefix)
+    app.include_router(router, prefix=settings.api_prefix, dependencies=[Depends(current_user)])
+app.include_router(auth_api.router, prefix=settings.api_prefix)
+app.include_router(system.public_router, prefix=settings.api_prefix)
 
 
 @app.get("/")

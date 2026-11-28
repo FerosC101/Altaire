@@ -5,16 +5,13 @@ import io
 import time
 
 import pytest
-from fastapi.testclient import TestClient
 
 
 @pytest.fixture(scope="module")
 def client():
-    from app.db import init_db
-    from app.main import app
+    from conftest import signed_in_client
 
-    init_db()
-    with TestClient(app) as test_client:
+    with signed_in_client("researcher@example.com") as test_client:
         yield test_client
 
 

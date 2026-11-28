@@ -13,9 +13,10 @@ from fastapi import APIRouter, Depends
 from sqlalchemy import desc
 from sqlalchemy.orm import Session
 
+from ..auth import current_user
 from ..core import dataset_io
 from ..db import get_db
-from ..models import Dataset, Project
+from ..models import Dataset, Project, User
 from ..services import datasets as dataset_service
 from ..services import pipeline
 from .deps import serialize_project
@@ -76,10 +77,10 @@ def _build_demo_frame(n: int = 4000, seed: int = 7) -> pd.DataFrame:
 
 
 @router.post("", status_code=201)
-def create_demo_project(db: Session = Depends(get_db), reuse: bool = True) -> dict:
-    """Create (or return) the demo project and run the real pipeline on it."""
+def create_demo_project(db: Session = Depends(get_db), reuse: bool = True, user: User = Depends(current_user)) -> dict:
+    """Create (or return) the signed-in user's demo project and run the real pipeline on it."""
     if reuse:
-        existing = (db.query(Project).filter(Project.is_demo.is_(True))
+        existing = (db.query(Project).filter(Project.is_demo.is_(True), Project.owner_id == user.id)
                     .order_by(desc(Project.created_at)).first())
         if existing is not None and existing.status in ("complete", "analyzing", "experimenting",
                                                         "reflecting", "profiling"):
@@ -95,6 +96,7 @@ def create_demo_project(db: Session = Depends(get_db), reuse: bool = True) -> di
         status="profiling",
         status_detail="Generating the synthetic dataset.",
         is_demo=True,
+        owner_id=user.id,
     )
     db.add(project)
     db.flush()
@@ -128,8 +130,8 @@ def create_demo_project(db: Session = Depends(get_db), reuse: bool = True) -> di
 
 
 @router.get("")
-def get_demo_project(db: Session = Depends(get_db)) -> dict:
-    project = (db.query(Project).filter(Project.is_demo.is_(True))
+def get_demo_project(db: Session = Depends(get_db), user: User = Depends(current_user)) -> dict:
+    project = (db.query(Project).filter(Project.is_demo.is_(True), Project.owner_id == user.id)
                .order_by(desc(Project.created_at)).first())
     if project is None:
         return {"exists": False}

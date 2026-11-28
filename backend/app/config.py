@@ -38,6 +38,14 @@ class Settings(BaseSettings):
     sqlite_path: str = str(BACKEND_ROOT / "var" / "altair.db")
     db_echo: bool = False
 
+    # --- Authentication ---
+    # Sessions are an HttpOnly cookie holding a random token; only its SHA-256
+    # is stored. Set session_cookie_secure=true whenever the app is served over
+    # HTTPS (it must be false for plain-http localhost, or browsers drop it).
+    session_cookie_name: str = "altair_session"
+    session_ttl_hours: int = 24 * 7
+    session_cookie_secure: bool = False
+
     # --- Storage ---
     storage_dir: str = str(BACKEND_ROOT / "var" / "datasets")
     max_upload_mb: int = 200

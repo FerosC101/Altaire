@@ -131,3 +131,9 @@ class WorkflowStateError(AltairError):
     code = "workflow_state"
     status_code = 409
     remedy = "Complete the prior stage first (upload -> profile -> analyse -> experiment -> reflect)."
+
+
+class AuthenticationError(AltairError):
+    code = "not_authenticated"
+    status_code = 401
+    remedy = "Sign in, then retry the request."

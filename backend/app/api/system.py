@@ -9,15 +9,18 @@ from fastapi import APIRouter, Depends
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
+from ..auth import current_user
 from ..config import settings
 from ..core import algorithms as algo
 from ..db import ACTIVE_DATABASE_URL, USING_SQLITE_FALLBACK, get_db
 from ..llm.provider import provider_status
 from ..mcp import registry
-from ..models import Dataset, Experiment, Project, Recommendation
+from ..models import Dataset, Experiment, Project, Recommendation, User
 from ..tracking import mlflow_tracking
 
 router = APIRouter(prefix="/system", tags=["system"])
+# Liveness only; mounted without the sign-in requirement (see app.main).
+public_router = APIRouter(prefix="/system", tags=["system"])
 
 
 def _redact(url: str) -> str:
@@ -83,20 +86,27 @@ def list_algorithms(task: str | None = None) -> dict:
 
 
 @router.get("/stats")
-def dashboard_stats(db: Session = Depends(get_db)) -> dict:
+def dashboard_stats(db: Session = Depends(get_db), user: User = Depends(current_user)) -> dict:
+    """Counts for the signed-in user's own work only."""
+    owned = db.query(Project.id).filter(Project.owner_id == user.id).subquery()
+
+    def count(model, *filters) -> int:
+        query = db.query(func.count(model.id))
+        if model is not Project:
+            query = query.filter(model.project_id.in_(db.query(owned.c.id)))
+        else:
+            query = query.filter(Project.owner_id == user.id)
+        return int(query.filter(*filters).scalar() or 0)
+
     return {
-        "projects": int(db.query(func.count(Project.id)).scalar() or 0),
-        "datasets": int(db.query(func.count(Dataset.id)).scalar() or 0),
-        "experiments": int(db.query(func.count(Experiment.id)).scalar() or 0),
-        "recommendations": int(
-            db.query(func.count(Recommendation.id)).filter(Recommendation.stage == "final").scalar() or 0
-        ),
-        "completed_projects": int(
-            db.query(func.count(Project.id)).filter(Project.status == "complete").scalar() or 0
-        ),
+        "projects": count(Project),
+        "datasets": count(Dataset),
+        "experiments": count(Experiment),
+        "recommendations": count(Recommendation, Recommendation.stage == "final"),
+        "completed_projects": count(Project, Project.status == "complete"),
     }
 
 
-@router.get("/health")
+@public_router.get("/health")
 def health() -> dict:
     return {"status": "ok", "app": settings.app_name}

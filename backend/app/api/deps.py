@@ -4,14 +4,31 @@ from __future__ import annotations
 from sqlalchemy.orm import Session
 
 from ..errors import NotFoundError
-from ..models import Dataset, Project
+from ..models import Dataset, Experiment, Project, User
+
+# Ownership checks. Another user's record is reported exactly like a missing
+# one (404, same message), so ids cannot be probed to learn what exists.
 
 
-def get_project(db: Session, project_id: str) -> Project:
+def get_project(db: Session, project_id: str, user: User) -> Project:
     project = db.get(Project, project_id)
-    if project is None:
+    if project is None or project.owner_id != user.id:
         raise NotFoundError(f"No project with id '{project_id}'.").as_http()
     return project
+
+
+def get_dataset(db: Session, dataset_id: str, user: User) -> Dataset:
+    dataset = db.get(Dataset, dataset_id)
+    if dataset is None or dataset.project is None or dataset.project.owner_id != user.id:
+        raise NotFoundError(f"No dataset with id '{dataset_id}'.").as_http()
+    return dataset
+
+
+def get_experiment(db: Session, experiment_id: str, user: User) -> Experiment:
+    experiment = db.get(Experiment, experiment_id)
+    if experiment is None or experiment.project is None or experiment.project.owner_id != user.id:
+        raise NotFoundError(f"No experiment with id '{experiment_id}'.").as_http()
+    return experiment
 
 
 def serialize_dataset(dataset: Dataset | None, *, include_profile: bool = False) -> dict | None:

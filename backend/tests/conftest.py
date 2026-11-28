@@ -63,3 +63,30 @@ def multiclass_frame() -> pd.DataFrame:
         ["north", "east", "west"], default="south",
     )
     return pd.DataFrame({"f1": f1, "f2": f2, "f3": rng.normal(0, 1, n), "region": label})
+
+
+# ------------------------------------------------------------------ auth
+TEST_PASSWORD = "correct horse battery staple"
+
+
+def make_user(email: str, *, admin: bool = False):
+    """Create an account through the same code path as `python -m app.cli create-user`."""
+    from app.cli import create_user
+    from app.db import init_db
+
+    init_db()
+    user, _ = create_user(email, email.split("@")[0], admin, TEST_PASSWORD)
+    return user
+
+
+def signed_in_client(email: str):
+    """A TestClient holding a session cookie for a freshly created account."""
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
+    make_user(email)
+    client = TestClient(app)
+    response = client.post("/api/auth/login", json={"email": email, "password": TEST_PASSWORD})
+    assert response.status_code == 200, response.text
+    return client

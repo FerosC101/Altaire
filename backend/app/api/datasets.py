@@ -9,13 +9,14 @@ from sqlalchemy.orm import Session
 
 from ..config import settings
 from ..core import dataset_io
+from ..auth import current_user
 from ..db import get_db
 from ..errors import AltairError, FileTooLargeError, NotFoundError
-from ..models import Dataset, Project
+from ..models import Dataset, Project, User
 from ..schemas import TargetUpdate
 from ..services import datasets as dataset_service
 from ..services import pipeline
-from .deps import get_project, serialize_dataset
+from .deps import get_dataset, get_project, serialize_dataset
 
 log = logging.getLogger("altair.api.datasets")
 router = APIRouter(prefix="/datasets", tags=["datasets"])
@@ -31,9 +32,10 @@ async def upload_dataset(
     target_column: str = Form(default=""),
     auto_analyze: bool = Form(default=False),
     db: Session = Depends(get_db),
+    user: User = Depends(current_user),
 ) -> dict:
     """Accept a CSV upload, store it content-addressed, and start profiling."""
-    project = get_project(db, project_id)
+    project = get_project(db, project_id, user)
 
     # Read with a hard cap so an oversized upload cannot exhaust memory or disk.
     max_bytes = settings.max_upload_mb * 1024 * 1024
@@ -98,8 +100,11 @@ async def upload_dataset(
 
 
 @router.get("")
-def list_datasets(db: Session = Depends(get_db), limit: int = Query(default=20, ge=1, le=100)) -> dict:
-    datasets = db.query(Dataset).order_by(desc(Dataset.created_at)).limit(limit).all()
+def list_datasets(db: Session = Depends(get_db), limit: int = Query(default=20, ge=1, le=100),
+                  user: User = Depends(current_user)) -> dict:
+    datasets = (db.query(Dataset).join(Project, Dataset.project_id == Project.id)
+                .filter(Project.owner_id == user.id)
+                .order_by(desc(Dataset.created_at)).limit(limit).all())
     out = []
     for dataset in datasets:
         project = db.get(Project, dataset.project_id)
@@ -109,20 +114,13 @@ def list_datasets(db: Session = Depends(get_db), limit: int = Query(default=20, 
 
 
 @router.get("/{dataset_id}")
-def get_dataset(dataset_id: str, db: Session = Depends(get_db)) -> dict:
-    try:
-        dataset = dataset_service.get_dataset(db, dataset_id)
-    except AltairError as exc:
-        raise exc.as_http() from exc
-    return serialize_dataset(dataset)
+def get_dataset_detail(dataset_id: str, db: Session = Depends(get_db), user: User = Depends(current_user)) -> dict:
+    return serialize_dataset(get_dataset(db, dataset_id, user))
 
 
 @router.get("/{dataset_id}/profile")
-def get_profile(dataset_id: str, db: Session = Depends(get_db)) -> dict:
-    try:
-        dataset = dataset_service.get_dataset(db, dataset_id)
-    except AltairError as exc:
-        raise exc.as_http() from exc
+def get_profile(dataset_id: str, db: Session = Depends(get_db), user: User = Depends(current_user)) -> dict:
+    dataset = get_dataset(db, dataset_id, user)
     payload = serialize_dataset(dataset, include_profile=True)
     if dataset.profile is None:
         payload["profile"] = None
@@ -136,9 +134,9 @@ def get_profile(dataset_id: str, db: Session = Depends(get_db)) -> dict:
 
 @router.get("/{dataset_id}/preview")
 def get_preview(dataset_id: str, rows: int = Query(default=20, ge=1, le=100),
-                db: Session = Depends(get_db)) -> dict:
+                db: Session = Depends(get_db), user: User = Depends(current_user)) -> dict:
+    dataset = get_dataset(db, dataset_id, user)
     try:
-        dataset = dataset_service.get_dataset(db, dataset_id)
         frame = dataset_service.load_frame(dataset, max_rows=rows)
     except AltairError as exc:
         raise exc.as_http() from exc
@@ -146,12 +144,10 @@ def get_preview(dataset_id: str, rows: int = Query(default=20, ge=1, le=100),
 
 
 @router.patch("/{dataset_id}/target")
-def set_target(dataset_id: str, payload: TargetUpdate, db: Session = Depends(get_db)) -> dict:
+def set_target(dataset_id: str, payload: TargetUpdate, db: Session = Depends(get_db),
+               user: User = Depends(current_user)) -> dict:
     """Override the target column and re-profile against it."""
-    try:
-        dataset = dataset_service.get_dataset(db, dataset_id)
-    except AltairError as exc:
-        raise exc.as_http() from exc
+    dataset = get_dataset(db, dataset_id, user)
 
     target = (payload.target_column or "").strip()
     if target:

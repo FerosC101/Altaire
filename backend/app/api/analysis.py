@@ -5,9 +5,10 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from ..agents.orchestrator import AGENT_CLASSES
+from ..auth import current_user
 from ..db import get_db
 from ..errors import AltairError, WorkflowStateError
-from ..models import Agent, AgentRun
+from ..models import Agent, AgentRun, User
 from ..schemas import AnalysisStart
 from ..services import datasets as dataset_service
 from ..services import pipeline
@@ -20,9 +21,9 @@ _TERMINAL = ("complete", "failed")
 
 @router.post("/analysis/{project_id}/start", status_code=202)
 def start_analysis(project_id: str, payload: AnalysisStart | None = None,
-                   db: Session = Depends(get_db)) -> dict:
+                   db: Session = Depends(get_db), user: User = Depends(current_user)) -> dict:
     """Start (or restart) the multi-agent analysis for a project."""
-    project = get_project(db, project_id)
+    project = get_project(db, project_id, user)
     force = bool(payload.force) if payload else False
 
     if pipeline.is_running(project.id):
@@ -65,9 +66,9 @@ def start_analysis(project_id: str, payload: AnalysisStart | None = None,
 
 
 @router.get("/analysis/{project_id}")
-def get_analysis(project_id: str, db: Session = Depends(get_db)) -> dict:
+def get_analysis(project_id: str, db: Session = Depends(get_db), user: User = Depends(current_user)) -> dict:
     """Current analysis state: status, iteration, per-agent progress."""
-    project = get_project(db, project_id)
+    project = get_project(db, project_id, user)
     runs = sorted(project.agent_runs, key=lambda r: (r.iteration, r.started_at))
     expected = [cls.key for cls in AGENT_CLASSES]
     latest_iteration = max((r.iteration for r in runs), default=0)
@@ -90,15 +91,15 @@ def get_analysis(project_id: str, db: Session = Depends(get_db)) -> dict:
 
 
 @router.post("/agents/{project_id}/run", status_code=202)
-def run_agents(project_id: str, db: Session = Depends(get_db)) -> dict:
+def run_agents(project_id: str, db: Session = Depends(get_db), user: User = Depends(current_user)) -> dict:
     """Alias for starting the agent pipeline."""
-    return start_analysis(project_id, AnalysisStart(force=False), db)
+    return start_analysis(project_id, AnalysisStart(force=False), db, user)
 
 
 @router.get("/agents/{project_id}/activity")
-def agent_activity(project_id: str, db: Session = Depends(get_db)) -> dict:
+def agent_activity(project_id: str, db: Session = Depends(get_db), user: User = Depends(current_user)) -> dict:
     """Per-agent status, task, output summary and expandable reasoning."""
-    project = get_project(db, project_id)
+    project = get_project(db, project_id, user)
     registry_rows = {a.key: a for a in db.query(Agent).order_by(Agent.order_index).all()}
     runs = sorted(project.agent_runs, key=lambda r: (r.iteration, r.started_at))
     runs_by_agent: dict[str, list[AgentRun]] = {}

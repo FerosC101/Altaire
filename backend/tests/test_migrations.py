@@ -33,8 +33,18 @@ def test_fresh_database_migrates_to_models(scratch_engine):
 
 
 def test_pre_alembic_database_is_stamped_and_keeps_data(scratch_engine):
-    # Simulate a database built by the old create_all-based init_db.
-    Base.metadata.create_all(scratch_engine)
+    # Simulate a database built by the old create_all-based init_db: the baseline
+    # schema (identical to what create_all produced then) with no version table.
+    # Today's create_all would also build tables added by later migrations.
+    from alembic import command
+
+    from app.db import alembic_config
+
+    cfg = alembic_config()
+    with scratch_engine.begin() as conn:
+        cfg.attributes["connection"] = conn
+        command.upgrade(cfg, BASELINE_REVISION)
+        conn.execute(text("DROP TABLE alembic_version"))
     with scratch_engine.begin() as conn:
         conn.execute(text(
             "INSERT INTO users (id, email, display_name, is_active, created_at, updated_at) "
@@ -44,7 +54,13 @@ def test_pre_alembic_database_is_stamped_and_keeps_data(scratch_engine):
     init_db(scratch_engine)
     init_db(scratch_engine)  # idempotent
 
-    assert _revision(scratch_engine) is not None
+    # Stamped at the baseline, then every later migration applied on top.
+    from alembic.script import ScriptDirectory
+
+    from app.db import alembic_config
+
+    assert _revision(scratch_engine) == ScriptDirectory.from_config(alembic_config()).get_current_head()
+    assert "sessions" in inspect(scratch_engine).get_table_names()
     with scratch_engine.connect() as conn:
         assert conn.execute(text("SELECT count(*) FROM users")).scalar_one() == 1
 

@@ -22,11 +22,27 @@ export class AltairApiError extends Error {
   }
 }
 
+/** Pages that work without a session; a 401 there must not bounce to sign-in. */
+const PUBLIC_PAGES = new Set(["/", "/login"]);
+
+/** Only same-site paths are valid post-login destinations (no open redirect). */
+export function safeNext(next: string | null | undefined): string {
+  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";
+}
+
+export function redirectToLogin(): void {
+  if (typeof window === "undefined" || PUBLIC_PAGES.has(window.location.pathname)) return;
+  const next = window.location.pathname + window.location.search;
+  window.location.assign(`/login?next=${encodeURIComponent(next)}`);
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
   try {
     response = await fetch(`${BASE}${path}`, {
       ...init,
+      // Sends the HttpOnly session cookie set by POST /auth/login.
+      credentials: "include",
       headers: {
         ...(init?.body instanceof FormData ? {} : { "content-type": "application/json" }),
         ...(init?.headers || {}),
@@ -42,6 +58,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   }
 
   if (response.status === 204) return undefined as T;
+  if (response.status === 401 && !path.startsWith("/auth/")) redirectToLogin();
 
   const text = await response.text();
   let payload: unknown = null;
@@ -70,8 +87,16 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return payload as T;
 }
 
+export type User = { id: string; email: string; display_name: string; is_admin: boolean };
+
 export const api = {
   base: BASE,
+
+  // --- auth ---
+  login: (email: string, password: string) =>
+    request<{ user: User }>("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) }),
+  logout: () => request<void>("/auth/logout", { method: "POST" }),
+  me: () => request<{ user: User }>("/auth/me"),
 
   // --- projects ---
   listProjects: (limit = 50) => request<{ projects: Project[]; count: number }>(`/projects?limit=${limit}`),
