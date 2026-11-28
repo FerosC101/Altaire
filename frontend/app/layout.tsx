@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, Source_Serif_4, Space_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const serif = Source_Serif_4({
-  subsets: ["latin"], weight: ["400", "600"], style: ["normal", "italic"],
-  variable: "--font-source-serif", display: "swap",
+/* "Geometric lab": Space Grotesk headings, Inter text, JetBrains Mono for numbers. */
+const display = Space_Grotesk({
+  subsets: ["latin"], weight: ["500", "600", "700"],
+  variable: "--font-display", display: "swap",
 });
-const sans = IBM_Plex_Sans({
+const sans = Inter({
   subsets: ["latin"], weight: ["400", "500", "600", "700"],
-  variable: "--font-plex-sans", display: "swap",
+  variable: "--font-inter", display: "swap",
 });
-const mono = Space_Mono({
-  subsets: ["latin"], weight: ["400", "700"],
-  variable: "--font-space-mono", display: "swap",
+const mono = JetBrains_Mono({
+  subsets: ["latin"], weight: ["400", "500", "700"],
+  variable: "--font-jetbrains", display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );

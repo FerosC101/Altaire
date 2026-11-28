@@ -6,13 +6,11 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { isProjectActive, useApi } from "@/lib/hooks";
 import type { Recommendation } from "@/lib/types";
-import { ConfidenceBreakdownChart, ModelComparisonChart, type ModelBar } from "@/components/charts";
+import { ModelComparisonChart, type ModelBar } from "@/components/charts";
 import {
-  Button, Callout, Card, Disclosure, EmptyState, Figure, FootRef, Label, LoadingBlock, NoteMarker, Pill,
-  Stat, Table, TableCaption, Td, Th, buttonClass, severityTone, statusTone,
+  Button, Card, Disclosure, EmptyState, Label, LoadingBlock, Pill, Stat, buttonClass,
 } from "@/components/ui";
 import { sectionKicker } from "@/components/projectSections";
-import { CountUp } from "@/components/motion";
 import { formatMetricValue, metric, percent, seconds, titleCase } from "@/lib/format";
 
 const DISPLAY_METRICS = ["accuracy", "f1_macro", "roc_auc", "precision_macro", "recall_macro",
@@ -42,7 +40,7 @@ export default function RecommendationPage() {
   if (error || !data?.current) {
     return (
       <EmptyState title="No recommendation yet"
-                  description="ALTAIR produces a recommendation once the agents have generated and scored candidates. Start the analysis from the Agents tab." />
+                  description="ALTAIR makes a recommendation once the agents have generated and scored candidates. Start the analysis at stage 2 · Task." />
     );
   }
 
@@ -61,38 +59,26 @@ export default function RecommendationPage() {
     : null;
   const revised = data.decision_changed && data.initial && data.final;
 
-  // Footnotes are numbered in the order they are placed.
-  const notes: Note[] = [];
-  if (topChallenge) notes.push({ n: notes.length + 1, kind: "challenge" });
-  if (revised) notes.push({ n: notes.length + 1, kind: "revision" });
-  const noteFor = (kind: Note["kind"]) => notes.find((n) => n.kind === kind);
-
-  // Fig. 1: measured candidates only. Recommended model first, then the API's order.
+  // Measured candidates, best first by the API's own selection score.
   const metricName = breakdown.selection_metric ?? "";
   const metricLabel = breakdown.selection_metric_label ?? "Selection metric";
-  const bars: ModelBar[] = candidates
-    .filter((c) => c.measured && typeof c.measured.primary_score === "number")
-    .map((c) => ({
-      name: c.name ?? c.algorithm,
-      score: c.measured.primary_score,
-      std: c.measured.cv_std ?? null,
-      holdout: c.measured.holdout_score ?? null,
-      selected: c.algorithm === current.algorithm,
-    }));
-  const hasComparison = bars.length > 0;
-  let figure = 0;
-  const comparisonFig = hasComparison ? ++figure : null;
-  const breakdownFig = ++figure;
+  const lowerIsBetter = LOWER_IS_BETTER.includes(metricName);
+  const measured = candidates.filter((c) => c.measured && typeof c.measured.primary_score === "number");
+  const bars: ModelBar[] = measured.map((c) => ({
+    name: c.name ?? c.algorithm,
+    score: c.measured.primary_score,
+    std: c.measured.cv_std ?? null,
+    holdout: c.measured.holdout_score ?? null,
+    selected: c.algorithm === current.algorithm,
+  }));
+  const ranked = [...bars].sort((x, y) => (lowerIsBetter ? x.score - y.score : y.score - x.score));
+  const isBest = ranked[0]?.selected ?? false;
+  const runnerUp = ranked.find((b) => !b.selected);
+  const winnerBar = bars.find((b) => b.selected);
+  const lead = winnerBar && runnerUp ? (lowerIsBetter ? runnerUp.score - winnerBar.score : winnerBar.score - runnerUp.score) : null;
 
-  // Abstract: one sentence, preferably the justification that quotes the
-  // measured score (highlighted in place); the full list sits in a disclosure.
-  const cvText = winnerMeasurement?.cv_mean != null ? metric(winnerMeasurement.cv_mean) : null;
-  const measuredLine = cvText ? current.justifications.find((line) => line.includes(cvText)) : undefined;
-  const abstractLines = measuredLine ? [measuredLine] : current.justifications.slice(0, 1);
-  const metricInText = !!measuredLine;
-
-  // Table 1: every candidate, recommended first. Falls back to the
-  // alternatives list when the API returned no candidate records.
+  // Every candidate, recommended first. Falls back to the alternatives list
+  // when the API returned no candidate records.
   type Row = { key: string; name: string; confidence: number; untested: boolean; measured: Measured & { train_seconds?: number | null } | null };
   const rows: Row[] = candidates.length
     ? [...candidates]
@@ -108,141 +94,113 @@ export default function RecommendationPage() {
   const citation = `ALTAIR. ${project.data?.name ?? "Untitled project"}, iteration ${project.data?.current_iteration ?? current.iteration}. ` +
     `Recommendation: ${current.algorithm_name}, confidence ${percent(current.confidence, 0)}.`;
 
+  // The verdict in one or two plain sentences, built from recorded numbers only.
+  const heldOut = winnerMeasurement?.holdout_score;
+  const verdictLine = winnerMeasurement?.primary_score != null ? (
+    <>
+      It scored <strong className="font-semibold text-ink-900">
+        {formatMetricValue(metricName, heldOut ?? winnerMeasurement.primary_score)} {metricLabel}
+      </strong>{" "}
+      {heldOut != null ? "on data it never saw" : "in cross-validation"}
+      {bars.length > 1 && (isBest ? `, the best of ${bars.length} models` : `, measured against ${bars.length - 1} other models`)}.
+    </>
+  ) : (
+    <>No model has been measured yet, so this pick rests on the dataset profile and the agents&rsquo; research.</>
+  );
+
+  const components = Object.entries(breakdown.components) as [string, number][];
+
   return (
-    <div className="flex flex-wrap gap-10">
-      {/* ------------------------------------------------------------ article */}
-      <article className="min-w-0 space-y-10" style={{ flex: "999 1 600px" }}>
-        <header>
+    <div className="flex flex-wrap items-start gap-12">
+      {/* ------------------------------------------------------------ main */}
+      <article className="min-w-0 flex-[999_1_560px] space-y-10">
+        <section className="space-y-3.5">
           <div className="kicker">{kicker}</div>
-          <h1 className="mt-3 max-w-[780px] font-serif text-[34px] font-semibold leading-[1.15] tracking-[-0.01em] text-ink-900 md:text-[44px]">
-            {current.algorithm_name}
-            {notes.map((note, i) => (
-              <span key={note.n}>
-                {i > 0 && <sup className="font-mono text-[0.55em] text-accent-ink">,</sup>}
-                <FootRef n={note.n} href={`#note-${note.n}`} />
-              </span>
-            ))}
-          </h1>
-          {current.stage !== "final" && (
-            <p className="mt-2 text-[15px] text-ink-600">Provisional — experiments are still pending.</p>
-          )}
+          <h2 className="font-serif text-[30px] font-semibold leading-tight tracking-[-0.015em] text-ink-900">
+            Use {current.algorithm_name}
+          </h2>
+          <p className="max-w-[660px] text-[16px] leading-relaxed text-ink-700">
+            {verdictLine}{" "}
+            {revised && (
+              <>ALTAIR first predicted {data.initial!.algorithm_name}, then <span className="mark">changed its mind after measuring</span>.</>
+            )}
+            {current.stage !== "final" && <> This is provisional: experiments are still pending.</>}
+          </p>
+          <dl className="mt-2 flex flex-wrap border-y border-line-soft">
+            <Figure1 first label="Confidence" value={percent(current.confidence, 0)} />
+            {winnerMeasurement?.cv_mean != null && (
+              <Figure1 label={`${metricLabel} (CV)`} value={formatMetricValue(metricName, winnerMeasurement.cv_mean)}
+                       of={winnerMeasurement.cv_std != null ? `± ${metric(winnerMeasurement.cv_std, 3)}` : undefined} />
+            )}
+            {heldOut != null && <Figure1 label="Held-out" value={formatMetricValue(metricName, heldOut)} />}
+            {lead != null && runnerUp && (
+              <Figure1 label={`Lead over ${runnerUp.name}`} value={`${lead >= 0 ? "+" : "−"}${metric(Math.abs(lead), 3)}`} />
+            )}
+          </dl>
+        </section>
 
-          {/* Abstract */}
-          <div className="rule-top rule-bottom mt-6 flex flex-wrap gap-x-8 gap-y-5 py-5">
-            <div className="min-w-[260px] flex-1">
-              <div className="font-mono text-[12px] font-bold uppercase tracking-[0.1em] text-ink-900">Abstract</div>
-              <p className="mt-2 font-serif text-[18px] leading-[1.6] text-ink-800">
-                {abstractLines.map((line, i) => <span key={i}>{highlightMetric(line, cvText)} </span>)}
-                {winnerMeasurement?.cv_mean != null && !metricInText && (
-                  <>
-                    Cross-validated {metricLabel}:{" "}
-                    <span className="mark">
-                      {metric(winnerMeasurement.cv_mean)}
-                      {winnerMeasurement.cv_std != null && <> ± {metric(winnerMeasurement.cv_std, 3)}</>}
-                    </span>.{" "}
-                  </>
-                )}
-                {revised && (
-                  <>
-                    An earlier run favoured {data.initial!.algorithm_name}; the recommendation was revised
-                    after measurement.
-                    <FootRef n={noteFor("revision")!.n} href={`#note-${noteFor("revision")!.n}`} />
-                  </>
-                )}
-              </p>
-            </div>
-            <div className="w-[180px] shrink-0 border-l border-ink-800 pl-6">
-              <div className="font-mono text-[12px] font-bold uppercase tracking-[0.1em] text-ink-900">Confidence</div>
-              <div className="mt-1 font-mono text-[56px] font-bold leading-none text-accent">
-                <CountUp value={current.confidence} format={(v) => percent(v, 0)} />
-              </div>
-              <a href="#breakdown" className="mt-3 inline-block text-[13px] text-ink-700 underline underline-offset-2 hover:text-accent-ink">
-                How it is built ↓
-              </a>
-            </div>
-          </div>
-        </header>
-
-        {/* Fig. 1: model comparison */}
-        {hasComparison && (
-          <Figure number={comparisonFig!}
-                  caption={<>Cross-validated {metricLabel} by model. The recommended model is marked in red.</>}>
+        {bars.length > 0 && (
+          <section className="space-y-3">
+            <h3 className="font-serif text-[19px] font-semibold text-ink-900">How the models compared</h3>
             <ModelComparisonChart models={bars} metricName={metricName} metricLabel={metricLabel}
-                                  higherIsBetter={!LOWER_IS_BETTER.includes(metricName)} />
-          </Figure>
+                                  higherIsBetter={!lowerIsBetter} />
+            <p className="text-[13px] leading-relaxed text-ink-500">
+              Dot: cross-validated {metricLabel}. Line: spread across the folds (± one standard deviation). The
+              recommended model is in red. Differences smaller than the lines are not evidence.
+            </p>
+          </section>
         )}
 
-        {/* Fig. 2: confidence breakdown */}
-        <div className="space-y-3">
-          <Figure number={breakdownFig} id="breakdown"
-                  caption={<>Composition of the confidence score. Yellow marks the adversarial check{breakdown.components.empirical != null && <>; red, the measured result</>}.</>}>
-            <ConfidenceBreakdownChart components={breakdown.components} weights={breakdown.weights} />
-          </Figure>
-          {breakdown.explanation && (
-            <Disclosure summary="How the score is calculated" className="border-t border-t-ink-800">
-              <p className="font-serif text-[16px] leading-relaxed text-ink-800">{breakdown.explanation}</p>
-              <p className="mt-2 text-[13px] text-ink-600">
-                The language model does not set this number. Each component is measured, weighted and recorded.
-              </p>
-            </Disclosure>
-          )}
-          {breakdown.promotion_note && (
-            <Callout title="Promotion note">
-              <p className="font-serif text-[16px] leading-relaxed text-ink-800">{breakdown.promotion_note}</p>
-            </Callout>
-          )}
-        </div>
-
-        {/* Table 1: candidates */}
-        <section aria-label="Candidates">
-          <TableCaption number={1}>
-            Candidates{anyMeasured ? <> measured on the same splits and random seed</> : null}. The recommended model is the first row.
-          </TableCaption>
-          <Table>
-            <thead>
-              <tr>
-                <Th>Model</Th>
-                {anyMeasured && <Th align="right">{metricLabel} (CV)</Th>}
-                {anyMeasured && <Th align="right">Held-out</Th>}
-                <Th align="right">Confidence</Th>
-                {anyMeasured && <Th align="right">Fit time</Th>}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row, index) => {
-                const top = index === 0;
-                return (
-                  <tr key={row.key} className={top ? "bg-elevated font-bold" : undefined}>
-                    <Td className={top ? "text-ink-900" : undefined}>
-                      {row.name}{top && " (recommended)"}
-                      {row.untested && <Pill tone="caution" className="ml-2">untested</Pill>}
-                    </Td>
-                    {anyMeasured && <Td align="right" mono>{row.measured?.primary_score != null ? formatMetricValue(metricName, row.measured.primary_score) : "—"}</Td>}
-                    {anyMeasured && <Td align="right" mono>{row.measured?.holdout_score != null ? formatMetricValue(metricName, row.measured.holdout_score) : "—"}</Td>}
-                    <Td align="right" mono>{percent(row.confidence, 0)}</Td>
-                    {anyMeasured && <Td align="right" mono>{seconds(row.measured?.train_seconds)}</Td>}
-                  </tr>
-                );
-              })}
-            </tbody>
-          </Table>
+        <section className="space-y-3">
+          <h3 className="font-serif text-[19px] font-semibold text-ink-900">All candidates</h3>
+          <div className="scroll-thin overflow-x-auto">
+            <table className="w-full min-w-[560px] border-collapse text-[14px]">
+              <thead>
+                <tr className="text-left text-[13px] text-ink-500">
+                  <th className="border-b border-ink-800 py-2 pr-3 font-medium">Model</th>
+                  {anyMeasured && <th className="border-b border-ink-800 px-3 py-2 text-right font-medium">{metricLabel} (CV)</th>}
+                  {anyMeasured && <th className="border-b border-ink-800 px-3 py-2 text-right font-medium">Held-out</th>}
+                  <th className="border-b border-ink-800 px-3 py-2 text-right font-medium">Confidence</th>
+                  {anyMeasured && <th className="border-b border-ink-800 py-2 pl-3 text-right font-medium">Fit time</th>}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row, index) => {
+                  const top = index === 0;
+                  const cell = "border-b border-line-soft py-2.5";
+                  return (
+                    <tr key={row.key} className={top ? "bg-[#FBF3F1]" : undefined}>
+                      <td className={`${cell} pr-3 ${top ? "font-semibold text-ink-900" : "text-ink-800"}`}>
+                        {row.name}{top && <span className="ml-2 font-mono text-[11px] font-normal text-accent-ink">recommended</span>}
+                        {row.untested && <Pill tone="caution" className="ml-2">untested</Pill>}
+                      </td>
+                      {anyMeasured && <td className={`${cell} px-3 text-right font-mono text-[13px]`}>{row.measured?.primary_score != null ? formatMetricValue(metricName, row.measured.primary_score) : "—"}</td>}
+                      {anyMeasured && <td className={`${cell} px-3 text-right font-mono text-[13px]`}>{row.measured?.holdout_score != null ? formatMetricValue(metricName, row.measured.holdout_score) : "—"}</td>}
+                      <td className={`${cell} px-3 text-right font-mono text-[13px]`}>{percent(row.confidence, 0)}</td>
+                      {anyMeasured && <td className={`${cell} pl-3 text-right font-mono text-[13px]`}>{seconds(row.measured?.train_seconds)}</td>}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </section>
 
         {/* Secondary detail, collapsed by default */}
-        <div className="border-t border-ink-800">
+        <div className="border-t border-line-soft">
           <Disclosure summary="Why ALTAIR selected this"
                       meta={<span className="font-mono text-[12px] text-ink-500">{current.justifications.length} reasons</span>}>
             <ol className="space-y-2.5">
               {current.justifications.map((line, index) => (
-                <li key={index} className="flex gap-3 font-serif text-[16px] leading-relaxed text-ink-800">
-                  <span className="w-5 shrink-0 font-mono text-[13px] leading-[1.9] text-ink-500">{index + 1}.</span>
-                  <span>{line}</span>
+                <li key={index} className="flex gap-3 text-[15px] leading-relaxed text-ink-800">
+                  <span className="w-5 shrink-0 font-mono text-[13px] leading-[1.9] text-ink-500">{index + 1}</span>
+                  <span>{highlightMetric(line, winnerMeasurement?.cv_mean != null ? metric(winnerMeasurement.cv_mean) : null)}</span>
                 </li>
               ))}
             </ol>
             {current.library_reason && (
               <p className="mt-4 text-[14px] leading-relaxed text-ink-700">
-                <span className="font-semibold text-ink-900">Library — {titleCase(current.library)}: </span>{current.library_reason}
+                <span className="font-semibold text-ink-900">Library · {titleCase(current.library)}: </span>{current.library_reason}
               </p>
             )}
           </Disclosure>
@@ -261,116 +219,123 @@ export default function RecommendationPage() {
           )}
 
           {data.initial && data.final && (
-            <Disclosure id="initial-vs-final" summary="Initial vs final" defaultOpen={!!revised}
-                        meta={revised ? <Pill tone="caution">revised</Pill> : <Pill tone="positive">validated</Pill>}>
+            <Disclosure id="initial-vs-final" summary="First pick vs final pick" defaultOpen={!!revised}
+                        meta={revised ? <Pill tone="caution">revised</Pill> : <Pill tone="positive">confirmed</Pill>}>
               <div className="grid md:grid-cols-2">
-                <RecommendationCard label="Initial" recommendation={data.initial} muted />
-                <RecommendationCard label="Final" recommendation={data.final} />
+                <RecommendationCard label="First pick" recommendation={data.initial} muted />
+                <RecommendationCard label="Final pick" recommendation={data.final} />
               </div>
-            </Disclosure>
-          )}
-
-          {challenges.length > 0 && (
-            <Disclosure summary="Adversarial verification"
-                        meta={<>
-                          {verdict && <Pill tone={verdict === "REJECT" ? "critical" : statusTone(verdict)}>{verdict}</Pill>}
-                          <span className="font-mono text-[12px] text-ink-500">
-                            {challenges.length} challenge{challenges.length === 1 ? "" : "s"} · {checks.length} checks
-                          </span>
-                        </>}>
-              <ol>
-                {challenges.map((challenge, index) => (
-                  <li key={index} className="grid gap-x-5 gap-y-2 border-b border-line-soft py-3 first:pt-0 last:border-b-0 md:grid-cols-[110px_1fr]">
-                    <div className="flex flex-wrap items-start gap-1.5">
-                      <Pill tone={severityTone(challenge.severity)}>{challenge.severity}</Pill>
-                      {challenge.blocking && <Pill tone="critical">blocking</Pill>}
-                    </div>
-                    <div className="min-w-0">
-                      <p className="font-serif text-[16px] font-semibold leading-snug text-ink-900">{challenge.challenge}</p>
-                      {challenge.risk && <p className="mt-1 text-[14px] leading-relaxed text-ink-700">{challenge.risk}</p>}
-                      <dl className="mt-2 grid gap-1 text-[13px] leading-relaxed text-ink-700">
-                        {challenge.evidence && (
-                          <div><dt className="inline font-semibold text-ink-900">Evidence: </dt><dd className="inline">{challenge.evidence}</dd></div>
-                        )}
-                        {challenge.recommendation && (
-                          <div><dt className="inline font-semibold text-ink-900">Resolution: </dt><dd className="inline">{challenge.recommendation}</dd></div>
-                        )}
-                      </dl>
-                    </div>
-                  </li>
-                ))}
-              </ol>
             </Disclosure>
           )}
         </div>
       </article>
 
       {/* ------------------------------------------------------- side column */}
-      <aside aria-label="Notes and references" className="min-w-0 space-y-8 border-t-2 border-ink-800 pt-4"
-             style={{ flex: "1 1 280px" }}>
-        <section>
-          <Label className="font-bold text-ink-900">Notes</Label>
-          {notes.length === 0 ? (
-            <p className="mt-3 text-[14px] text-ink-500">No open challenges.</p>
-          ) : (
-            <ol className="stagger mt-3 space-y-5">
-              {notes.map((note) => (
-                <li key={note.n} id={`note-${note.n}`} className="flex scroll-mt-24 gap-3">
-                  <NoteMarker n={note.n} tone={note.kind === "challenge" ? "red" : "ink"} />
-                  {note.kind === "challenge" && topChallenge ? (
-                    <div className="min-w-0">
-                      <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-accent-ink">
-                        Skeptic · challenge · {topChallenge.severity}
-                      </div>
-                      <p className="mt-1 font-serif text-[16px] leading-snug text-ink-900">{topChallenge.challenge}</p>
-                      <p className="mt-1 text-[13px] italic text-ink-600">
-                        {topChallenge.blocking ? "Blocking." : "Not blocking."}
-                        {verdict && <> Verdict: {verdict}.</>}
-                      </p>
-                    </div>
-                  ) : (
-                    <div className="min-w-0">
-                      <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-600">
-                        Reflection · revised
-                      </div>
-                      <p className="mt-1 font-serif text-[16px] leading-snug text-ink-900">
-                        {data.initial?.algorithm_name} → {data.final?.algorithm_name}
-                      </p>
-                      <a href="#initial-vs-final" className="mt-1 inline-block text-[13px] text-ink-700 underline underline-offset-2 hover:text-accent-ink">
-                        Compare initial and final
-                      </a>
-                    </div>
-                  )}
-                </li>
-              ))}
-            </ol>
+      <aside aria-label="Score and checks" className="min-w-0 flex-[1_1_300px] space-y-8">
+        <section id="breakdown" className="scroll-mt-24 space-y-3">
+          <h3 className="font-serif text-[17px] font-semibold text-ink-900">Why this score</h3>
+          {components.map(([key, value]) => {
+            const negative = key === "adversarial" && value < 0;
+            return (
+              <div key={key} className="grid grid-cols-[minmax(0,1fr)_64px_44px] items-center gap-3 text-[14px]">
+                <span className="text-ink-700">
+                  {COMPONENT_LABELS[key] ?? titleCase(key)}
+                  {breakdown.weights[key] != null && <span className="ml-1.5 font-mono text-[11px] text-ink-500">×{breakdown.weights[key].toFixed(2)}</span>}
+                </span>
+                <span aria-hidden className="h-1 bg-ink-100">
+                  <span className={`block h-1 ${key === "adversarial" ? "bg-accent" : "bg-ink-800"}`}
+                        style={{ width: `${Math.max(0, Math.min(1, Math.abs(value))) * 100}%` }} />
+                </span>
+                <span className={`text-right font-mono ${negative ? "text-accent-ink" : "text-ink-900"}`}>{metric(value, 2)}</span>
+              </div>
+            );
+          })}
+          <div className="flex justify-between border-t border-ink-800 pt-2.5 text-[14px] font-semibold text-ink-900">
+            <span>Confidence</span><span className="font-mono">{percent(current.confidence, 0)}</span>
+          </div>
+          {breakdown.explanation && (
+            <details className="group text-[13px] leading-relaxed text-ink-600">
+              <summary className="cursor-pointer list-none text-ink-800 underline underline-offset-2 [&::-webkit-details-marker]:hidden">
+                How it&rsquo;s calculated
+              </summary>
+              <p className="mt-2">{breakdown.explanation}</p>
+              <p className="mt-1.5">The language model does not set this number. Each part is measured, weighted and recorded.</p>
+            </details>
           )}
         </section>
 
-        <section>
-          <Label className="font-bold text-ink-900">References</Label>
-          <ol className="mt-3 space-y-2 text-[14px]">
-            {[
-              ["Dataset profile", `/projects/${id}/dataset`],
-              ["Experiments", `/projects/${id}/experiments`],
-              ["Agent activity", `/projects/${id}/agents`],
-            ].map(([label, href], index) => (
-              <li key={href} className="flex gap-2">
-                <span className="font-mono text-ink-500">[{index + 1}]</span>
-                <Link href={href} className="text-ink-800 underline underline-offset-2 hover:text-accent-ink">{label}</Link>
-              </li>
-            ))}
-          </ol>
+        {breakdown.promotion_note && (
+          <section className="space-y-1.5 border-t border-line-soft pt-5">
+            <h3 className="flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.04em] text-ink-500">
+              <span aria-hidden className="h-[7px] w-[7px] bg-highlight" />Promotion note
+            </h3>
+            <p className="text-[14px] leading-relaxed text-ink-800">{breakdown.promotion_note}</p>
+          </section>
+        )}
+
+        <section className="space-y-2 border-t border-line-soft pt-5">
+          <h3 className="font-mono text-[12px] uppercase tracking-[0.04em] text-accent-ink">
+            5 · Challenge{verdict ? ` · ${verdict === "REJECT" ? "sent back" : "passed"}` : ""}
+          </h3>
+          {topChallenge ? (
+            <>
+              <p className="text-[15px] leading-relaxed text-ink-900">{topChallenge.challenge}</p>
+              {topChallenge.recommendation && <p className="text-[14px] leading-relaxed text-ink-600">{topChallenge.recommendation}</p>}
+              <p className="font-mono text-[12px] text-ink-500">
+                {challenges.length} raised · {checks.length} checks
+              </p>
+            </>
+          ) : (
+            <p className="text-[14px] text-ink-600">{skeptic ? "No challenges raised." : "The Skeptic has not run yet."}</p>
+          )}
+          <Link href={`/projects/${id}/challenge`} className="inline-block text-[14px] text-accent-ink underline underline-offset-2 hover:text-ink-900">
+            See the challenge stage
+          </Link>
         </section>
 
-        <Callout title="Cite this run">
+        {revised && (
+          <section className="space-y-2 border-t border-line-soft pt-5">
+            <h3 className="flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.04em] text-ink-500">
+              <span aria-hidden className="h-[7px] w-[7px] bg-highlight" />7 · Reflect · revised
+            </h3>
+            <p className="text-[15px] leading-relaxed text-ink-900">
+              {data.initial?.algorithm_name} → {data.final?.algorithm_name}
+            </p>
+            <a href="#initial-vs-final" className="inline-block text-[14px] text-accent-ink underline underline-offset-2 hover:text-ink-900">
+              Compare the two picks
+            </a>
+          </section>
+        )}
+
+        <section className="space-y-3 border-t border-line-soft pt-5">
+          <h3 className="font-mono text-[12px] uppercase tracking-[0.04em] text-ink-500">Cite this run</h3>
           <p className="font-mono text-[12px] leading-relaxed text-ink-800">{citation}</p>
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2">
             <CopyButton text={citation} />
             <Link href={`/projects/${id}/report`} className={buttonClass("dark")}>Export report</Link>
           </div>
-        </Callout>
+        </section>
       </aside>
+    </div>
+  );
+}
+
+const COMPONENT_LABELS: Record<string, string> = {
+  dataset_fit: "Fits the dataset",
+  agent_reasoning: "Agent reasoning",
+  adversarial: "Challenge check",
+  empirical: "Measured result",
+  reflection: "Self-reflection",
+};
+
+/** One figure in the row of key numbers under the verdict. */
+function Figure1({ label, value, of, first = false }: { label: string; value: string; of?: string; first?: boolean }) {
+  return (
+    <div className={`flex flex-[1_1_140px] flex-col gap-0.5 py-3.5 ${first ? "pr-5" : "border-l border-line-soft px-5"}`}>
+      <dt className="truncate text-[13px] text-ink-500" title={label}>{label}</dt>
+      <dd className="font-mono text-[24px] text-ink-900">
+        {value}{of && <span className="text-[14px] text-ink-500"> {of}</span>}
+      </dd>
     </div>
   );
 }
@@ -414,7 +379,7 @@ function RecommendationCard({
   return (
     <div className={muted
       ? "border-ink-800 py-4 pr-6 md:border-r"
-      : "border-t-2 border-accent py-4 md:pl-6"}>
+      : "border-t-[3px] border-accent py-4 md:pl-6"}>
       <Label>{label}</Label>
       <div className={`mt-1 font-serif text-[20px] font-semibold ${muted ? "text-ink-500" : "text-ink-900"}`}>
         {recommendation.algorithm_name}

@@ -1,16 +1,17 @@
 "use client";
 
+import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useCallback, useRef, useState } from "react";
 import { api, AltairApiError } from "@/lib/api";
+import type { ColumnProfile, DatasetProfile } from "@/lib/types";
 import { useApi } from "@/lib/hooks";
 import {
-  Button, Card, ErrorState, Figure, Label, LoadingBlock, NoteMarker, Pill, SectionHeader,
-  Stat, StatGroup, Table, TableCaption, Td, Th, buttonClass, inputClass, severityTone,
+  Button, Card, ErrorState, Figure, Label, LoadingBlock, SectionHeader, buttonClass, inputClass,
 } from "@/components/ui";
 import { sectionKicker } from "@/components/projectSections";
 import { ClassDistributionChart, FeatureAssociationChart, HistogramChart } from "@/components/charts";
-import { bytes, count, metric, percent, taskLabel, titleCase } from "@/lib/format";
+import { bytes, count, metric, percent, taskLabel } from "@/lib/format";
 
 export default function DatasetPage() {
   const { id } = useParams<{ id: string }>();
@@ -61,142 +62,206 @@ export default function DatasetPage() {
 
   const columns = detail.data?.columns ?? [];
   let figure = 0;
-  const highFindings = profile.warnings.filter((w) => w.severity === "high");
+  const story = describeData(profile, columns);
+  const notes = profile.warnings.filter((w) => w.severity !== "info");
 
   return (
-    <div className="space-y-6">
-      <div className="kicker">{sectionKicker("dataset")}</div>
-      <Card>
-        <SectionHeader
-          title="Dataset Uploaded"
-          description={`${dataset.original_filename} · ${bytes(dataset.size_bytes)}${profile.sampled ? ` · profiled on a ${count(profile.rows)}-row sample of ${count(profile.source_rows)}` : ""}`}
-        />
-        <StatGroup className="grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
-          <Stat label="Rows" value={count(profile.rows)} />
-          <Stat label="Columns" value={count(profile.features)} />
-          <Stat label="Numerical" value={count(profile.numerical_features)} />
-          <Stat label="Categorical" value={count(profile.categorical_features)} />
-          <Stat label="Missing values" value={percent(profile.missing_ratio)}
-                sub={profile.missing_ratio > 0.15 ? <span className="bg-highlight px-1 text-ink-900">above 15%</span> : undefined} />
-          <Stat label="Duplicate rows" value={count(profile.duplicate_rows)}
-                sub={profile.duplicate_rows > 0 ? <span className="bg-highlight px-1 text-ink-900">duplicates present</span> : undefined} />
-        </StatGroup>
-      </Card>
+    <div className="flex flex-wrap items-start gap-12">
+      <div className="min-w-0 flex-[999_1_560px] space-y-9">
+        <section className="space-y-3.5">
+          <div className="kicker">{sectionKicker("dataset")}</div>
+          <h2 className="font-serif text-[30px] font-semibold leading-tight tracking-[-0.015em] text-ink-900">{story.headline}</h2>
+          <p className="max-w-[640px] text-[16px] leading-relaxed text-ink-700">{story.body}</p>
+          <dl className="mt-2 flex flex-wrap border-y border-line-soft">
+            {story.stats.map((stat, i) => (
+              <div key={stat.label} className={`flex flex-[1_1_130px] flex-col gap-0.5 py-3.5 ${i === 0 ? "pr-5" : "border-l border-line-soft px-5"}`}>
+                <dt className="text-[13px] text-ink-500">{stat.label}</dt>
+                <dd className="font-mono text-[24px] text-ink-900">
+                  {stat.value}{stat.of && <span className="text-[14px] text-ink-500"> {stat.of}</span>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="font-mono text-[12px] text-ink-500">
+            {dataset.original_filename} · {bytes(dataset.size_bytes)}
+            {profile.sampled && ` · profiled on a ${count(profile.rows)}-row sample of ${count(profile.source_rows)}`}
+          </p>
+        </section>
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
+        <section className="space-y-3">
+          <ColumnsTable columns={columns} target={profile.target} />
+        </section>
+
+        {(profile.class_distribution.length > 0 || profile.target_stats?.histogram?.length || profile.target_relationships.length > 0) && (
+          <section className="space-y-4">
+            <h3 className="font-serif text-[19px] font-semibold text-ink-900">Charts</h3>
+            <div className="grid gap-6 lg:grid-cols-2">
+              {profile.class_distribution.length > 0 && (
+                <Figure number={++figure} title="Class distribution"
+                        caption={<>Rows per class of <span className="font-mono">{profile.target}</span>.
+                          {profile.imbalance && <> {profile.imbalance.ratio.toFixed(1)}:1 imbalance; the smallest class, &ldquo;{profile.imbalance.minority_class}&rdquo;, has {count(profile.imbalance.min_class_count)} rows.</>}</>}>
+                  <ClassDistributionChart classes={profile.class_distribution} />
+                </Figure>
+              )}
+              {profile.target_stats?.histogram?.length ? (
+                <Figure number={++figure} title="Target distribution"
+                        caption={`Histogram of the target. Skew ${metric(profile.target_stats.stats.skew as number, 2)} · ${count(profile.target_stats.outliers?.count)} outliers by the 1.5×IQR rule.`}>
+                  <HistogramChart bins={profile.target_stats.histogram} />
+                </Figure>
+              ) : null}
+              {profile.target_relationships.length > 0 && (
+                <Figure number={++figure} title="Which columns move with the target"
+                        caption="Pearson r, correlation ratio (η) or Cramér's V, chosen by variable type. Top ten columns.">
+                  <FeatureAssociationChart relationships={profile.target_relationships} />
+                </Figure>
+              )}
+            </div>
+          </section>
+        )}
+      </div>
+
+      <aside aria-label="Notes on the data" className="min-w-0 flex-[1_1_300px] space-y-7">
         <TargetPanel datasetId={dataset.id} profile={profile} columns={columns.map((c) => c.name)}
                      targetSource={dataset.target_source} onChanged={() => { project.refresh(); detail.refresh(); }} />
 
-        <Card>
-          <SectionHeader title="Detected Task"
-                         description="Determined from the target's type, cardinality and value distribution." />
-          <div className="flex flex-wrap items-end gap-8">
-            <div>
-              <div className="font-serif text-[28px] font-semibold leading-tight text-ink-900">
-                {taskLabel(profile.task)}
-              </div>
-              {!profile.task_supported && (
-                <Pill tone="critical" className="mt-2">Not supported by the experiment engine</Pill>
-              )}
-            </div>
-            <div>
-              <Label>Confidence</Label>
-              <div className="mt-1.5 text-[22px] font-bold leading-tight">
-                <span className="mark">{percent(profile.task_confidence, 0)}</span>
-              </div>
-            </div>
-          </div>
-          <p className="mt-4 border-t border-line-soft pt-3 font-serif text-[15px] leading-relaxed text-ink-700">
-            <span className="font-sans text-[13px] font-semibold text-ink-900">Reason: </span>{profile.task_reason}
-          </p>
-        </Card>
-      </div>
-
-      {profile.warnings.length > 0 && (
-        <Card>
-          <SectionHeader title="Data-quality findings"
-                         description="Detected deterministically from the data. These drive what the agents argue about." />
-          <ul className="border-y-2 border-ink-800">
-            {profile.warnings.map((warning, index) => (
-              <li key={`${warning.code}-${index}`}
-                  className="grid gap-x-4 gap-y-1.5 border-b border-line-soft py-3 last:border-b-0 sm:grid-cols-[120px_1fr]">
-                <div className="flex items-start gap-2">
-                  {warning.severity === "high" && <NoteMarker n={highFindings.indexOf(warning) + 1} tone="red" />}
-                  <Pill tone={severityTone(warning.severity)} className="mt-0.5">{warning.severity}</Pill>
+        {notes.length > 0 && (
+          <section className="space-y-5 border-t border-line-soft pt-5">
+            {notes.map((warning, index) => (
+              <div key={`${warning.code}-${index}`} className="space-y-1.5">
+                <div className="flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.04em] text-ink-500">
+                  <span aria-hidden className={`h-[7px] w-[7px] ${warning.severity === "high" ? "bg-accent" : warning.severity === "medium" ? "bg-highlight" : "bg-ink-300"}`} />
+                  {warning.severity === "high" ? "Needs attention" : warning.severity === "medium" ? "Worth a look" : "Note"}
+                  <span className="sr-only">({warning.severity} severity)</span>
                 </div>
-                <div className="min-w-0">
-                  <p className="text-[14px] font-semibold text-ink-900">
-                    {titleCase(warning.code)}
-                    {warning.feature && <span className="ml-2 font-mono text-[12.5px] font-normal text-ink-600">{warning.feature}</span>}
-                  </p>
-                  <p className="mt-0.5 font-serif text-[15px] leading-relaxed text-ink-700">{warning.message}</p>
-                </div>
-              </li>
+                <p className="text-[15px] leading-relaxed text-ink-800">
+                  {warning.feature && <code className="mr-1 font-mono text-[13px] text-ink-900">{warning.feature}</code>}
+                  {warning.message}
+                </p>
+              </div>
             ))}
-          </ul>
-        </Card>
-      )}
+          </section>
+        )}
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        {profile.class_distribution.length > 0 && (
-          <Figure number={++figure} title="Class distribution"
-                  caption={<>Rows per class of <span className="font-mono">{profile.target}</span>, labelled with each class&apos;s share.
-                    {profile.imbalance && <> {profile.imbalance.ratio.toFixed(1)}:1 imbalance — minority class &ldquo;{profile.imbalance.minority_class}&rdquo; has {count(profile.imbalance.min_class_count)} examples.</>}</>}>
-            <ClassDistributionChart classes={profile.class_distribution} />
-          </Figure>
-        )}
-        {profile.target_stats?.histogram?.length ? (
-          <Figure number={++figure} title="Target distribution"
-                  caption={`Histogram of the target. Skew ${metric(profile.target_stats.stats.skew as number, 2)} · ${count(profile.target_stats.outliers?.count)} outliers by the 1.5×IQR rule.`}>
-            <HistogramChart bins={profile.target_stats.histogram} />
-          </Figure>
-        ) : null}
-        {profile.target_relationships.length > 0 && (
-          <Figure number={++figure} title="Feature association with target"
-                  caption="Pearson r, correlation ratio (η) or Cramér's V, chosen by variable type. Top ten features.">
-            <FeatureAssociationChart relationships={profile.target_relationships} />
-          </Figure>
-        )}
+        <Link href={`/projects/${id}/analysis`} className="block border-t border-line-soft pt-5 text-[15px] text-accent-ink underline underline-offset-2 hover:text-ink-900">
+          Next: 2 · Task
+        </Link>
+      </aside>
+    </div>
+  );
+}
+
+/* --------------------------------------------------------- plain summary */
+
+type Profile = DatasetProfile;
+type Column = ColumnProfile;
+
+/** A headline, a plain-language paragraph and the key numbers, all from the profile. */
+function describeData(profile: Profile, columns: Column[]) {
+  const high = profile.warnings.filter((w) => w.severity === "high").length;
+  const medium = profile.warnings.filter((w) => w.severity === "medium").length;
+  const ids = columns.filter((c) => c.is_id_like || c.is_constant);
+  const numeric = profile.numerical_features;
+  const categorical = profile.categorical_features;
+  const mix = numeric >= categorical * 2 ? "mostly numeric" : categorical >= numeric * 2 ? "mostly categorical" : "a mix of numbers and categories";
+
+  const quality = high > 0 ? `${high} problem${high === 1 ? "" : "s"} to fix first`
+    : medium > 0 ? `${medium} thing${medium === 1 ? "" : "s"} worth a look` : "nothing that blocks training";
+  const headline = `${high === 0 ? "Usable data" : "Data that needs attention"}: ${mix}, ${quality}`;
+
+  const sentences: string[] = [];
+  if (profile.target) sentences.push(`ALTAIR will predict ${profile.target} (${taskLabel(profile.task).toLowerCase()}).`);
+  const minority = profile.class_distribution.length > 1
+    ? [...profile.class_distribution].sort((a, b) => a.ratio - b.ratio)[0] : null;
+  if (minority && profile.imbalance) {
+    sentences.push(`The classes are uneven: “${minority.label}” is only ${percent(minority.ratio, 0)} of rows, so models are judged by a measure that isn’t fooled by that.`);
+  }
+  if (profile.missing_ratio > 0) {
+    sentences.push(`${percent(profile.missing_ratio)} of cells are empty; they are filled in during training, inside each fold.`);
+  }
+  if (ids.length > 0) {
+    sentences.push(`${ids.length === 1 ? "One column" : `${ids.length} columns`} only identif${ids.length === 1 ? "ies" : "y"} rows or never change${ids.length === 1 ? "s" : ""}, so ${ids.length === 1 ? "it is" : "they are"} left out.`);
+  }
+
+  const used = Math.max(0, profile.features - ids.length);
+  const stats: { label: string; value: string; of?: string }[] = [
+    { label: "Rows", value: count(profile.rows) },
+    { label: "Columns used", value: count(used), of: `of ${count(profile.features)}` },
+    { label: "Missing cells", value: percent(profile.missing_ratio) },
+  ];
+  if (minority) stats.push({ label: `“${minority.label}” share`, value: percent(minority.ratio, 1) });
+  else stats.push({ label: "Duplicate rows", value: count(profile.duplicate_rows) });
+
+  return { headline, body: sentences.join(" "), stats };
+}
+
+/* ------------------------------------------------------------ columns table */
+
+function Shape({ column, target }: { column: Column; target: boolean }) {
+  const values = column.histogram.length
+    ? column.histogram.map((b) => b.count)
+    : column.top_values.slice(0, 8).map((v) => v.count);
+  if (!values.length || column.is_id_like) return <span className="text-ink-300">—</span>;
+  const max = Math.max(...values) || 1;
+  return (
+    <span aria-hidden className="flex h-[22px] items-end gap-[2px]">
+      {values.slice(0, 12).map((v, i) => (
+        <span key={i} className={`w-[7px] ${target ? "bg-accent" : "bg-ink-800"}`}
+              style={{ height: `${Math.max(2, Math.round((v / max) * 22))}px` }} />
+      ))}
+    </span>
+  );
+}
+
+function ColumnsTable({ columns, target }: { columns: Column[]; target: string | null }) {
+  const [query, setQuery] = useState("");
+  const shown = columns.filter((c) => c.name.toLowerCase().includes(query.trim().toLowerCase()));
+  return (
+    <>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h3 className="font-serif text-[19px] font-semibold text-ink-900">Columns</h3>
+        <label className="flex items-center gap-2 text-[14px] text-ink-600">
+          Find
+          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="column name"
+                 className="min-h-[38px] w-[200px] rounded-sm border border-input-line bg-elevated px-2.5 font-mono text-[13px] text-ink-900 focus:outline focus:outline-2 focus:outline-ink-800" />
+        </label>
       </div>
-
-      <Card>
-        <SectionHeader title="Columns" />
-        <TableCaption number={1}>Column profile: {columns.length} columns profiled individually. The target row is highlighted.</TableCaption>
-        <Table>
+      <div className="scroll-thin overflow-x-auto">
+        <table className="w-full min-w-[620px] border-collapse text-[14px]">
           <thead>
-            <tr>
-              <Th>Column</Th><Th>Type</Th><Th align="right">Missing</Th><Th align="right">Unique</Th>
-              <Th align="right">Cardinality</Th><Th align="right">Outliers</Th><Th>Notes</Th>
+            <tr className="text-left text-[13px] text-ink-500">
+              <th className="border-b border-ink-800 py-2 pr-3 font-medium">Column</th>
+              <th className="border-b border-ink-800 px-3 py-2 font-medium">Kind</th>
+              <th className="border-b border-ink-800 px-3 py-2 text-right font-medium">Missing</th>
+              <th className="border-b border-ink-800 px-3 py-2 text-right font-medium">Distinct</th>
+              <th className="border-b border-ink-800 py-2 pl-3 font-medium">Shape</th>
             </tr>
           </thead>
           <tbody>
-            {columns.map((column) => (
-              <tr key={column.name} className={column.name === profile.target ? "bg-accent-soft" : undefined}>
-                <Td>
-                  <span className="font-mono text-[12.5px] font-bold text-ink-900">{column.name}</span>
-                  {column.name === profile.target && <Pill tone="accent" className="ml-2">target</Pill>}
-                </Td>
-                <Td><span className="text-ink-700">{titleCase(column.kind)}</span></Td>
-                <Td align="right" mono>{percent(column.missing_ratio, 1)}</Td>
-                <Td align="right" mono>{count(column.unique)}</Td>
-                <Td align="right" mono>{column.cardinality_ratio.toFixed(3)}</Td>
-                <Td align="right" mono>{column.outliers ? count(column.outliers.count) : "—"}</Td>
-                <Td>
-                  <div className="flex flex-wrap gap-1">
-                    {column.is_id_like && <Pill tone="caution">identifier</Pill>}
-                    {column.is_constant && <Pill tone="caution">constant</Pill>}
-                    {column.is_near_constant && <Pill tone="caution">near-constant</Pill>}
-                    {column.notes.length > 0 && !column.is_id_like && !column.is_near_constant && (
-                      <span className="text-xs text-ink-600">{column.notes[0]}</span>
-                    )}
-                  </div>
-                </Td>
-              </tr>
-            ))}
+            {shown.map((column) => {
+              const isTarget = column.name === target;
+              const note = isTarget ? "what we predict"
+                : column.is_id_like ? "left out: identifies rows"
+                : column.is_constant ? "left out: never changes"
+                : column.is_near_constant ? "almost always the same value"
+                : column.notes[0] ?? "";
+              return (
+                <tr key={column.name}>
+                  <td className="border-b border-line-soft py-2.5 pr-3">
+                    <code className={`font-mono text-[13px] font-medium ${column.is_id_like || column.is_constant ? "text-ink-500" : "text-ink-900"}`}>{column.name}</code>
+                    {note && <div className={`text-[12px] ${isTarget ? "text-accent-ink" : "text-ink-500"}`}>{note}</div>}
+                  </td>
+                  <td className="border-b border-line-soft px-3 py-2.5 text-ink-700">{isTarget ? `target · ${column.kind}` : column.kind}</td>
+                  <td className="border-b border-line-soft px-3 py-2.5 text-right font-mono text-[13px]">{percent(column.missing_ratio, 1)}</td>
+                  <td className="border-b border-line-soft px-3 py-2.5 text-right font-mono text-[13px]">{count(column.unique)}</td>
+                  <td className="border-b border-line-soft py-2.5 pl-3"><Shape column={column} target={isTarget} /></td>
+                </tr>
+              );
+            })}
           </tbody>
-        </Table>
-      </Card>
-    </div>
+        </table>
+      </div>
+      {shown.length === 0 && <p className="text-[14px] text-ink-500">No column matches &ldquo;{query}&rdquo;.</p>}
+    </>
   );
 }
 
@@ -205,7 +270,7 @@ export default function DatasetPage() {
 function TargetPanel({
   datasetId, profile, columns, targetSource, onChanged,
 }: {
-  datasetId: string; profile: NonNullable<ReturnType<typeof Object>> & any;
+  datasetId: string; profile: Profile;
   columns: string[]; targetSource: string; onChanged: () => void;
 }) {
   const [value, setValue] = useState<string>(profile.target ?? "");
@@ -225,28 +290,39 @@ function TargetPanel({
     }
   }
 
-  const detection = profile.target_detection;
+  const classes = [...profile.class_distribution].sort((a, b) => b.ratio - a.ratio);
 
   return (
-    <Card>
-      <SectionHeader title="Target"
-                     description={targetSource === "user"
-                       ? "Set explicitly by you."
-                       : "Inferred by ALTAIR. Override it if this is not the column you want to predict."} />
-      <div className="font-mono text-[24px] font-bold text-ink-900">{profile.target ?? "none"}</div>
-      {detection?.reasons?.length > 0 && targetSource !== "user" && (
-        <ul className="mt-3 space-y-1">
-          {detection.reasons.slice(0, 3).map((reason: string) => (
-            <li key={reason} className="text-[13px] leading-relaxed text-ink-600">— {reason}</li>
-          ))}
-          <li className="text-xs tabular text-ink-500">
-            Detection confidence {percent(detection.confidence, 0)}
-          </li>
-        </ul>
+    <section className="space-y-3">
+      <h3 className="font-serif text-[17px] font-semibold text-ink-900">
+        Target: <span className="font-mono text-[16px]">{profile.target ?? "none"}</span>
+      </h3>
+      <p className="text-[13px] text-ink-500">
+        {targetSource === "user" ? "Chosen by you." : `Picked by ALTAIR${profile.target_detection ? ` (${percent(profile.target_detection.confidence, 0)} sure)` : ""}.`}
+      </p>
+      {classes.length > 1 && classes.length <= 6 && (
+        <div>
+          <div aria-hidden className="flex h-2.5">
+            {classes.map((c, i) => (
+              <span key={c.label} style={{ width: `${c.ratio * 100}%` }}
+                    className={i === classes.length - 1 ? "bg-accent" : i % 2 === 0 ? "bg-ink-800" : "bg-ink-400"} />
+            ))}
+          </div>
+          <div className="mt-1.5 flex flex-wrap justify-between gap-x-3 font-mono text-[13px]">
+            {classes.map((c, i) => (
+              <span key={c.label} className={i === classes.length - 1 ? "text-accent-ink" : "text-ink-800"}>
+                {c.label} · {count(c.count)}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+      {!profile.task_supported && (
+        <p className="rounded-sm bg-accent-soft px-2.5 py-1.5 text-[13px] text-accent-ink">The experiment engine can&rsquo;t train on this kind of target yet.</p>
       )}
 
-      <div className="mt-4 border-t border-line-soft pt-3">
-        <label htmlFor="target-select"><Label>Change target column</Label></label>
+      <div className="pt-1">
+        <label htmlFor="target-select" className="text-[13px] text-ink-600">Predict a different column</label>
         <div className="mt-1.5 flex items-center gap-2">
           <select id="target-select" value={value} onChange={(e) => setValue(e.target.value)}
                   className={`${inputClass} flex-1 font-mono text-[13px]`}>
@@ -257,12 +333,10 @@ function TargetPanel({
             {saving ? "Saving…" : "Apply"}
           </Button>
         </div>
-        <p className="mt-2 text-xs leading-relaxed text-ink-500">
-          Changing the target re-profiles the dataset; re-run the analysis afterwards.
-        </p>
+        <p className="mt-1.5 text-[12px] leading-relaxed text-ink-500">This re-profiles the data; run the analysis again afterwards.</p>
         {error && <p role="alert" className="mt-2 text-xs text-accent-ink">{error}</p>}
       </div>
-    </Card>
+    </section>
   );
 }
 

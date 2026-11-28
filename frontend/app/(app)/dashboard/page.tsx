@@ -5,87 +5,135 @@ import { useState } from "react";
 import { api } from "@/lib/api";
 import { useApi } from "@/lib/hooks";
 import type { Project } from "@/lib/types";
-import { BrandStar } from "@/components/Shell";
-import { StepLegend, StepTracker } from "@/components/StepTracker";
+import { STEP_COUNT, StepTracker } from "@/components/StepTracker";
 import { KIND_TAG, describe, kindOf, needsActivity, stepsFor, type Kind } from "@/components/projectState";
-import { ErrorState, LoadingBlock, Pill } from "@/components/ui";
-import { percent } from "@/lib/format";
+import { buttonClass, ErrorState, LoadingBlock, Pill } from "@/components/ui";
+import { percent, relativeTime } from "@/lib/format";
 
 type Filter = "all" | "running" | "ready" | "needs";
 
 const inFilter = (k: Kind, f: Filter) =>
   f === "all" || k === f || (f === "needs" && k === "failed");
 
+/** Projects that need attention first, then running, then finished. */
+const ORDER: Record<Kind, number> = { failed: 0, needs: 1, running: 2, ready: 3 };
+
 export default function DashboardPage() {
   const projects = useApi(() => api.listProjects(24), [], { pollMs: 8000 });
+  const status = useApi(() => api.getStatus(), []);
   const [filter, setFilter] = useState<Filter>("all");
 
-  const list = projects.data?.projects ?? [];
+  const list = [...(projects.data?.projects ?? [])].sort((a, b) => ORDER[kindOf(a)] - ORDER[kindOf(b)]);
   const kinds = list.map(kindOf);
   const count = (f: Filter) => kinds.filter((k) => inFilter(k, f)).length;
   const shown = list.filter((_, i) => inFilter(kinds[i], filter));
 
-  const FILTERS: [Filter, string][] = [["all", "All"], ["running", "Running"], ["ready", "Ready"], ["needs", "Needs you"]];
+  const FILTERS: [Filter, string][] = [["all", "All"], ["running", "Running"], ["ready", "Done"], ["needs", "Needs you"]];
+  const summary = [
+    `${list.length} project${list.length === 1 ? "" : "s"}`,
+    count("running") ? `${count("running")} running` : null,
+    count("needs") ? `${count("needs")} waiting for you` : null,
+  ].filter(Boolean).join(" · ");
 
   return (
-    <div className="space-y-7">
-      <div className="flex flex-wrap items-end justify-between gap-5">
-        <div className="stagger">
-          <div className="kicker">Dashboard</div>
-          <h1 className="mt-2.5 font-serif text-[36px] font-semibold leading-tight tracking-[-0.01em] text-ink-900 md:text-[42px]">
-            Your projects
-          </h1>
-        </div>
+    <div className="flex flex-wrap items-start gap-12">
+      <div className="min-w-0 flex-[999_1_560px] space-y-6">
+        <header>
+          <h1 className="font-serif text-[32px] font-semibold leading-tight tracking-[-0.015em] text-ink-900">Dashboard</h1>
+          {projects.data && <p className="mt-1 text-[16px] text-ink-600">{summary}</p>}
+        </header>
+
         {list.length > 0 && (
-          <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2">
+          <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-1.5">
             {FILTERS.map(([key, label]) => {
               const on = filter === key;
               return (
                 <button key={key} onClick={() => setFilter(key)} aria-pressed={on}
-                        className={`press inline-flex min-h-11 items-center gap-2 rounded-sm border border-ink-800 px-3.5 text-[14px] font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-800 ${
-                          on ? "bg-ink-800 text-white" : "bg-elevated text-ink-900 hover:bg-ink-50"}`}>
+                        className={`press inline-flex min-h-10 items-center gap-2 rounded-sm px-3 text-[14px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-800 ${
+                          on ? "bg-ink-800 font-medium text-white" : "text-ink-700 hover:bg-ink-100"}`}>
                   {label}
-                  <span className="font-mono text-[12px]">{count(key)}</span>
+                  <span className={`font-mono text-[12px] ${on ? "text-ink-100" : "text-ink-500"}`}>{count(key)}</span>
                 </button>
               );
             })}
           </div>
         )}
+
+        {projects.loading && <LoadingBlock lines={4} />}
+        {projects.error && (
+          <ErrorState message={projects.error.message} remedy={projects.error.remedy} onRetry={projects.refresh} />
+        )}
+
+        {!projects.loading && !projects.error && list.length > 0 && (
+          <div>
+            <div className="scroll-thin overflow-x-auto">
+              <table className="w-full min-w-[680px] border-collapse text-[15px]">
+                <thead>
+                  <tr className="text-left text-[13px] text-ink-500">
+                    <th className="border-b border-ink-800 py-2 pr-3 font-medium">Project</th>
+                    <th className="border-b border-ink-800 px-3 py-2 font-medium">Progress</th>
+                    <th className="border-b border-ink-800 px-3 py-2 font-medium">Result</th>
+                    <th className="border-b border-ink-800 py-2 pl-3 text-right font-medium">Updated</th>
+                  </tr>
+                </thead>
+                <tbody className="stagger">
+                  {shown.map((project) => <ProjectRow key={project.id} project={project} kind={kindOf(project)} />)}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-2 text-[13px] text-ink-500">
+              Each block is one of the {STEP_COUNT} stages. Red means working now; a red outline means it stopped.
+            </p>
+            {shown.length === 0 && <p className="mt-4 text-[14px] text-ink-600">No projects in this view.</p>}
+          </div>
+        )}
+
+        {!projects.loading && !projects.error && list.length === 0 && (
+          <p className="text-[15px] text-ink-600">No projects yet. Start one from a CSV, or open the example project.</p>
+        )}
       </div>
 
-      {list.length > 0 && <StepLegend />}
-
-      {projects.loading && <LoadingBlock lines={4} />}
-      {projects.error && (
-        <ErrorState message={projects.error.message} remedy={projects.error.remedy} onRetry={projects.refresh} />
-      )}
-
-      {!projects.loading && !projects.error && (
-        <div className="stagger grid gap-5 md:grid-cols-2">
-          {shown.map((project) => (
-            <ProjectCard key={project.id} project={project} kind={kindOf(project)} />
-          ))}
-          {/* Always last: start something new. */}
-          <Link href="/projects/new"
-                className="press group flex min-h-[260px] flex-col items-center justify-center gap-3 rounded-sm border-2 border-dashed border-line p-6 text-center transition-colors hover:border-ink-800 hover:bg-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-800">
-            <span className="transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110">
-              <BrandStar size={36} />
-            </span>
-            <span className="font-serif text-[22px] font-semibold text-ink-900">Start a new project</span>
+      <aside className="min-w-0 flex-[1_1_300px] space-y-7">
+        <section className="space-y-3.5 rounded-md border border-line bg-elevated p-[22px]">
+          <h2 className="font-serif text-[19px] font-semibold text-ink-900">Start a study</h2>
+          <ol className="list-decimal space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink-700">
+            <li>Upload a CSV.</li>
+            <li>Pick the column to predict.</li>
+            <li>ALTAIR runs the {STEP_COUNT} stages and shows its work.</li>
+          </ol>
+          <Link href="/projects/new" className={`${buttonClass("primary")} w-full`}>Upload a CSV</Link>
+          <Link href="/" className="block text-[14px] text-accent-ink underline underline-offset-2 hover:text-ink-900">
+            Or open the example project
           </Link>
-        </div>
-      )}
+        </section>
 
-      {!projects.loading && list.length > 0 && shown.length === 0 && (
-        <p className="text-[14px] text-ink-600">No projects in this view.</p>
-      )}
+        {status.data && (
+          <section className="space-y-2">
+            <h2 className="font-mono text-[12px] uppercase tracking-[0.06em] text-ink-500">System</h2>
+            <dl className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1.5 text-[14px]">
+              <dt className="text-ink-600">Database</dt>
+              <dd className={status.data.database.using_fallback ? "text-accent-ink" : "text-ink-900"}>
+                {status.data.database.using_fallback ? "SQLite fallback" : "PostgreSQL"}
+              </dd>
+              <dt className="text-ink-600">Agents</dt>
+              <dd className="font-mono text-[13px] text-ink-900">
+                {status.data.llm.configured ? "llm_augmented" : "deterministic"}
+              </dd>
+              <dt className="text-ink-600">Libraries</dt>
+              <dd className="text-ink-900">
+                {status.data.libraries.filter((l) => l.available).map((l) => l.name).join(", ") || "none"}
+              </dd>
+            </dl>
+          </section>
+        )}
+      </aside>
     </div>
   );
 }
 
-/* ------------------------------------------------------------- one card */
+/* -------------------------------------------------------------- one row */
 
-function ProjectCard({ project, kind }: { project: Project; kind: Kind }) {
+function ProjectRow({ project, kind }: { project: Project; kind: Kind }) {
   const fetchActivity = needsActivity(kind);
   const activity = useApi(
     () => (fetchActivity ? api.getActivity(project.id) : Promise.resolve(null as never)),
@@ -94,48 +142,34 @@ function ProjectCard({ project, kind }: { project: Project; kind: Kind }) {
   );
 
   const steps = stepsFor(kind, project, activity.data?.agents);
-  const { headline, sub, cta, trackerLabel } = describe(kind, project, steps);
+  const { headline, cta, trackerLabel } = describe(kind, project, steps);
   const tag = KIND_TAG[kind];
+  const stateText = kind === "ready" ? "Done" : headline;
+  const rec = project.recommendation;
 
   return (
-    <Link href={cta.href}
-          className="press group block rounded-sm border border-line bg-elevated p-6 transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-ink-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-800">
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <div className="font-serif text-[21px] font-semibold leading-snug text-ink-900">{project.name}</div>
-          <div className="mt-1 truncate font-mono text-[12px] text-ink-600">
-            {project.dataset
-              ? <>{project.dataset.name}{project.dataset.target_column && <> · predicts {project.dataset.target_column}</>}</>
-              : "No dataset yet"}
-          </div>
+    <tr className="align-top">
+      <td className="border-b border-line-soft py-4 pr-3">
+        <Link href={cta.href} className="font-semibold text-ink-900 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-800">
+          {project.name}
+        </Link>
+        <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[13px] text-ink-500">
+          {project.dataset ? <span className="font-mono">{project.dataset.target_column ? `predicts ${project.dataset.target_column}` : project.dataset.name}</span> : "no dataset yet"}
+          {project.is_demo && <Pill>example</Pill>}
         </div>
-        <div className="flex shrink-0 items-center gap-1.5">
-          {project.is_demo && <Pill>Demo</Pill>}
-          <Pill tone={tag.tone}>{tag.label}</Pill>
+      </td>
+      <td className="w-[230px] border-b border-line-soft px-3 py-4">
+        <div className="w-[160px]"><StepTracker steps={steps} label={trackerLabel} /></div>
+        <div className={`mt-1.5 text-[13px] ${kind === "failed" || kind === "needs" ? "text-accent-ink" : kind === "running" ? "text-ink-900" : "text-ink-500"}`}>
+          <span className="sr-only">{tag.label}: </span>{stateText}
         </div>
-      </div>
-
-      <div className="mt-5">
-        <StepTracker steps={steps} label={trackerLabel} />
-      </div>
-
-      <div className="mt-5 flex items-end justify-between gap-4 border-t border-line-soft pt-3.5">
-        <div className="min-w-0">
-          <div className="text-[16px] font-semibold text-ink-900">{headline}</div>
-          {sub && <div className={`mt-0.5 line-clamp-2 text-[14px] ${kind === "failed" ? "text-accent-ink" : "text-ink-600"}`}>{sub}</div>}
-        </div>
-        {kind === "ready" && project.recommendation && (
-          <div className="shrink-0 text-right">
-            <div className="font-mono text-[32px] font-bold leading-none text-accent">
-              {percent(project.recommendation.confidence, 0)}
-            </div>
-            <div className="mt-1 font-mono text-[11px] text-ink-600">confidence</div>
-          </div>
-        )}
-      </div>
-      <div className="mt-3.5 text-[14px] font-semibold text-ink-900 underline underline-offset-[3px] group-hover:text-accent-ink">
-        {cta.label} →
-      </div>
-    </Link>
+      </td>
+      <td className="border-b border-line-soft px-3 py-4 font-mono text-[13px] text-ink-900">
+        {rec ? <>{rec.algorithm_name}<div className="text-ink-500">{percent(rec.confidence, 0)} confidence</div></> : <span className="text-ink-500">—</span>}
+      </td>
+      <td className="whitespace-nowrap border-b border-line-soft py-4 pl-3 text-right text-[14px] text-ink-500">
+        {relativeTime(project.updated_at)}
+      </td>
+    </tr>
   );
 }

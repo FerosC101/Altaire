@@ -1,13 +1,12 @@
 import type { Config } from "tailwindcss";
 
 /**
- * ALTAIR design tokens - "Journal print".
+ * ALTAIR design tokens - "Geometric lab".
  *
- * Navy ink (#1B233B) for text and rules, red (#D14736) only for the primary
- * action and the recommended/selected item, yellow (#E7BB14) only as a
- * highlighter fill (never text), off-white paper (#F7F6F4) behind white panels
- * with a 1px grey stroke (#A1A0A0). Square 2px corners, no shadows, no
- * gradients: rules and typography carry the structure.
+ * Navy ink (#1B233B) for text and done states, red (#D14736) only for the
+ * primary action and the recommended/selected item, yellow (#E7BB14) only as a
+ * highlighter fill (never text), warm paper (#F7F6F4) behind white panels with
+ * a soft 1px stroke. 6px controls, 8px panels, no shadows except menus.
  */
 const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
@@ -30,6 +29,7 @@ const config: Config = {
         elevated: "var(--elevated)",
         sunken: "var(--sunken)",
         line: "var(--line)",
+        "input-line": "var(--input-line)",
         "line-soft": "var(--line-soft)",
         highlight: "var(--highlight)",
         accent: {
@@ -50,10 +50,11 @@ const config: Config = {
       fontSize: {
         "2xs": ["0.6875rem", { lineHeight: "1rem", letterSpacing: "0.04em" }],
       },
-      borderRadius: { sm: "2px", DEFAULT: "2px", md: "2px", lg: "2px", xl: "2px" },
+      borderRadius: { sm: "6px", DEFAULT: "6px", md: "8px", lg: "8px", xl: "12px" },
       boxShadow: {
         card: "none",
         raised: "none",
+        menu: "0 8px 24px rgba(27, 35, 59, 0.12)",
       },
       keyframes: {
         pulseSoft: { "0%,100%": { opacity: "1" }, "50%": { opacity: "0.45" } },

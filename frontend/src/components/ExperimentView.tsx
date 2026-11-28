@@ -57,7 +57,7 @@ export function ExperimentView({ experiment, compact = false }: { experiment: Ex
         )}
 
         {experiment.error && (
-          <div role="alert" className="mb-4 rounded-sm border border-line border-l-4 border-l-accent bg-elevated px-3 py-2">
+          <div role="alert" className="mb-4 rounded-md bg-accent-soft px-3 py-2">
             <p className="text-[13px] leading-relaxed text-accent-ink">{experiment.error}</p>
           </div>
         )}
@@ -93,7 +93,7 @@ export function ExperimentView({ experiment, compact = false }: { experiment: Ex
       {completed.length > 0 && (
         <section className="space-y-6">
           <Figure number={1} title="Model comparison"
-                  caption={`${experiment.primary_metric_label} by model, ranked. Error bars show the fold-to-fold standard deviation — differences smaller than these are not evidence. The selected model is marked in red.`}>
+                  caption={`${experiment.primary_metric_label} by model, ranked. Dot: cross-validated score; line: fold-to-fold standard deviation — differences smaller than these are not evidence. The selected model is marked in red.`}>
           <ModelComparisonChart
             metricName={experiment.primary_metric}
             metricLabel={experiment.primary_metric_label}

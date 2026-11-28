@@ -1,7 +1,7 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { isProjectActive, useApi } from "@/lib/hooks";
 import type { AgentActivityEntry } from "@/lib/types";
@@ -9,7 +9,7 @@ import {
   Button, Card, Disclosure, Label, LoadingBlock, Pill, ProgressBar, SectionHeader, Table, Td, Th,
   severityTone, statusTone,
 } from "@/components/ui";
-import { sectionKicker } from "@/components/projectSections";
+import { sectionKicker, STAGE_EVENT } from "@/components/projectSections";
 import { seconds, timeOfDay, titleCase } from "@/lib/format";
 
 export default function AgentsPage() {
@@ -18,6 +18,25 @@ export default function AgentsPage() {
   const active = isProjectActive(project.data?.status);
   const activity = useApi(() => api.getActivity(id), [id], { pollMs: active ? 2000 : 20000 });
   const [expanded, setExpanded] = useState<string | null>(null);
+  const agents = activity.data?.agents;
+
+  // Stage links (3 Candidates, 4 Research, 5 Challenge, 7 Reflect) arrive as
+  // #agent-<key>: open that agent and bring it into view.
+  useEffect(() => {
+    if (!agents) return;
+    const focus = (hash: string) => {
+      const key = hash.replace(/^#agent-/, "");
+      if (!hash.startsWith("#agent-") || !agents.some((a) => a.agent === key)) return;
+      setExpanded(key);
+      window.requestAnimationFrame(() =>
+        document.getElementById(`agent-${key}`)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    };
+    focus(window.location.hash);
+    const onStage = (event: Event) => focus((event as CustomEvent<string>).detail);
+    window.addEventListener(STAGE_EVENT, onStage);
+    return () => window.removeEventListener(STAGE_EVENT, onStage);
+    // Re-run only when the set of agents first arrives, not on every poll.
+  }, [Boolean(agents)]);
 
   const canStart = project.data?.dataset?.profiling_status === "profiled" && !active;
 
@@ -77,7 +96,7 @@ function AgentRow({
   const detailId = `agent-detail-${agent.agent}`;
 
   return (
-    <li className="relative grid grid-cols-[44px_1fr] gap-x-3">
+    <li id={`agent-${agent.agent}`} className="relative grid scroll-mt-24 grid-cols-[44px_1fr] gap-x-3">
       {/* connector */}
       {!last && <span aria-hidden className="absolute bottom-0 left-[21px] top-8 w-px bg-ink-800" />}
       <div className="relative z-10 flex flex-col items-center pt-3">

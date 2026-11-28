@@ -7,7 +7,7 @@ import { useApi } from "@/lib/hooks";
 import type { ReportSection } from "@/lib/types";
 import { Timeline } from "@/components/Timeline";
 import {
-  Button, Callout, Card, EmptyState, Label, LoadingBlock, Pill, Table, Td, Th, severityTone,
+  Button, Card, EmptyState, Label, LoadingBlock, Pill, Table, Td, Th, severityTone,
 } from "@/components/ui";
 import { sectionKicker } from "@/components/projectSections";
 import { count, formatMetricValue, metric, percent, seconds } from "@/lib/format";
@@ -40,77 +40,76 @@ export default function ReportPage() {
     URL.revokeObjectURL(url);
   }
 
+  const exportButtons = (
+    <div className="flex flex-col gap-2">
+      <Button variant="dark" onClick={download}>Download Markdown</Button>
+      <Button variant="secondary" onClick={async () => {
+        await navigator.clipboard.writeText(data.markdown);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 1800);
+      }}>{copied ? "Copied" : "Copy Markdown"}</Button>
+      <Button variant="ghost" onClick={async () => {
+        setBusy(true);
+        try { await api.getReport(id, true); await refresh(); } finally { setBusy(false); }
+      }} disabled={busy}>{busy ? "Regenerating…" : "Regenerate"}</Button>
+    </div>
+  );
+
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-start justify-between gap-6">
-        <div className="min-w-0 max-w-[780px]">
-          <div className="kicker">{sectionKicker("report")}</div>
-          <h1 className="mt-3 font-serif text-[34px] font-semibold leading-[1.15] tracking-[-0.01em] text-ink-900 md:text-[42px]">
-            {data.title}
-          </h1>
-          <p className="mt-2 font-mono text-[12px] uppercase tracking-[0.08em] text-ink-500">
-            Version {data.version} · generated from persisted artefacts only
-          </p>
-        </div>
-        <Callout title="Export" className="w-full sm:w-auto">
-          <div className="flex flex-wrap gap-2">
-            <Button size="sm" variant="secondary" onClick={async () => {
-              await navigator.clipboard.writeText(data.markdown);
-              setCopied(true);
-              setTimeout(() => setCopied(false), 1800);
-            }}>{copied ? "Copied" : "Copy Markdown"}</Button>
-            <Button size="sm" variant="dark" onClick={download}>Download .md</Button>
-            <Button size="sm" onClick={async () => {
-              setBusy(true);
-              try { await api.getReport(id, true); await refresh(); } finally { setBusy(false); }
-            }} disabled={busy}>{busy ? "Regenerating…" : "Regenerate"}</Button>
+      <section className="max-w-[780px] space-y-3.5">
+        <div className="kicker">{sectionKicker("report")}</div>
+        <h2 className="font-serif text-[30px] font-semibold leading-tight tracking-[-0.015em] text-ink-900">{data.title}</h2>
+        <p className="font-mono text-[12px] text-ink-500">
+          version {data.version} · written from the recorded runs only, nothing regenerated
+        </p>
+        <dl className="mt-2 flex flex-wrap border-y border-line-soft">
+          <div className="flex flex-[1_1_160px] flex-col gap-0.5 py-3.5 pr-5">
+            <dt className="text-[13px] text-ink-500">First pick</dt>
+            <dd className="text-[17px] font-medium text-ink-600">{data.initial_recommendation ?? "—"}</dd>
           </div>
-        </Callout>
-      </div>
+          <div className="flex flex-[1_1_160px] flex-col gap-0.5 border-l border-line-soft px-5 py-3.5">
+            <dt className="text-[13px] text-ink-500">Final pick</dt>
+            <dd className="text-[17px] font-semibold text-ink-900">{data.final_recommendation ?? "—"}</dd>
+          </div>
+          <div className="flex flex-[1_1_160px] flex-col gap-0.5 border-l border-line-soft px-5 py-3.5">
+            <dt className="text-[13px] text-ink-500">Changed its mind</dt>
+            <dd className="text-[17px] text-ink-900">
+              {data.decision_changed ? <span className="mark">yes, revised</span> : "no, confirmed"}
+            </dd>
+          </div>
+          <div className="flex flex-[1_1_120px] flex-col gap-0.5 border-l border-line-soft px-5 py-3.5">
+            <dt className="text-[13px] text-ink-500">Iterations</dt>
+            <dd className="font-mono text-[22px] text-ink-900">{data.summary.iterations}</dd>
+          </div>
+        </dl>
+      </section>
 
-      <dl className="rule-top rule-bottom grid grid-cols-2 gap-5 py-4 sm:grid-cols-4">
-        <div>
-          <dt><Label>Initial recommendation</Label></dt>
-          <dd className="mt-1 font-serif text-[17px] font-semibold text-ink-500">{data.initial_recommendation ?? "—"}</dd>
-        </div>
-        <div>
-          <dt><Label>Final recommendation</Label></dt>
-          <dd className="mt-1 font-serif text-[17px] font-semibold text-ink-900">{data.final_recommendation ?? "—"}</dd>
-        </div>
-        <div>
-          <dt><Label>Decision changed</Label></dt>
-          <dd className="mt-1.5">
-            <Pill tone={data.decision_changed ? "caution" : "positive"}>
-              {data.decision_changed ? "Yes — revised" : "No — validated"}
-            </Pill>
-          </dd>
-        </div>
-        <div>
-          <dt><Label>Iterations</Label></dt>
-          <dd className="mt-1 font-mono text-[17px] font-bold text-ink-900">{data.summary.iterations}</dd>
-        </div>
-      </dl>
+      <div className="lg:hidden">{exportButtons}</div>
 
-      <div className="grid gap-8 lg:grid-cols-[200px_1fr]">
-        <nav aria-label="Report contents" className="sticky top-24 hidden h-fit lg:block">
-          <Label className="font-bold text-ink-900">Contents</Label>
-          <ol className="mt-2 space-y-1">
-            {data.sections.map((section, index) => (
-              <li key={section.key}>
-                <a href={`#${section.key}`} className="flex gap-2 py-0.5 text-[13px] text-ink-600 hover:text-accent-ink hover:underline">
-                  <span className="font-mono text-ink-500">{String(index + 1).padStart(2, "0")}</span>
-                  {section.title}
-                </a>
-              </li>
-            ))}
-          </ol>
+      <div className="grid gap-10 lg:grid-cols-[210px_1fr]">
+        <nav aria-label="Report contents" className="sticky top-24 hidden h-fit space-y-6 lg:block">
+          <div>
+            <h3 className="font-mono text-[12px] uppercase tracking-[0.04em] text-ink-500">Contents</h3>
+            <ol className="mt-2 space-y-0.5">
+              {data.sections.map((section, index) => (
+                <li key={section.key}>
+                  <a href={`#${section.key}`} className="flex min-h-[34px] items-center gap-2 text-[14px] text-ink-700 hover:text-ink-900 hover:underline">
+                    <span className="font-mono text-[12px] text-ink-500">{index + 1}</span>
+                    {section.title}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
+          {exportButtons}
         </nav>
 
-        <article className="mx-auto w-full max-w-[760px] space-y-10 rounded-sm border border-line bg-elevated px-6 py-8 md:px-12 md:py-10">
+        <article className="w-full max-w-[760px] space-y-10 rounded-md border border-line bg-elevated px-6 py-8 md:px-14 md:py-12">
           {data.sections.map((section, index) => (
             <section key={section.key} id={section.key} className="scroll-mt-24">
               <div className="prose-report">
-                <h2><span className="text-ink-500">{String(index + 1).padStart(2, "0")}</span> · {section.title}</h2>
+                <h2><span className="mr-2 font-mono text-[15px] font-normal text-ink-500">{index + 1}</span>{section.title}</h2>
                 <p>{section.body}</p>
               </div>
               <SectionData section={section} />
@@ -312,7 +311,7 @@ function SectionData({ section }: { section: ReportSection }) {
             if (!rec) return null;
             return (
               <div key={stage}
-                   className={stage === "final" ? "border-t-2 border-accent py-4 md:pl-6" : "border-ink-800 py-4 pr-6 md:border-r"}>
+                   className={stage === "final" ? "border-t-[3px] border-accent py-4 md:pl-6" : "border-ink-800 py-4 pr-6 md:border-r"}>
                 <Label>{stage === "final" ? "Final" : "Initial"}</Label>
                 <div className={`mt-1 font-serif text-[20px] font-semibold ${stage === "final" ? "text-ink-900" : "text-ink-500"}`}>{rec.algorithm_name}</div>
                 <div className="mt-0.5 font-mono text-[12px] text-ink-500">

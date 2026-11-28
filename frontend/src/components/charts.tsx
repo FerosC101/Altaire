@@ -8,13 +8,13 @@ import type { ReactNode } from "react";
 import { formatMetricValue, metric, percent } from "@/lib/format";
 
 /*
- * Chart conventions used throughout ALTAIR ("journal print"):
+ * Chart conventions used throughout ALTAIR ("geometric lab"):
  *  - one measure per axis, never a second y-scale;
  *  - navy ink (--chart-1) for every series at full strength; red
  *    (--chart-selected) marks only the recommended / selected model; yellow
  *    (--chart-3) marks penalty or adversarial components;
  *  - square bars, horizontal hairline gridlines only, a 1.5px ink baseline,
- *    Space Mono axis ticks and direct labels;
+ *    JetBrains Mono axis ticks and direct labels;
  *  - a hover tooltip on every plot; marks grow in over 700ms, unless the
  *    user prefers reduced motion (Recharts animates in JS, so CSS can't stop it);
  *  - every chart is a numbered figure accompanied by the same numbers in a
@@ -67,70 +67,78 @@ export interface ModelBar {
   selected?: boolean;
 }
 
+/** Round tick step: 1, 2 or 5 times a power of ten. */
+function niceStep(raw: number): number {
+  const p = Math.pow(10, Math.floor(Math.log10(raw)));
+  const f = raw / p;
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p;
+}
+
+/**
+ * Dot plot: one row per model, a dot at the cross-validated score and a line
+ * for ± one fold standard deviation. Plain HTML so labels stay crisp and the
+ * row text is real, selectable text.
+ */
 export function ModelComparisonChart({
-  models, metricName, metricLabel, higherIsBetter,
+  models, metricName, metricLabel,
 }: {
   models: ModelBar[]; metricName: string; metricLabel: string; higherIsBetter: boolean;
 }) {
   if (!models.length) return null;
-  const data = models.map((m) => ({
-    ...m,
-    // Recharts ErrorBar takes a [minus, plus] pair; the cross-validation
-    // standard deviation is the honest uncertainty on the selection score.
-    error: m.std != null ? [m.std, m.std] : undefined,
-  }));
-  const values = models.map((m) => m.score);
-  const pad = (Math.max(...values) - Math.min(...values) || Math.abs(values[0]) || 1) * 0.25;
-  const domain: [number, number] = [
-    Math.min(...values) - pad < 0 && higherIsBetter ? Math.min(0, Math.min(...values) - pad) : Math.min(...values) - pad,
-    Math.max(...values) + pad,
-  ];
+  const lows = models.map((m) => m.score - (m.std ?? 0));
+  const highs = models.map((m) => m.score + (m.std ?? 0));
+  const spread = Math.max(...highs) - Math.min(...lows) || Math.abs(models[0].score) || 1;
+  const step = niceStep(spread / 3);
+  const lo = Math.floor((Math.min(...lows) - spread * 0.08) / step) * step;
+  const hi = Math.ceil((Math.max(...highs) + spread * 0.08) / step) * step;
+  const pos = (v: number) => `${(((v - lo) / (hi - lo)) * 100).toFixed(2)}%`;
+  const ticks: number[] = [];
+  for (let t = lo; t <= hi + step / 2; t += step) ticks.push(Number(t.toFixed(10)));
 
   return (
-    <ChartFrame height={Math.max(160, models.length * 42 + 40)}>
-      <BarChart data={data} layout="vertical" margin={{ top: 4, right: 72, bottom: 4, left: 4 }} barCategoryGap={10}>
-        <CartesianGrid horizontal={false} stroke={GRID} />
-        <XAxis type="number" domain={domain} tick={AXIS} axisLine={BASELINE} tickLine={false}
-               tickFormatter={(v) => formatMetricValue(metricName, v)} />
-        <YAxis type="category" dataKey="name" width={168} tick={{ ...AXIS, fontSize: 12, fontFamily: "var(--font-sans)", fill: "var(--ink-800)" }}
-               axisLine={BASELINE} tickLine={false} />
-        <Tooltip
-          cursor={{ fill: "var(--chart-grid)", opacity: 0.4 }}
-          content={({ active, payload }) => {
-            if (!active || !payload?.length) return null;
-            const d = payload[0].payload as ModelBar;
-            const rows: [string, string][] = [[`${metricLabel} (cross-validated)`, formatMetricValue(metricName, d.score)]];
-            if (d.std != null) rows.push(["Fold std. deviation", `±${metric(d.std)}`]);
-            if (d.holdout != null) rows.push(["Held-out split", formatMetricValue(metricName, d.holdout)]);
-            if (d.selected) rows.push(["Status", "Recommended"]);
-            return <TooltipBox title={d.name} rows={rows} />;
-          }}
-        />
-        <Bar dataKey="score" radius={0} maxBarSize={18} isAnimationActive={animate()} animationDuration={700} animationEasing="ease-out">
-          {data.map((entry) => (
-            <Cell key={entry.name} fill={entry.selected ? "var(--chart-selected)" : "var(--chart-1)"} />
+    <div role="group" aria-label={`${metricLabel} by model`}>
+      {models.map((m) => {
+        const std = m.std ?? 0;
+        const color = m.selected ? "var(--chart-selected)" : "var(--chart-1)";
+        const detail = [
+          `${metricLabel} ${formatMetricValue(metricName, m.score)}`,
+          m.std != null ? `±${metric(m.std, 3)} across folds` : null,
+          m.holdout != null ? `held-out ${formatMetricValue(metricName, m.holdout)}` : null,
+        ].filter(Boolean).join(", ");
+        return (
+          <div key={m.name} title={detail}
+               className="grid min-h-[40px] grid-cols-[minmax(110px,170px)_minmax(0,1fr)_96px] items-center gap-4 border-b border-line-soft">
+            <span className={`truncate text-[14px] text-ink-900 ${m.selected ? "font-semibold" : ""}`}>{m.name}</span>
+            <div aria-hidden className="relative h-10">
+              {ticks.slice(1, -1).map((t) => (
+                <span key={t} className="absolute inset-y-0 w-px bg-line-soft" style={{ left: pos(t) }} />
+              ))}
+              {std > 0 && (
+                <span className="absolute top-[19px] h-0.5" style={{ left: pos(m.score - std), width: `calc(${pos(m.score + std)} - ${pos(m.score - std)})`, background: color }} />
+              )}
+              <span className="absolute top-[14px] -ml-1.5 h-3 w-3 rounded-full" style={{ left: pos(m.score), background: color }} />
+            </div>
+            <span className="text-right font-mono text-[13px] text-ink-900">
+              {formatMetricValue(metricName, m.score)}
+              {m.std != null && <span className="text-ink-500"> ±{metric(m.std, 3)}</span>}
+            </span>
+            <span className="sr-only">{detail}{m.selected ? ", recommended" : ""}</span>
+          </div>
+        );
+      })}
+      <div aria-hidden className="grid grid-cols-[minmax(110px,170px)_minmax(0,1fr)_96px] gap-4">
+        <span />
+        <div className="relative h-6 font-mono text-[11px] text-ink-500">
+          {ticks.map((t, i) => (
+            <span key={t} className="absolute top-1.5"
+                  style={{ left: pos(t), transform: i === 0 ? "none" : i === ticks.length - 1 ? "translateX(-100%)" : "translateX(-50%)" }}>
+              {formatMetricValue(metricName, t)}
+            </span>
           ))}
-          {data.some((d) => d.error) && <ErrorBar dataKey="error" width={4} strokeWidth={1.5} stroke="var(--chart-axis)" />}
-          <LabelList dataKey="score" position="right" offset={10}
-                     content={(props: any) => {
-                       const { x, y, width, height, value, index } = props;
-                       const selected = data[index]?.selected;
-                       // Start the label past the error whisker: px-per-unit from this bar's own length.
-                       const span = Number(value) - domain[0];
-                       const std = data[index]?.std ?? 0;
-                       const whisker = span > 0 ? (std * Number(width)) / span : 0;
-                       return (
-                         <text x={Number(x) + Number(width) + whisker + 8} y={Number(y) + Number(height) / 2} dy="0.35em"
-                               // A white halo keeps the label legible where an error whisker crosses it.
-                               style={{ ...LABEL_STYLE, fontWeight: selected ? 700 : 400,
-                                        paintOrder: "stroke", stroke: "var(--chart-surface)", strokeWidth: 4 }}>
-                           {formatMetricValue(metricName, value as number)}
-                         </text>
-                       );
-                     }} />
-        </Bar>
-      </BarChart>
-    </ChartFrame>
+        </div>
+        <span />
+      </div>
+    </div>
   );
 }
 

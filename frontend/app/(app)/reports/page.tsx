@@ -52,7 +52,7 @@ export default function ReportsPage() {
             </label>
             <input id="report-search" type="search" value={query} onChange={(e) => setQuery(e.target.value)}
                    placeholder="Search by project or model" className={`${inputClass} mt-1.5`} />
-            <ul className="stagger mt-3.5 border-y-2 border-ink-800">
+            <ul className="stagger mt-3.5 border-y border-line-soft">
               {shown.map((p) => <ReportListItem key={p.id} project={p} on={p.id === picked} onPick={() => setPicked(p.id)} />)}
             </ul>
             {shown.length === 0 && <p className="mt-3 text-[14px] text-ink-600">No reports match “{query}”.</p>}
@@ -167,7 +167,7 @@ function ReportPreview({ project }: { project: Project }) {
       </article>
 
       <aside className="grid min-w-0 flex-[1_1_220px] gap-4">
-        <nav aria-label="Report contents" className="border-t-2 border-ink-800 pt-2.5">
+        <nav aria-label="Report contents" className="border-t border-ink-800 pt-2.5">
           <div className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-ink-900">Contents</div>
           <ol className="mt-2">
             {numbered.map((s) => (
