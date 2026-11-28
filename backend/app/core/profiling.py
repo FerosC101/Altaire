@@ -31,6 +31,19 @@ _TARGET_NAME_HINT = re.compile(
     re.I,
 )
 
+# Strings that usually mean "no value recorded" but are read as a real category.
+# pandas already turns "", "NA", "N/A", "NULL", "NaN", "None" etc. into NaN on
+# load; these are the ones that survive and silently become a level.
+_MISSING_TOKENS = frozenset({
+    "unknown", "unk", "n/a", "na", "none", "null", "nil", "nan", "missing", "?", "-", "--",
+    "not available", "not applicable", "undefined", "#n/a",
+})
+# Numeric codes commonly used for "missing" / "not applicable" (e.g. pdays=999).
+_SENTINEL_CODES = (-1, -9, -99, -999, -9999, 99, 999, 9999, 99999)
+HIGH_MISSING_COLUMN_RATIO = 0.30
+INFORMATIVE_MISSING_MIN_RATIO = 0.05
+INFORMATIVE_MISSING_MIN_ASSOCIATION = 0.10
+
 NUMERIC = "numerical"
 CATEGORICAL = "categorical"
 DATETIME = "datetime"
@@ -585,6 +598,105 @@ def _detect_leakage(relationships: list[dict], columns: list[dict], target: str 
     return risks
 
 
+def _high_missing_columns(columns: list[dict], target: str | None) -> list[dict]:
+    """Columns that are mostly missing, which the table-wide ratio can hide."""
+    return sorted(
+        ({"feature": c["name"], "missing_ratio": c["missing_ratio"]} for c in columns
+         if c["name"] != target and not c["is_id_like"] and c["missing_ratio"] >= HIGH_MISSING_COLUMN_RATIO),
+        key=lambda r: -r["missing_ratio"],
+    )
+
+
+def _informative_missingness(frame: pd.DataFrame, columns: list[dict], target: str | None,
+                             task: str) -> list[dict]:
+    """Features whose *missingness* is associated with the target (data not missing at random).
+
+    Filling such a column with its median or mode erases a real signal and
+    biases the comparison; a missing-indicator keeps it.
+    """
+    if not target or task not in ("binary_classification", "multiclass_classification", "regression"):
+        return []
+    y = frame[target]
+    mask = y.notna()
+    out: list[dict] = []
+    for col in columns:
+        name = col["name"]
+        if name == target or col["is_id_like"] or col["missing_ratio"] < INFORMATIVE_MISSING_MIN_RATIO:
+            continue
+        indicator = frame[name].isna()[mask].map({True: "missing", False: "present"})
+        if indicator.nunique() < 2:
+            continue
+        try:
+            if task == "regression":
+                value = _correlation_ratio(indicator, pd.to_numeric(y[mask], errors="coerce"))
+                statistic = "correlation_ratio_eta"
+            else:
+                value = _cramers_v(indicator, y[mask].astype(str))
+                statistic = "cramers_v"
+        except Exception:  # noqa: BLE001 - one unusable column must not fail profiling
+            continue
+        if value is not None and value >= INFORMATIVE_MISSING_MIN_ASSOCIATION:
+            out.append({"feature": name, "missing_ratio": col["missing_ratio"],
+                        "statistic": statistic, "value": round(value, 4)})
+    return sorted(out, key=lambda r: -r["value"])
+
+
+def _disguised_missing(frame: pd.DataFrame, columns: list[dict], target: str | None) -> list[dict]:
+    """Categorical/text columns that encode missing values as a placeholder string."""
+    n_rows = max(len(frame), 1)
+    out: list[dict] = []
+    for col in columns:
+        name = col["name"]
+        if name == target or col["kind"] not in (CATEGORICAL, TEXT, BOOLEAN, CONSTANT):
+            continue
+        values = frame[name].dropna()
+        if values.empty or pd.api.types.is_numeric_dtype(values):
+            continue
+        stripped = values.astype(str).str.strip()
+        hits = stripped[stripped.str.lower().isin(_MISSING_TOKENS) | (stripped == "")]
+        if len(hits) / n_rows >= 0.005:
+            out.append({
+                "feature": name, "count": int(len(hits)), "ratio": round(len(hits) / n_rows, 6),
+                "tokens": [neutralize_cell(t) for t in sorted(set(hits.tolist()))[:5]],
+            })
+    return sorted(out, key=lambda r: -r["ratio"])
+
+
+def _sentinel_values(frame: pd.DataFrame, columns: list[dict], target: str | None) -> list[dict]:
+    """Numeric columns where a conventional code (999, -1, ...) stands in for "no value".
+
+    Flagged only when the code covers at least 1% of rows and sits far outside
+    the rest of the column's range, so ordinary values like age 99 are not.
+    """
+    out: list[dict] = []
+    for col in columns:
+        name = col["name"]
+        if name == target or col["kind"] != NUMERIC:
+            continue
+        values = pd.to_numeric(frame[name], errors="coerce").dropna()
+        if len(values) < 20:
+            continue
+        counts = values.value_counts()
+        for code in _SENTINEL_CODES:
+            n = int(counts.get(code, 0))
+            if n / len(values) < 0.01:
+                continue
+            rest = values[values != code]
+            if rest.empty:
+                continue
+            if code > 0:
+                isolated = code == values.max() and code >= 2 * max(float(rest.max()), 1.0)
+                rest_extreme = float(rest.max())
+            else:
+                isolated = code == values.min() and float(rest.min()) >= 0
+                rest_extreme = float(rest.min())
+            if isolated:
+                out.append({"feature": name, "code": code, "count": n,
+                            "ratio": round(n / len(values), 6), "rest_extreme": rest_extreme})
+                break
+    return out
+
+
 def _build_warnings(profile: dict) -> list[dict]:
     w: list[dict] = []
     add = lambda code, sev, msg, **kw: w.append({"code": code, "severity": sev, "message": msg, **kw})  # noqa: E731
@@ -595,6 +707,31 @@ def _build_warnings(profile: dict) -> list[dict]:
     elif profile["missing_ratio"] > 0.15:
         add("substantial_missing", "medium",
             f"{profile['missing_ratio']:.1%} of cells are missing; imputation strategy will affect results.")
+
+    high_missing = profile.get("high_missing_features") or []
+    if high_missing:
+        add("high_missing_columns", "high" if high_missing[0]["missing_ratio"] >= 0.6 else "medium",
+            f"{len(high_missing)} column(s) are mostly missing, which the overall missing ratio hides: "
+            + ", ".join(f"{r['feature']} ({r['missing_ratio']:.1%})" for r in high_missing[:6])
+            + ". Imputing them invents most of their values.")
+    for r in profile.get("informative_missingness") or []:
+        add("informative_missingness", "medium",
+            f"Whether '{r['feature']}' is missing is itself associated with the target "
+            f"({r['statistic']}={r['value']}; {r['missing_ratio']:.1%} missing). The data is not missing at "
+            "random: median/mode imputation erases this signal, a missing-indicator keeps it.",
+            feature=r["feature"])
+    disguised = profile.get("disguised_missing") or []
+    if disguised:
+        add("disguised_missing", "medium",
+            f"{len(disguised)} column(s) use placeholder values that are not counted as missing: "
+            + ", ".join(f"{r['feature']} ({r['ratio']:.1%} '{r['tokens'][0]}')" for r in disguised[:6])
+            + ". The real missing ratio is higher than reported; decide whether these are a category or a gap.")
+    for r in profile.get("sentinel_values") or []:
+        add("sentinel_values", "medium",
+            f"'{r['feature']}' uses {r['code']:g} for {r['ratio']:.1%} of rows, far outside the rest of its "
+            f"range (next value {r['rest_extreme']:g}). This is probably a code for 'not applicable', and "
+            "treating it as a number distorts scaling and linear models.",
+            feature=r["feature"])
 
     if profile["duplicate_rows"] > 0:
         ratio = profile["duplicate_rows"] / max(profile["rows"], 1)
@@ -729,6 +866,10 @@ def build_profile(
     ]
 
     leakage = _detect_leakage(relationships, columns, target)
+    high_missing = _high_missing_columns(columns, target)
+    informative_missing = _informative_missingness(frame, columns, target, task_info["task"])
+    disguised_missing = _disguised_missing(frame, columns, target)
+    sentinels = _sentinel_values(frame, columns, target)
 
     profile: dict[str, Any] = {
         "profile_version": PROFILE_VERSION,
@@ -748,6 +889,10 @@ def build_profile(
         "missing_cells": missing_cells,
         "missing_ratio": round(missing_cells / max(total_cells, 1), 6),
         "columns_with_missing": sum(1 for c in columns if c["missing"] > 0),
+        "high_missing_features": high_missing,
+        "informative_missingness": informative_missing,
+        "disguised_missing": disguised_missing,
+        "sentinel_values": sentinels,
         "duplicate_rows": duplicate_rows,
         "duplicate_ratio": round(duplicate_rows / max(n_rows, 1), 6),
         "target": target,

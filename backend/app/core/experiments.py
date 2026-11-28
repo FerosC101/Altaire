@@ -31,6 +31,23 @@ log = logging.getLogger("altair.experiments")
 
 CLASSIFICATION = ("binary_classification", "multiclass_classification")
 MAX_ONEHOT_CARDINALITY = 40
+# Level used for missing categorical values (see build_pipeline).
+MISSING_CATEGORY = "__missing__"
+
+
+def _as_category_strings(X):
+    """Cast categorical columns to strings, keeping real missing values as NaN.
+
+    Categoricals can arrive as integers (a low-cardinality count, say). A string
+    fill value cannot be imputed into those, and the encoder needs one type per
+    column, so everything becomes a string except the gaps.
+    Module-level so fitted pipelines stay picklable.
+    """
+    values = np.asarray(X, dtype=object)
+    missing = pd.isna(values)
+    out = values.astype(str).astype(object)
+    out[missing] = np.nan
+    return out
 
 
 # --------------------------------------------------------------------------- #
@@ -288,6 +305,8 @@ def prepare_data(
         sampled_from=sampled_from,
         preprocessing={
             "strategy": "per-model pipeline fitted on training folds only",
+            "missing_values": ("numeric: median + missing indicator, or native handling where the "
+                               "model supports it; categorical: explicit '__missing__' level"),
             "numeric_features": len(numeric_features),
             "categorical_features": len(categorical_features),
             "datetime_expanded": datetime_cols,
@@ -311,12 +330,14 @@ def build_pipeline(spec: algo.AlgorithmSpec, data: PreparedData, *, seed: int, n
     from sklearn.compose import ColumnTransformer
     from sklearn.impute import SimpleImputer
     from sklearn.pipeline import Pipeline
-    from sklearn.preprocessing import OneHotEncoder, StandardScaler
+    from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardScaler
 
     steps: list[tuple] = []
     numeric_steps: list[tuple] = []
     if not spec.handles_missing_natively:
-        numeric_steps.append(("impute", SimpleImputer(strategy="median")))
+        # add_indicator keeps "this value was missing" as its own feature, so
+        # missingness that depends on the outcome is not erased by the median.
+        numeric_steps.append(("impute", SimpleImputer(strategy="median", add_indicator=True)))
     if spec.requires_scaling:
         numeric_steps.append(("scale", StandardScaler()))
     numeric_pipeline = Pipeline(numeric_steps) if numeric_steps else "passthrough"
@@ -328,7 +349,10 @@ def build_pipeline(spec: algo.AlgorithmSpec, data: PreparedData, *, seed: int, n
         encoder = OneHotEncoder(handle_unknown="ignore", sparse_output=False)
 
     categorical_pipeline = Pipeline([
-        ("impute", SimpleImputer(strategy="most_frequent")),
+        ("as_strings", FunctionTransformer(_as_category_strings, feature_names_out="one-to-one")),
+        # An explicit level, not the mode: filling 77% of a column with its most
+        # common value invents data and hides that the value was absent.
+        ("impute", SimpleImputer(strategy="constant", fill_value=MISSING_CATEGORY)),
         ("encode", encoder),
     ])
 

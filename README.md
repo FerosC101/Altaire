@@ -155,7 +155,9 @@ only deterministic checks can reject a recommendation.
 ### What the Skeptic actually checks
 
 Evidence basis · simpler-model sufficiency · sample size vs. model capacity · dimensionality ·
-scale ceilings · class imbalance and rare classes · target leakage · imputation bias ·
+scale ceilings · class imbalance and rare classes · target leakage · whether the strongest
+predictors exist at prediction time · imputation bias (judged on the worst column, not the
+table average) · missingness that predicts the target · placeholder codes (`"unknown"`, `999`) ·
 encoding explosion · duplicate rows straddling the split · target and task certainty ·
 post-experiment plausibility, ranking stability, and comparison completeness.
 
@@ -186,6 +188,17 @@ silently destroys the problem, so the identifier test requires a name signal, a 
 
 **Preprocessing is fitted inside each model's pipeline**, on training folds only. No
 test-set statistic ever reaches a model.
+
+**Missing values stay visible.** A missing categorical becomes an explicit `__missing__` level
+rather than the column's most common value. Median imputation for numeric columns adds a
+missing-indicator feature, so missingness that depends on the outcome is kept, not erased.
+
+**Some leakage cannot be detected statistically.** A feature recorded after the outcome (the
+classic case is call `duration` in UCI Bank Marketing, which lifts ROC AUC from about 0.80 to
+0.95) is often only moderately associated with the target, about as strongly as honest
+predictors. ALTAIR flags near-perfect associations automatically. For everything else, the
+Skeptic names the strongest predictors and asks for confirmation that they are available at
+prediction time.
 
 **Confidence is arithmetic, not opinion.** The final number is a weighted combination of
 dataset fit (20%), agent reasoning (10%), adversarial verification (15%), measured
@@ -321,14 +334,15 @@ then apply to them normally.
 ## Tests
 
 ```bash
-make test          # 72 tests
+make test          # 81 tests
 ```
 
 Covering: profiling and target/task detection (including the continuous-target-as-identifier
 trap), metric selection rules, leakage-safe preparation, real training and reproducibility,
 candidate scoring, the Skeptic's structure and blocking behaviour, self-reflection convergence,
 the five-component fusion, upload security, the provider-agnostic LLM layer, database
-migrations (fresh, pre-Alembic and drift), and a full
+migrations (fresh, pre-Alembic and drift), profiling heuristics on a real dataset with
+documented problems (UCI Bank Marketing sample), and a full
 API workflow test that walks all fourteen success criteria end to end.
 
 ---

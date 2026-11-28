@@ -186,17 +186,74 @@ class SkepticAgent(BaseAgent):
                 code="leakage",
             ))
 
+        # 6b. Are the strongest predictors known at prediction time?
+        # Post-outcome features (a call's duration, a refund flag) are often only
+        # moderately associated with the target, so no statistical threshold can
+        # separate them from honest strong predictors. Ask, every time.
+        checks.append("Whether the strongest predictors are available at prediction time")
+        top_relationships = (profile.get("target_relationships") or [])[:3]
+        flagged = {r["feature"] for r in (profile.get("leakage_risks") or [])}
+        unflagged_top = [r for r in top_relationships if r["feature"] not in flagged]
+        if unflagged_top:
+            challenges.append(_challenge(
+                "Are the strongest predictors actually known when a prediction is made?",
+                "A feature recorded during or after the outcome (call length, settlement amount, discharge "
+                "code) can look like an ordinary strong predictor and still inflate every score. Statistics "
+                "cannot tell when a value becomes available; only the data's owner can.",
+                LOW,
+                "Strongest associations with the target: "
+                + ", ".join(f"{r['feature']} ({r['statistic']}={r['value']})" for r in unflagged_top) + ".",
+                "Confirm each of these is available at prediction time; drop any that is not and re-run.",
+                code="prediction_time_availability",
+            ))
+
         # 7. Preprocessing appropriateness
         checks.append("Whether the required preprocessing is appropriate for this data")
-        if missing > 0.15 and spec and not spec.handles_missing_natively:
+        high_missing = profile.get("high_missing_features") or []
+        worst = high_missing[0] if high_missing else None
+        if spec and not spec.handles_missing_natively and (missing > 0.15 or worst):
+            worst_ratio = worst["missing_ratio"] if worst else 0.0
+            evidence = f"{missing:.1%} of all cells are missing"
+            if worst:
+                evidence += (f"; the worst column, '{worst['feature']}', is {worst_ratio:.1%} missing")
             challenges.append(_challenge(
                 "Is median/mode imputation defensible at this level of missingness?",
                 "Imputing a large fraction of cells replaces real variance with a constant, biasing both "
                 "the model and the comparison in favour of models that tolerate that distortion.",
-                HIGH if missing > 0.3 else MEDIUM,
-                f"{missing:.1%} of cells are missing and {spec.name} requires complete data.",
-                "Prefer a model with native missing-value handling, or justify the imputation explicitly.",
+                HIGH if missing > 0.3 or worst_ratio >= 0.6 else MEDIUM,
+                f"{evidence}, and {spec.name} requires complete data.",
+                "Prefer a model with native missing-value handling, drop the column, or justify the "
+                "imputation explicitly.",
                 code="imputation_bias",
+            ))
+        informative = profile.get("informative_missingness") or []
+        if informative:
+            challenges.append(_challenge(
+                "Is the fact that a value is missing carrying signal that imputation would erase?",
+                "When missingness depends on the outcome, filling the gap with a typical value removes a "
+                "real predictor and makes the imputed rows look like the majority.",
+                MEDIUM,
+                "Missingness associated with the target: "
+                + ", ".join(f"{r['feature']} ({r['statistic']}={r['value']}, {r['missing_ratio']:.1%} missing)"
+                            for r in informative[:4]) + ".",
+                "Keep an explicit missing indicator (ALTAIR's pipeline adds one) and report the feature as "
+                "not missing at random.",
+                code="informative_missingness",
+            ))
+        placeholders = [f"{r['feature']} ('{r['tokens'][0]}', {r['ratio']:.1%})"
+                        for r in (profile.get("disguised_missing") or [])[:4]]
+        placeholders += [f"{r['feature']} ({r['code']:g}, {r['ratio']:.1%})"
+                         for r in (profile.get("sentinel_values") or [])[:4]]
+        if placeholders:
+            challenges.append(_challenge(
+                "Are placeholder codes being treated as real values?",
+                "'unknown' strings become a category and codes like 999 become a magnitude, so the reported "
+                "missing ratio is understated and distance- or scale-based models are distorted.",
+                MEDIUM,
+                "Placeholder values detected: " + ", ".join(placeholders) + ".",
+                "Decide per column whether the placeholder is a meaningful category or a gap, and recode "
+                "gaps as missing (with an indicator) before trusting the comparison.",
+                code="placeholder_values",
             ))
         high_card = profile.get("high_cardinality_features") or []
         if high_card and spec and spec.requires_dense_encoding and spec.family in ("linear", "kernel", "instance"):

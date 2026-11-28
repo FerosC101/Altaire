@@ -37,17 +37,31 @@ Turbopack (`--turbo`) works.
 - [x] No test actually trained XGBoost before. Added real classifier/regressor training tests to [backend/tests/test_experiments.py](backend/tests/test_experiments.py), which skip with the load error if it is missing
 - [x] **Done when:** verified. `make test` runs the XGBoost cases (72 passed), and a full demo pipeline run puts `xgboost_classifier` on the leaderboard (rank 4/6, ROC AUC 0.672)
 
-## 4. End-to-end check on a real (non-synthetic) dataset
+## 4. End-to-end check on a real (non-synthetic) dataset ✅
 
-**Why:** the profiling heuristics (leakage, imbalance, imputation bias) have
-only been checked against the controlled synthetic demo. This is the main
-check that the system as it stands is correct.
+Datasets: **UCI Bank Marketing** (41,188 rows; problems documented by its authors) and
+**Titanic** (891 rows; real NaN missingness). Both ran upload → profile → agents → experiments → report
+through the API.
 
-- [ ] Pick 1–2 public datasets with known quirks (e.g. class imbalance, missing values, a leaky ID or target-derived column)
-- [ ] Run the full flow: upload → profile → experiment → report
-- [ ] Write down expected vs. actual findings for each heuristic, and log false positives and false negatives
-- [ ] Fix any heuristic bugs found, then add the dataset (or a small sample of it) as a regression test fixture
-- [ ] **Done when:** the real dataset passes end to end, and its known issues are flagged correctly or the gaps are tracked as issues
+| Known problem | Before | After |
+|---|---|---|
+| Titanic `Cabin` 77% missing (overall ratio only 8.1%) | not flagged | `high_missing_columns` + Skeptic `imputation_bias` (judged on worst column) |
+| Titanic: missing `Cabin` predicts survival (30% vs 67%) | not flagged; signal erased by mode imputation | `informative_missingness`; pipeline keeps a `__missing__` level / missing indicator |
+| Bank `"unknown"` in 5 columns | reported 0% missing | `disguised_missing` + Skeptic `placeholder_values` |
+| Bank `pdays = 999` (96%) | treated as a magnitude | `sentinel_values` |
+| Bank `duration` leak (AUC 0.80 → 0.95) | silent | named first in Skeptic `prediction_time_availability` (cannot be detected statistically, so it is asked) |
+| Imbalance, duplicates, ID columns, target/task detection | correct | unchanged |
+
+- [x] Pick 1–2 public datasets with known quirks
+- [x] Run the full flow: upload → profile → experiment → report
+- [x] Write down expected vs. actual findings for each heuristic (table above)
+- [x] Fix the heuristic bugs found; add a CC BY 4.0 Bank Marketing sample as a regression fixture ([backend/tests/test_real_data.py](backend/tests/test_real_data.py)). 8 of its 9 tests fail on the old code
+- [x] **Done when:** both datasets pass end to end and their known issues are flagged
+
+Follow-ups (not fixed here, worth tracking):
+- `Age`'s missingness on Titanic is mildly informative (Cramér's V ≈ 0.09), just under the 0.10 threshold
+- ALTAIR flags placeholder codes but does not recode them; the user decides whether `"unknown"` is a category or a gap
+- A `duration`-style leak still produces a PASS verdict with a high score; only a human can confirm when a value is known
 
 ## 5. Clear the Starlette `TestClient` deprecation warning
 
