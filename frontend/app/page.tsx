@@ -2,38 +2,64 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { api, AltairApiError } from "@/lib/api";
 import { useApi } from "@/lib/hooks";
 import { BrandStar, Wordmark } from "@/components/Shell";
-import { Label, Pill, StatusDot, Table, Td, Th, buttonClass } from "@/components/ui";
+import { StatusDot, buttonClass } from "@/components/ui";
 
-const PIPELINE = [
-  { step: "Upload", detail: "A CSV enters the system as untrusted input and is stored content-addressed." },
-  { step: "Profile", detail: "Deterministic analysis: types, missingness, cardinality, correlation, outliers, leakage." },
-  { step: "Identify task", detail: "Binary, multiclass or regression — with a confidence and the reason behind it." },
-  { step: "Generate candidates", detail: "Algorithms scored against the profile by explicit rules, not vibes." },
-  { step: "Research", detail: "Strengths, weaknesses, requirements and the right implementation library per candidate." },
-  { step: "Challenge", detail: "An adversarial agent attacks the recommendation and can reject it outright." },
-  { step: "Experiment", detail: "Real training, cross-validation and evaluation on a held-out split." },
-  { step: "Reflect", detail: "Was the recommendation actually supported? If not, revise and go back." },
-];
-
+/* The seven agents, placed as a constellation. x / y are % of the sky box. */
 const AGENTS = [
-  { name: "Dataset Analyst", role: "Characterises the data and surfaces quality risks" },
-  { name: "Task Classifier", role: "Determines the learning task and its confidence" },
-  { name: "Algorithm Selection", role: "Generates and justifies the candidate shortlist" },
-  { name: "Research Agent", role: "Analyses each candidate and picks its library" },
-  { name: "Adversarial / Skeptic", role: "Challenges the recommendation — PASS or REJECT" },
-  { name: "Experiment Agent", role: "Trains, cross-validates and measures every candidate" },
-  { name: "Self-Reflection", role: "Audits the decision against the evidence, and revises it" },
+  { name: "Dataset Analyst", role: "Characterises the data and surfaces quality risks", x: 8, y: 72 },
+  { name: "Task Classifier", role: "Determines the learning task and its confidence", x: 22, y: 50 },
+  { name: "Algorithm Selection", role: "Generates and justifies the candidate shortlist", x: 38, y: 60 },
+  { name: "Research Agent", role: "Analyses each candidate and picks its library", x: 52, y: 30 },
+  { name: "Adversarial / Skeptic", role: "Challenges the recommendation: PASS or REJECT", x: 66, y: 48 },
+  { name: "Experiment Agent", role: "Trains, cross-validates and measures every candidate", x: 80, y: 22 },
+  { name: "Self-Reflection", role: "Audits the decision against the evidence, and revises it", x: 92, y: 40 },
 ];
+const CONSTELLATION = AGENTS.map((a) => `${a.x},${a.y}`).join(" ");
+
+/* One step per agent, in the same order as the constellation above. */
+const PIPELINE = [
+  { name: "Upload & profile", agent: "Dataset Analyst", detail: "Your CSV is stored as untrusted input, never executed, then profiled: types, missingness, cardinality, correlation, outliers and leakage risks, all measured deterministically." },
+  { name: "Identify task", agent: "Task Classifier", detail: "Binary, multiclass or regression, with a confidence and the reason behind it." },
+  { name: "Candidates", agent: "Algorithm Selection", detail: "Algorithms scored against the data profile by explicit rules, with a justification for each." },
+  { name: "Research", agent: "Research Agent", detail: "Strengths, weaknesses, preprocessing needs and the right library for every candidate." },
+  { name: "Challenge", agent: "Skeptic", detail: "An adversarial agent attacks the leading recommendation and can reject it outright." },
+  { name: "Experiment", agent: "Experiment Agent", detail: "Every candidate trained on the same splits and seed, cross-validated, then tested on held-out data." },
+  { name: "Reflect", agent: "Self-Reflection", detail: "Was the recommendation actually supported? If not, ALTAIR revises it and runs again." },
+];
+
+/* Background star dust: a fixed pseudo-random field so server and client agree. */
+const DUST = (() => {
+  let seed = 7;
+  const rand = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+  return Array.from({ length: 28 }, () => ({ left: rand() * 100, top: rand() * 100, delay: rand() * 4 }));
+})();
+
+const TOUR_MS = 2800;
+const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function LandingPage() {
   const router = useRouter();
   const { data: status } = useApi(() => api.getStatus(), []);
   const [demoState, setDemoState] = useState<"idle" | "loading" | "error">("idle");
   const [demoError, setDemoError] = useState<string>("");
+  // One index drives both the constellation and the pipeline: step n is agent n.
+  const [active, setActive] = useState(0);
+  const [touring, setTouring] = useState(true);
+
+  // Self-running tour of the pipeline; off for reduced motion, pausable, and
+  // stopped as soon as someone picks a step.
+  useEffect(() => {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) setTouring(false);
+  }, []);
+  useEffect(() => {
+    if (!touring) return;
+    const id = setInterval(() => setActive((s) => (s + 1) % PIPELINE.length), TOUR_MS);
+    return () => clearInterval(id);
+  }, [touring]);
 
   async function openDemo() {
     setDemoState("loading");
@@ -49,232 +75,195 @@ export default function LandingPage() {
     }
   }
 
+  const pick = (i: number) => { setActive(i); setTouring(false); };
+  const agent = AGENTS[active];
+  const current = PIPELINE[active];
+
   return (
     <div className="min-h-screen bg-surface">
-      <header className="sticky top-0 z-20 border-b-2 border-ink-800 bg-elevated">
-        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-2.5 md:px-10">
+      {/* ================================================ act 1: the sky */}
+      <section className="relative overflow-hidden bg-ink-800 text-[#F7F6F4]">
+        <div aria-hidden className="absolute inset-0">
+          {DUST.map((d, i) => (
+            <span key={i} className="sky-blink absolute h-0.5 w-0.5 rounded-full bg-[#F7F6F4]"
+                  style={{ left: `${d.left}%`, top: `${d.top}%`, animationDelay: `${d.delay}s` }} />
+          ))}
+        </div>
+
+        <header className="relative mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4 border-b border-[#F7F6F4]/20 px-5 py-4 md:px-10">
           <Link href="/" aria-label="ALTAIR home"
-                className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink-800">
-            <Wordmark height={20} />
+                className="font-serif text-[24px] tracking-[0.18em] text-[#F7F6F4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight">
+            ALTAIR<span className="text-highlight">.</span>
           </Link>
-          <div className="flex items-center gap-4">
-            <Link href="/dashboard"
-                  className="px-2 py-3 text-[15px] text-ink-500 hover:text-ink-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink-800">
+          <nav aria-label="Main" className="flex items-center gap-4">
+            <Link href="/dashboard" className="px-2 py-3 text-[15px] text-[#C9CCD4] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-highlight">
               Dashboard
             </Link>
             <Link href="/projects/new" className={`${buttonClass("primary")} text-[15px]`}>Get started</Link>
-            <BrandStar />
-          </div>
-        </div>
-      </header>
+          </nav>
+        </header>
 
-      {/* ---------------------------------------------------------- hero */}
-      <section className="border-b border-ink-800">
-        <div className="mx-auto grid max-w-[1280px] items-start gap-12 px-5 py-16 md:px-10 md:py-24 lg:grid-cols-[minmax(0,1fr)_400px]">
-          <div className="stagger max-w-2xl">
-            <div className="kicker">Self-reflective multi-agent framework</div>
-            <h1 className="mt-4 font-serif text-[40px] font-semibold leading-[1.1] tracking-[-0.01em] text-ink-900 md:text-[56px]">
-              Autonomous intelligence for better machine-learning decisions.
+        <div className="relative mx-auto flex max-w-[1280px] flex-wrap items-center gap-12 px-5 pb-20 pt-16 md:px-10 md:pb-24">
+          <div className="stagger min-w-0 flex-[1_1_420px]">
+            <div className="font-mono text-[13px] uppercase tracking-[0.14em] text-[#C9CCD4]">Seven agents · one decision</div>
+            <h1 className="mt-4 font-serif text-[40px] font-semibold leading-[1.05] tracking-[-0.015em] md:text-[64px]">
+              Navigate model selection by evidence, not by guesswork.
             </h1>
-            <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-ink-600">
-              Upload a dataset. Let autonomous agents analyze it, challenge possible approaches, test
-              models, and determine which algorithm and library best fit your data.
+            <p className="mt-6 max-w-[520px] text-[18px] leading-relaxed text-[#C9CCD4]">
+              ALTAIR’s agents profile your data, argue about candidates, train them, and change their mind
+              when the measurements say so.
             </p>
-
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Link href="/projects/new" className={buttonClass("primary")}>Get started</Link>
-              <button onClick={openDemo} disabled={demoState === "loading"} className={buttonClass("secondary")}>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link href="/projects/new" className={`${buttonClass("primary")} min-h-12 px-6 text-[16px]`}>Get started</Link>
+              <button onClick={openDemo} disabled={demoState === "loading"}
+                      className="press inline-flex min-h-12 items-center rounded-sm border border-[#F7F6F4] px-6 text-[16px] font-medium text-[#F7F6F4] hover:bg-white/10 disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight">
                 {demoState === "loading" ? "Preparing demo…" : "View example project"}
               </button>
+              <a href="#how" className="px-2 py-3 text-[15px] text-[#C9CCD4] underline underline-offset-4 hover:text-white">
+                See how it works ↓
+              </a>
             </div>
             {demoState === "error" && (
-              <p role="alert" className="mt-3 max-w-lg text-[13px] text-accent-ink">{demoError}</p>
-            )}
-            <p className="mt-4 max-w-lg text-[13px] leading-relaxed text-ink-500">
-              The example runs the real pipeline on a synthetic dataset — real profiling, real agents,
-              real model training. Nothing on it is mocked.
-            </p>
-          </div>
-
-          {/* Live capability panel: what this deployment can actually do, read
-              from the API rather than asserted in marketing copy. */}
-          <aside aria-label="This deployment" className="page-enter hidden rounded-sm border border-line bg-elevated p-5 lg:block">
-            <div className="flex items-center justify-between">
-              <Label className="font-bold text-ink-900">This deployment</Label>
-              <span className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-600">
-                <StatusDot tone={status ? "positive" : "critical"} />
-                {status ? "online" : "offline"}
-              </span>
-            </div>
-
-            <dl className="mt-4 space-y-2 border-t border-line-soft pt-4">
-              {[
-                ["Reasoning", status?.llm.configured ? `${status.llm.provider} · ${status.llm.model}` : "Deterministic"],
-                ["Database", status?.database.engine ?? "—"],
-                ["Tracking", status?.tracking.backend ?? "—"],
-              ].map(([label, value]) => (
-                <div key={label} className="flex items-baseline justify-between gap-3">
-                  <dt className="font-mono text-[12px] text-ink-600">{label}</dt>
-                  <dd className="text-[13px] text-ink-900">{value}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <div className="mt-4 border-t border-line-soft pt-4">
-              <Label>ML libraries</Label>
-              <div className="mt-2.5 space-y-2">
-                {status?.libraries.map((library) => (
-                  <div key={library.key} className="flex items-center justify-between gap-3">
-                    <span className="text-[13px] text-ink-800">{library.name}</span>
-                    <Pill tone={library.available ? "positive" : "caution"}>
-                      {library.available ? "ready" : "unavailable"}
-                    </Pill>
-                  </div>
-                ))}
-                {!status && <div className="text-xs text-ink-500">Checking…</div>}
-              </div>
-            </div>
-
-            <p className="mt-4 border-t border-line-soft pt-3 text-xs leading-relaxed text-ink-500">
-              A library that cannot be imported is reported as unavailable — its algorithms are skipped,
-              never scored from assumption.
-            </p>
-          </aside>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------- principle */}
-      <section className="border-b border-ink-800">
-        <div className="mx-auto max-w-[1280px] px-5 py-16 md:px-10">
-          <div className="grid gap-10 md:grid-cols-[minmax(0,380px)_1fr]">
-            <div>
-              <div className="kicker">§ 1 · Principle</div>
-              <h2 className="mt-2 font-serif text-[28px] font-semibold text-ink-900">
-                Not a prompt. A method.
-              </h2>
-              <p className="mt-3 font-serif text-[17px] leading-relaxed text-ink-800">
-                Asking a language model &ldquo;which algorithm should I use?&rdquo; produces an opinion.
-                ALTAIR produces evidence. Deterministic software measures the data and trains the models;
-                the language model only interprets and articulates what was measured — and never sets a
-                number or the final decision.
-              </p>
-              <p className="mt-3 font-serif text-[17px] leading-relaxed text-ink-800">
-                With no LLM configured at all, ALTAIR still runs end to end on its rule-based engines,
-                and says so on every agent output.
-              </p>
-            </div>
-
-            <div className="grid items-start gap-4 sm:grid-cols-2">
-              <div className="rounded-sm border border-line bg-elevated p-5">
-                <Pill tone="critical">Not this</Pill>
-                <pre className="mt-4 whitespace-pre-wrap font-mono text-[12px] leading-6 text-ink-600">{`Dataset
-   ↓
-  LLM
-   ↓
-Random Forest`}</pre>
-                <p className="mt-4 text-[13px] leading-relaxed text-ink-600">
-                  An unfalsifiable answer with no measurement behind it.
-                </p>
-              </div>
-              <div className="rounded-sm border border-line border-t-4 border-t-highlight bg-elevated p-5">
-                <Pill tone="positive">This</Pill>
-                <pre className="mt-4 whitespace-pre-wrap font-mono text-[12px] leading-6 text-ink-800">{`Dataset
-   ↓
-Dataset Profile
-   ↓
-Multi-Agent Analysis
-   ↓
-Candidate Algorithms
-   ↓
-Adversarial Verification
-   ↓
-Empirical Experimentation
-   ↓
-Self-Reflection
-   ↓
-Revision if necessary
-   ↓
-Final Recommendation`}</pre>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* -------------------------------------------------------- pipeline */}
-      <section className="border-b border-ink-800">
-        <div className="mx-auto max-w-[1280px] px-5 py-16 md:px-10">
-          <div className="kicker">§ 2 · Pipeline</div>
-          <h2 className="mt-2 font-serif text-[28px] font-semibold text-ink-900">The workflow</h2>
-          <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink-600">
-            Every stage is visible while it happens. You always know what ALTAIR is doing, why, what it
-            found, and whether it changed its mind.
-          </p>
-          <ol className="stagger reveal mt-8 grid gap-x-12 border-t border-ink-800 sm:grid-cols-2">
-            {PIPELINE.map(({ step, detail }, index) => (
-              <li key={step} className="grid grid-cols-[40px_1fr] gap-x-3 border-b border-ink-800 py-4">
-                <span className="font-mono text-[14px] font-bold text-ink-900">{String(index + 1).padStart(2, "0")}</span>
-                <div>
-                  <div className="text-[15px] font-semibold text-ink-900">{step}</div>
-                  <p className="mt-1 text-[14px] leading-relaxed text-ink-600">{detail}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* ---------------------------------------------------------- agents */}
-      <section className="border-b border-ink-800">
-        <div className="mx-auto max-w-[1280px] px-5 py-16 md:px-10">
-          <div className="kicker">§ 3 · Agents</div>
-          <h2 className="mt-2 font-serif text-[28px] font-semibold text-ink-900">Seven specialists</h2>
-          <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink-600">
-            Each agent has one job and shows its work: decision rationale, the evidence it used, and the
-            findings it produced.
-          </p>
-          <div className="mt-8 max-w-3xl">
-            <Table>
-              <thead><tr><Th>#</Th><Th>Agent</Th><Th>Role</Th></tr></thead>
-              <tbody>
-                {AGENTS.map(({ name, role }, index) => (
-                  <tr key={name}>
-                    <Td mono className="w-10 text-ink-600">{String(index + 1).padStart(2, "0")}</Td>
-                    <Td className="whitespace-nowrap font-semibold text-ink-900">{name}</Td>
-                    <Td className="text-[14px] text-ink-700">{role}</Td>
-                  </tr>
-                ))}
-              </tbody>
-            </Table>
-            <p className="mt-3 text-[13px] leading-relaxed text-ink-600">
-              <span className="font-semibold text-ink-900">Extensible.</span> Agents and MCP-compatible tools
-              are registered modules — add one without touching the orchestrator.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* --------------------------------------------------------- footer */}
-      <footer className="mx-auto max-w-[1280px] px-5 py-10 md:px-10">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <Wordmark height={18} />
-            <p className="mt-2 max-w-xl text-xs leading-relaxed text-ink-500">
-              Autonomous Learning, Testing, and Adaptive Intelligence with Reflection — a self-reflective
-              multi-agent framework for autonomous ML algorithm selection and adversarial model validation.
-            </p>
-          </div>
-          <div className="text-right font-mono text-[11px] text-ink-600">
-            <div className="flex items-center justify-end gap-1.5 uppercase tracking-[0.08em]">
-              <StatusDot tone={status ? "positive" : "critical"} />
-              {status ? "API connected" : "API unreachable"}
-            </div>
-            {status && (
-              <p className="mt-1">
-                {status.libraries.filter((l) => l.available).map((l) => l.name).join(" · ")}
-              </p>
+              <p role="alert" className="mt-3 max-w-lg bg-[#F7F6F4] px-2 py-1 text-[13px] text-accent-ink">{demoError}</p>
             )}
           </div>
+
+          {/* Constellation: each agent is a star you can select. */}
+          <div className="min-w-0 flex-[1_1_520px]">
+            <div className="relative w-full" style={{ aspectRatio: "6 / 4.4" }}>
+              <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none"
+                   className="absolute inset-0 h-full w-full overflow-visible">
+                <polyline className="sky-draw" points={CONSTELLATION} fill="none"
+                          stroke="#A9ADB8" strokeWidth={1} vectorEffect="non-scaling-stroke" />
+              </svg>
+              {AGENTS.map((a, i) => {
+                const on = i === active;
+                const size = i === AGENTS.length - 1 ? 16 : 11;
+                return (
+                  <button key={a.name} onClick={() => pick(i)} aria-pressed={on}
+                          aria-label={`Agent ${i + 1}: ${a.name}`}
+                          className="absolute h-11 w-11 -translate-x-1/2 -translate-y-1/2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight"
+                          style={{ left: `${a.x}%`, top: `${a.y}%` }}>
+                    {on && <span className="sky-ring absolute left-1/2 top-1/2 h-[22px] w-[22px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-highlight" />}
+                    <span className="absolute left-1/2 top-1/2 transition-colors duration-300"
+                          style={{ width: size, height: size, transform: "translate(-50%,-50%) rotate(45deg)",
+                                   background: on ? "#E7BB14" : "#F7F6F4" }} />
+                    <span className={`absolute left-1/2 top-full -translate-x-1/2 font-mono text-[11px] ${on ? "text-[#F7F6F4]" : "text-[#A9ADB8]"}`}>
+                      {pad(i + 1)}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            <div className="mt-5 min-h-[80px] border-t border-[#F7F6F4]/25 pt-3.5">
+              <div className="font-mono text-[12px] uppercase tracking-[0.1em] text-[#C9CCD4]">Agent {pad(active + 1)} of 07</div>
+              <div key={active} className="page-enter">
+                <div className="mt-1 font-serif text-[24px] font-semibold">{agent.name}</div>
+                <div className="mt-0.5 text-[15px] text-[#C9CCD4]">{agent.role}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================ act 2: the pipeline */}
+      <section id="how" className="mx-auto max-w-[1280px] scroll-mt-6 px-5 pt-24 md:px-10">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+          <div className="max-w-[640px]">
+            <div className="kicker">How it works</div>
+            <h2 className="mt-2.5 font-serif text-[32px] font-semibold leading-[1.1] text-ink-900 md:text-[40px]">
+              Seven agents, seven steps, from raw CSV to a recommendation you can defend.
+            </h2>
+          </div>
+          <button onClick={() => setTouring((t) => !t)} className={buttonClass("secondary")}>
+            {touring ? "Pause tour" : "Play tour"}
+          </button>
+        </div>
+
+        <figure className="mt-7">
+          <div className="rounded-sm border border-line bg-elevated px-4 pb-7 pt-4 md:px-8">
+            <div className="scroll-thin overflow-x-auto">
+              <div className="min-w-[640px] pt-6">
+                {/* progress rail */}
+                <div className="relative mx-[7.14%] h-0.5 bg-line-soft">
+                  <div className="absolute left-0 top-0 h-0.5 bg-accent transition-[width] duration-700 ease-[cubic-bezier(.6,0,.3,1)]"
+                       style={{ width: `${(active / (PIPELINE.length - 1)) * 100}%` }} />
+                </div>
+                <div role="group" aria-label="Pipeline steps" className="-mt-[10px] grid grid-cols-7 gap-1.5">
+                  {PIPELINE.map((s, i) => {
+                    const on = i === active;
+                    const done = i < active;
+                    const reflect = i === PIPELINE.length - 1;
+                    return (
+                      <button key={s.name} aria-pressed={on}
+                              onClick={() => pick(i)}
+                              className={`flex min-h-11 flex-col items-center gap-2 border-b-2 px-1 pb-3 transition-colors duration-300 hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink-800 ${
+                                on ? "border-accent text-ink-900" : "border-transparent text-ink-500"}`}>
+                        <span className="relative block h-[18px] w-[18px]">
+                          {reflect ? (
+                            <>
+                              {/* Reflect echoes the Self-Reflection star: a glowing yellow diamond. */}
+                              <span className="sky-ring absolute left-1/2 top-1/2 h-[22px] w-[22px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-highlight" />
+                              <span className="absolute left-1/2 top-1/2 h-3.5 w-3.5 bg-highlight transition-transform duration-300"
+                                    style={{ transform: `translate(-50%,-50%) rotate(45deg) scale(${on ? 1.25 : 1})` }} />
+                            </>
+                          ) : (
+                            <span className={`absolute inset-0 border-2 transition-all duration-300 ${
+                              on ? "scale-125 border-accent bg-accent" : done ? "border-ink-800 bg-ink-800" : "border-ink-800 bg-elevated"}`} />
+                          )}
+                        </span>
+                        <span className="font-mono text-[12px] font-bold">{pad(i + 1)}</span>
+                        <span className="text-center text-[14px] font-semibold">{s.name}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            <div key={active} className="page-enter mt-6 grid gap-x-8 gap-y-2 border-t border-line-soft pt-5 md:grid-cols-[200px_1fr] md:items-baseline">
+              <div>
+                <div className="kicker text-[12px]">Step {pad(active + 1)} · {current.agent}</div>
+                <div className="mt-1 font-serif text-[26px] font-semibold text-ink-900">{current.name}</div>
+              </div>
+              <p className="font-serif text-[19px] leading-relaxed text-ink-700">{current.detail}</p>
+            </div>
+          </div>
+          <figcaption className="mt-2.5 text-[14px] text-ink-700">
+            <span className="font-mono font-bold text-ink-900">Fig. 1.</span> The ALTAIR pipeline: one step per agent. If self-reflection
+            finds the recommendation unsupported, the run goes back to the agents and tries again.
+          </figcaption>
+        </figure>
+      </section>
+
+      {/* ================================================== act 3: the ask */}
+      <section className="mx-auto max-w-[1280px] px-5 pt-24 md:px-10">
+        <div className="reveal flex flex-wrap items-center justify-between gap-6 rounded-sm border border-line border-t-4 border-t-highlight bg-elevated px-6 py-8 md:px-10">
+          <div className="flex items-center gap-5">
+            <BrandStar size={48} />
+            <p className="font-serif text-[24px] font-semibold text-ink-900 md:text-[28px]">
+              Bring a CSV. Leave with a defensible model choice.
+            </p>
+          </div>
+          <Link href="/projects/new" className={`${buttonClass("primary")} min-h-12 px-6 text-[16px]`}>Start a project</Link>
+        </div>
+      </section>
+
+      <footer className="mx-auto mt-20 flex max-w-[1280px] flex-wrap items-center justify-between gap-4 border-t border-ink-800 px-5 pb-12 pt-7 md:px-10">
+        <div>
+          <Wordmark height={18} />
+          <p className="mt-2 font-mono text-[12px] text-ink-600">
+            Autonomous Learning, Testing, and Adaptive Intelligence with Reflection
+          </p>
+        </div>
+        <div className="text-right font-mono text-[11px] text-ink-600">
+          <div className="flex items-center justify-end gap-1.5 uppercase tracking-[0.08em]">
+            <StatusDot tone={status ? "positive" : "critical"} />
+            {status ? "API connected" : "API unreachable"}
+          </div>
+          {status && (
+            <p className="mt-1">{status.libraries.filter((l) => l.available).map((l) => l.name).join(" · ")}</p>
+          )}
         </div>
       </footer>
     </div>
