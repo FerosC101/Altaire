@@ -18,9 +18,9 @@ export default function ExperimentDetailPage() {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <Link href={`/projects/${data.project_id}/experiments`}
-            className="text-xs font-medium text-accent hover:underline">
+            className="font-mono text-[12px] uppercase tracking-[0.08em] text-ink-600 hover:text-ink-900 hover:underline">
         ← Back to project experiments
       </Link>
       <ExperimentView experiment={data} />

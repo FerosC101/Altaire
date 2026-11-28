@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useRef, useState } from "react";
 import { api, AltairApiError } from "@/lib/api";
 import { useApi } from "@/lib/hooks";
-import { Button, Card, ErrorState, Label, SectionHeader } from "@/components/ui";
+import { Button, Card, ErrorState, Label, PageTitle, buttonClass, inputClass } from "@/components/ui";
 import { bytes } from "@/lib/format";
 
 type Stage = "form" | "creating" | "uploading";
@@ -94,37 +94,35 @@ export default function NewProjectPage() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
-      <div>
-        <h1 className="text-xl font-semibold tracking-tight text-ink-900">Create a project</h1>
-        <p className="mt-1 text-[13px] leading-relaxed text-ink-500">
-          Upload a CSV and ALTAIR profiles it immediately, then runs the full multi-agent analysis.
-        </p>
-      </div>
+      <PageTitle title="Create a project"
+                 description="Upload a CSV and ALTAIR profiles it immediately, then runs the full multi-agent analysis." />
 
       {error && <ErrorState title="Cannot continue" message={error.message} remedy={error.remedy} />}
 
       <form onSubmit={submit} className="space-y-6">
         <Card>
-          <SectionHeader title="Project" description="A name you will recognise in the dashboard." />
+          <StepHeader n={1} title="Project" description="A name you will recognise in the dashboard." />
           <div className="space-y-4">
             <div>
-              <Label>Project name</Label>
-              <input value={name} onChange={(e) => setName(e.target.value)} required maxLength={200}
+              <label htmlFor="project-name"><Label>Project name</Label></label>
+              <input id="project-name" value={name} onChange={(e) => setName(e.target.value)} required maxLength={200}
                      placeholder="House Price Prediction"
-                     className="mt-1.5 w-full rounded border border-line bg-surface px-3 py-2 text-[13px] text-ink-900 outline-none transition-colors placeholder:text-ink-400 focus:border-accent" />
+                     className={`${inputClass} mt-1.5`} />
             </div>
             <div>
-              <Label>Description <span className="normal-case tracking-normal text-ink-400">(optional)</span></Label>
-              <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} maxLength={4000}
+              <label htmlFor="project-description">
+                <Label>Description <span className="normal-case tracking-normal">(optional)</span></Label>
+              </label>
+              <textarea id="project-description" value={description} onChange={(e) => setDescription(e.target.value)} rows={2} maxLength={4000}
                         placeholder="What question is this dataset meant to answer?"
-                        className="mt-1.5 w-full resize-y rounded border border-line bg-surface px-3 py-2 text-[13px] text-ink-900 outline-none transition-colors placeholder:text-ink-400 focus:border-accent" />
+                        className={`${inputClass} mt-1.5 resize-y`} />
             </div>
           </div>
         </Card>
 
         <Card>
-          <SectionHeader title="Dataset"
-                         description={`CSV or TSV, up to ${maxMb} MB. Uploads are treated as untrusted input: validated, stored content-addressed, and never executed.`} />
+          <StepHeader n={2} title="Dataset"
+                      description={`CSV or TSV, up to ${maxMb} MB. Uploads are treated as untrusted input: validated, stored content-addressed, and never executed.`} />
 
           <div
             onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
@@ -132,40 +130,44 @@ export default function NewProjectPage() {
             onDrop={(e) => { e.preventDefault(); setDragging(false); pick(e.dataTransfer.files?.[0] ?? null); }}
             onClick={() => inputRef.current?.click()}
             role="button" tabIndex={0}
-            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") inputRef.current?.click(); }}
-            className={`flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed px-6 py-10 text-center transition-colors ${
-              dragging ? "border-accent bg-accent-soft" : "border-line hover:border-ink-300 hover:bg-ink-50"
+            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
+            aria-label="Choose a CSV or TSV file to upload"
+            className={`flex cursor-pointer flex-col items-center justify-center rounded-sm border-2 border-dashed px-6 py-10 text-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-800 ${
+              dragging ? "border-ink-800 bg-ink-50" : "border-line bg-surface hover:border-ink-800"
             }`}
           >
             <input ref={inputRef} type="file" accept=".csv,.tsv,text/csv" className="hidden"
                    onChange={(e) => pick(e.target.files?.[0] ?? null)} />
             {file ? (
               <>
-                <p className="text-[13.5px] font-medium text-ink-900">{file.name}</p>
+                <p className="font-mono text-[14px] font-bold text-ink-900">{file.name}</p>
                 <p className="mt-1 text-xs tabular text-ink-500">{bytes(file.size)}</p>
-                <p className="mt-3 text-xs text-accent">Click to choose a different file</p>
+                <span className={`${buttonClass("secondary", "sm")} mt-4`}>Choose a different file</span>
               </>
             ) : (
               <>
-                <p className="text-[13.5px] font-medium text-ink-700">Drag and drop a CSV here</p>
-                <p className="mt-1 text-xs text-ink-500">or click to select a file</p>
+                <p className="font-serif text-[18px] font-semibold text-ink-900">Drag and drop a CSV here</p>
+                <p className="mt-1 text-[13px] text-ink-500">or</p>
+                <span className={`${buttonClass("secondary", "sm")} mt-2`}>Select a file</span>
               </>
             )}
           </div>
 
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <div>
-              <Label>Dataset name</Label>
-              <input value={datasetName} onChange={(e) => setDatasetName(e.target.value)} maxLength={200}
+              <label htmlFor="dataset-name"><Label>Dataset name</Label></label>
+              <input id="dataset-name" value={datasetName} onChange={(e) => setDatasetName(e.target.value)} maxLength={200}
                      placeholder="Taken from the filename"
-                     className="mt-1.5 w-full rounded border border-line bg-surface px-3 py-2 text-[13px] text-ink-900 outline-none placeholder:text-ink-400 focus:border-accent" />
+                     className={`${inputClass} mt-1.5`} />
             </div>
             <div>
-              <Label>Target column <span className="normal-case tracking-normal text-ink-400">(optional)</span></Label>
-              <input value={target} onChange={(e) => setTarget(e.target.value)} maxLength={300}
+              <label htmlFor="target-column">
+                <Label>Target column <span className="normal-case tracking-normal">(optional)</span></Label>
+              </label>
+              <input id="target-column" value={target} onChange={(e) => setTarget(e.target.value)} maxLength={300}
                      placeholder="Detected automatically"
-                     className="mt-1.5 w-full rounded border border-line bg-surface px-3 py-2 text-[13px] text-ink-900 outline-none placeholder:text-ink-400 focus:border-accent" />
-              <p className="mt-1.5 text-[11px] leading-relaxed text-ink-400">
+                     className={`${inputClass} mt-1.5 font-mono`} />
+              <p className="mt-1.5 text-xs leading-relaxed text-ink-500">
                 Leave blank and ALTAIR will identify the target itself, reporting a confidence and the
                 reasons — you can override it afterwards.
               </p>
@@ -174,7 +176,7 @@ export default function NewProjectPage() {
         </Card>
 
         <div className="flex items-center justify-between gap-4">
-          <p className="text-xs text-ink-400">
+          <p className="text-[13px] text-ink-600">
             {file ? "Profiling and the agent pipeline start as soon as the upload completes."
                   : "You can create the project now and upload a dataset next."}
           </p>
@@ -183,6 +185,20 @@ export default function NewProjectPage() {
           </Button>
         </div>
       </form>
+    </div>
+  );
+}
+
+function StepHeader({ n, title, description }: { n: number; title: string; description: string }) {
+  return (
+    <div className="mb-4 flex items-start gap-3 border-b border-line-soft pb-3">
+      <span className="flex h-[26px] w-[26px] shrink-0 items-center justify-center bg-ink-800 font-mono text-[13px] font-bold text-white">
+        {n}
+      </span>
+      <div className="min-w-0">
+        <h2 className="text-[16px] font-semibold text-ink-900">{title}</h2>
+        <p className="mt-0.5 text-[13px] leading-relaxed text-ink-500">{description}</p>
+      </div>
     </div>
   );
 }

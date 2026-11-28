@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useState } from "react";
 import { api } from "@/lib/api";
 import { useApi } from "@/lib/hooks";
-import { Button, Card, EmptyState, ErrorState, LoadingBlock, Pill, StatusDot, statusTone } from "@/components/ui";
+import {
+  Button, Card, EmptyState, ErrorState, LoadingBlock, PageTitle, Pill, Table, Td, Th, buttonClass, statusTone,
+} from "@/components/ui";
 import { count, percent, relativeTime, taskLabel, titleCase } from "@/lib/format";
 
 export default function ProjectsPage() {
@@ -23,89 +25,72 @@ export default function ProjectsPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-end justify-between gap-4">
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight text-ink-900">Projects</h1>
-          <p className="mt-1 text-[13px] text-ink-500">Each project pairs one dataset with its full decision history.</p>
-        </div>
-        <Link href="/projects/new"><Button>Create New Project</Button></Link>
-      </div>
+    <div className="space-y-8">
+      <PageTitle
+        title="Projects"
+        description="Each project pairs one dataset with its full decision history."
+        action={<Link href="/projects/new" className={buttonClass("primary")}>New project</Link>}
+      />
 
       {loading && <Card><LoadingBlock lines={5} /></Card>}
       {error && <ErrorState message={error.message} remedy={error.remedy} onRetry={refresh} />}
       {data?.projects.length === 0 && (
         <EmptyState title="No projects yet"
                     description="A project holds a dataset, the agents' reasoning, the experiments and the final recommendation."
-                    action={<Link href="/projects/new"><Button size="sm">Create New Project</Button></Link>} />
+                    action={<Link href="/projects/new" className={buttonClass("primary", "sm")}>Create New Project</Link>} />
       )}
 
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {data?.projects.map((project) => (
-          <Card key={project.id} className="flex flex-col">
-            <div className="flex items-start justify-between gap-3">
-              <Link href={`/projects/${project.id}`} className="min-w-0 flex-1">
-                <div className="flex items-center gap-2">
-                  <StatusDot tone={statusTone(project.status)}
-                             pulse={["analyzing", "experimenting", "reflecting", "profiling"].includes(project.status)} />
-                  <h2 className="truncate text-[14px] font-semibold text-ink-900 hover:text-accent">{project.name}</h2>
-                </div>
-              </Link>
-              {project.is_demo && <Pill>Demo</Pill>}
-            </div>
-
-            <p className="mt-2 line-clamp-2 min-h-[2.4em] text-xs leading-relaxed text-ink-500">
-              {project.status_detail || project.description || "No dataset uploaded yet."}
-            </p>
-
-            <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-line pt-3 text-xs">
-              <div>
-                <dt className="text-2xs uppercase tracking-[0.07em] text-ink-400">Task</dt>
-                <dd className="mt-0.5 font-medium text-ink-800">{taskLabel(project.detected_task)}</dd>
-              </div>
-              <div>
-                <dt className="text-2xs uppercase tracking-[0.07em] text-ink-400">Dataset</dt>
-                <dd className="mt-0.5 truncate font-medium text-ink-800">
+      {data && data.projects.length > 0 && (
+        <Table>
+          <thead>
+            <tr>
+              <Th>Name</Th><Th>Dataset</Th><Th>Task</Th><Th>Recommendation</Th>
+              <Th align="right">Iter.</Th><Th align="right">Exp.</Th><Th>Status</Th><Th align="right">Updated</Th><Th />
+            </tr>
+          </thead>
+          <tbody>
+            {data.projects.map((project) => (
+              <tr key={project.id}>
+                <Td className="max-w-[320px]">
+                  <Link href={`/projects/${project.id}`}
+                        className="font-serif text-[16px] font-semibold text-ink-900 hover:text-accent-ink hover:underline">
+                    {project.name}
+                  </Link>
+                  {project.is_demo && <Pill className="ml-2">Demo</Pill>}
+                  <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-ink-600">
+                    {project.status_detail || project.description || "No dataset uploaded yet."}
+                  </p>
+                </Td>
+                <Td mono className="whitespace-nowrap text-xs">
                   {project.dataset ? `${count(project.dataset.n_rows)} rows` : "—"}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-2xs uppercase tracking-[0.07em] text-ink-400">Iterations</dt>
-                <dd className="mt-0.5 tabular font-medium text-ink-800">{project.current_iteration}</dd>
-              </div>
-              <div>
-                <dt className="text-2xs uppercase tracking-[0.07em] text-ink-400">Experiments</dt>
-                <dd className="mt-0.5 tabular font-medium text-ink-800">{project.experiment_count}</dd>
-              </div>
-            </dl>
-
-            <div className="mt-4 flex items-end justify-between gap-3 border-t border-line pt-3">
-              <div className="min-w-0">
-                {project.recommendation ? (
-                  <>
-                    <div className="text-2xs uppercase tracking-[0.07em] text-ink-400">
-                      {project.recommendation.stage === "final" ? "Final recommendation" : "Provisional"}
-                    </div>
-                    <div className="mt-0.5 truncate text-[13px] font-semibold text-ink-900">
-                      {project.recommendation.algorithm_name}
-                      <span className="ml-1.5 tabular text-xs font-normal text-ink-500">
-                        {percent(project.recommendation.confidence, 0)}
-                      </span>
-                    </div>
-                  </>
-                ) : (
-                  <Pill tone={statusTone(project.status)}>{titleCase(project.status)}</Pill>
-                )}
-                <div className="mt-1 text-2xs text-ink-400">{relativeTime(project.updated_at)}</div>
-              </div>
-              <Button variant="danger" size="sm" disabled={busy === project.id}
-                      onClick={() => remove(project.id, project.name)}>
-                {busy === project.id ? "…" : "Delete"}
-              </Button>
-            </div>
-          </Card>
-        ))}
-      </div>
+                </Td>
+                <Td className="whitespace-nowrap">{taskLabel(project.detected_task)}</Td>
+                <Td>
+                  {project.recommendation ? (
+                    <>
+                      <div className="font-semibold text-ink-900">{project.recommendation.algorithm_name}</div>
+                      <div className="font-mono text-[11px] text-ink-600">
+                        {project.recommendation.stage === "final" ? "final" : "provisional"} · {percent(project.recommendation.confidence, 0)}
+                      </div>
+                    </>
+                  ) : <span className="text-ink-500">—</span>}
+                </Td>
+                <Td align="right" mono>{project.current_iteration}</Td>
+                <Td align="right" mono>{project.experiment_count}</Td>
+                <Td><Pill tone={statusTone(project.status)}>{titleCase(project.status)}</Pill></Td>
+                <Td align="right" mono className="whitespace-nowrap text-xs text-ink-600">{relativeTime(project.updated_at)}</Td>
+                <Td align="right">
+                  <Button variant="danger" size="sm" disabled={busy === project.id}
+                          aria-label={`Delete ${project.name}`}
+                          onClick={() => remove(project.id, project.name)}>
+                    {busy === project.id ? "…" : "Delete"}
+                  </Button>
+                </Td>
+              </tr>
+            ))}
+          </tbody>
+        </Table>
+      )}
     </div>
   );
 }
