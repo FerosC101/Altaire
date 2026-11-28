@@ -1,5 +1,5 @@
 # ALTAIR - common development tasks.
-.PHONY: help install backend frontend dev test lint clean docker
+.PHONY: help install backend frontend dev test lint clean docker migrate migration
 
 PY := backend/.venv/bin/python
 PIP := backend/.venv/bin/pip
@@ -10,6 +10,8 @@ help:
 	@echo "  make backend    Run the FastAPI API on :8000"
 	@echo "  make frontend   Run the Next.js app on :3000"
 	@echo "  make test       Run the backend test suite"
+	@echo "  make migrate    Apply database migrations (the API also does this on start)"
+	@echo "  make migration m=\"msg\"  Autogenerate a migration from model changes"
 	@echo "  make typecheck  Type-check the frontend"
 	@echo "  make docker     Bring up Postgres + backend + frontend"
 	@echo "  make clean      Remove build artefacts and local data"
@@ -26,6 +28,13 @@ backend:
 
 frontend:
 	cd frontend && npm run dev
+
+migrate:
+	cd backend && ../$(PY) -m alembic upgrade head
+
+migration:
+	@test -n "$(m)" || (echo 'usage: make migration m="describe the change"' && exit 1)
+	cd backend && ../$(PY) -m alembic revision --autogenerate -m "$(m)"
 
 test:
 	cd backend && ../$(PY) -m pytest -q

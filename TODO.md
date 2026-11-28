@@ -19,19 +19,15 @@ Turbopack (`--turbo`) works.
 - [x] Add a note to the README about the `!` limitation for anyone who needs webpack
 - [x] **Done when:** a fresh `make frontend` serves every page (dashboard, projects, datasets, experiments, reports) with no manual steps. Verified: all static routes return 200
 
-## 2. Add database migrations (Alembic)
+## 2. Add database migrations (Alembic) ✅
 
-**Why now:** the schema is created only by `Base.metadata.create_all` in
-[backend/app/db.py:81](backend/app/db.py#L81). That cannot change existing
-tables. Any schema change, including the future auth work on `users`, would
-need a fresh database. This has to be in place before the schema changes again.
-
-- [ ] Add `alembic` to [backend/requirements-dev.txt](backend/requirements-dev.txt) and initialise it in `backend/`
-- [ ] Point `env.py` at the app's `Base.metadata` and the configured DB URL (SQLite locally, Postgres in docker-compose)
-- [ ] Generate a baseline revision that matches the current schema exactly
-- [ ] Replace `create_all` at startup with `alembic upgrade head`. Keep `create_all` for tests only, or run migrations in tests too
-- [ ] Add a `make migrate` target. Update `make docker` / the backend entrypoint so it runs migrations
-- [ ] **Done when:** a fresh DB built with `alembic upgrade head` matches the old `create_all` schema, and `make test` passes
+- [x] Add `alembic` to [backend/requirements.txt](backend/requirements.txt) (runtime, not dev: the API runs migrations at startup) and initialise it in `backend/`
+- [x] Point `env.py` at the app's `Base.metadata` and engine (follows the Postgres → SQLite fallback)
+- [x] Generate a baseline revision `0001` that matches the current schema. Verified: `alembic check` is clean and the SQLite DDL matches `create_all`'s, apart from constraint order
+- [x] Replace `create_all` at startup with `alembic upgrade head`. Pre-Alembic databases are stamped at `0001`; partial schemas are refused with a clear error
+- [x] Add `make migrate` and `make migration m="..."`. Copy `alembic.ini` and `migrations/` into the backend Docker image
+- [x] Tests in [backend/tests/test_migrations.py](backend/tests/test_migrations.py): fresh DB, legacy adoption, partial-schema refusal, model drift
+- [ ] Verify on PostgreSQL (`docker compose up`, including an existing pre-Alembic volume). Not done yet: Docker daemon was not running
 
 ## 3. Restore XGBoost on this host (libomp)
 

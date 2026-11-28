@@ -8,6 +8,7 @@ pydantic-settings>=2.3
 # --- Persistence ---
 SQLAlchemy>=2.0.30
 psycopg[binary]>=3.1        # PostgreSQL driver (primary target)
+alembic>=1.13               # schema migrations (run at startup)
 
 # --- Data science core ---
 pandas>=2.2

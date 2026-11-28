@@ -14,6 +14,8 @@ RUN pip install --no-cache-dir -r requirements.txt \
     && pip install --no-cache-dir xgboost
 
 COPY app ./app
+COPY alembic.ini ./
+COPY migrations ./migrations
 
 ENV PYTHONUNBUFFERED=1 \
     ALTAIR_STORAGE_DIR=/data/datasets
