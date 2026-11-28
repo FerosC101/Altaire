@@ -117,7 +117,6 @@ body {
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes unfold { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @keyframes underline-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes twinkle { 0%, 100% { transform: rotate(0) scale(1); } 50% { transform: rotate(12deg) scale(1.1); } }
 
 /* Page and tab content arrives. */
 .page-enter { animation: rise .45s cubic-bezier(.2,.7,.2,1) both; }
@@ -148,9 +147,6 @@ details[open] > summary + * { animation: unfold .28s ease-out; }
   background: var(--ink-800); transform-origin: left; animation: underline-in .35s cubic-bezier(.2,.7,.2,1) both;
 }
 
-/* Brand star: a small twinkle on hover of the header's action group. */
-.star-hover:hover .star { animation: twinkle .9s ease-in-out; }
-
 /* Tactile press on buttons and button-links. */
 .press { transition: transform .08s ease, background-color .15s ease, color .15s ease; }
 .press:active { transform: translateY(1px); }
@@ -158,44 +154,6 @@ details[open] > summary + * { animation: unfold .28s ease-out; }
 /* Table rows respond to hover. */
 .rows-hover tbody tr { transition: background-color .15s ease; }
 .rows-hover tbody tr:hover { background-color: var(--ink-50); }
-
-/* Landing sky: twinkling dust, the constellation drawing itself, a glowing ring. */
-@keyframes sky-blink { 0%, 100% { opacity: .25; } 50% { opacity: .9; } }
-/* Dash lengths are in screen px (the line uses non-scaling-stroke), so use a
-   length longer than any on-screen constellation. */
-@keyframes sky-draw { from { stroke-dashoffset: 2400; } to { stroke-dashoffset: 0; } }
-@keyframes sky-ring { 0% { transform: translate(-50%,-50%) scale(1); opacity: .6; } 100% { transform: translate(-50%,-50%) scale(2.6); opacity: 0; } }
-.sky-blink { animation: sky-blink 3.8s ease-in-out infinite; }
-.sky-draw { stroke-dasharray: 2400; animation: sky-draw 3.2s ease-out .4s both; }
-.sky-ring { animation: sky-ring 2.4s ease-out infinite; }
-
-/* Opening sequence on the landing page. */
-@keyframes drop-in { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
-@keyframes sky-pop { from { opacity: 0; transform: translate(-50%,-50%) scale(.3); } to { opacity: 1; transform: translate(-50%,-50%) scale(1); } }
-.drop-in { animation: drop-in .6s cubic-bezier(.2,.7,.2,1) both; }
-.sky-fade { animation: fade 1.6s ease-out both; }
-.sky-pop { animation: sky-pop .5s cubic-bezier(.2,.8,.2,1.2) both; }
-.delay-1 { animation-delay: .9s; }
-
-/* Sign-in transition: the constellation "ignites" on the sign-in page as you
-   leave it, then again on the landing page as you arrive. A yellow trace runs
-   along the path and each agent flashes in turn (01 → 07). Ignite uses
-   `backwards` fill so a node returns to its own colour afterwards (animations
-   outrank inline styles while running). */
-@keyframes sky-ignite {
-  0%   { background: #F7F6F4; box-shadow: 0 0 0 0 rgba(231, 187, 20, 0); }
-  30%  { background: #E7BB14; box-shadow: 0 0 0 6px rgba(231, 187, 20, .28); }
-  100% { background: #F7F6F4; box-shadow: 0 0 0 0 rgba(231, 187, 20, 0); }
-}
-@keyframes sky-trace {
-  0%   { stroke-dashoffset: 2400; opacity: 1; }
-  75%  { stroke-dashoffset: 0; opacity: 1; }
-  100% { stroke-dashoffset: 0; opacity: 0; }
-}
-.sky-ignite { animation: sky-ignite .9s ease-out backwards; }
-.sky-ignite-hold { animation: sky-ignite-hold .5s ease-out forwards; }
-@keyframes sky-ignite-hold { to { background: #E7BB14; box-shadow: 0 0 0 5px rgba(231, 187, 20, .28); } }
-.sky-trace { stroke-dasharray: 2400; animation: sky-trace 1.8s cubic-bezier(.45,.05,.35,1) both; }
 
 /* Horizontal bars (e.g. the dataset column mix) grow in from the left. */
 @keyframes bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }

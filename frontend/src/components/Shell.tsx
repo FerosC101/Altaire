@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -24,11 +23,6 @@ export function Wordmark({ height = 20 }: { height?: number }) {
       ALTAIR
     </span>
   );
-}
-
-/** Decorative star: sits at the far right of the header, never next to the wordmark. */
-export function BrandStar({ size = 28 }: { size?: number }) {
-  return <Image src="/brand/altair-star.png" alt="" aria-hidden width={size} height={size} className="star" />;
 }
 
 function initials(user: User): string {
