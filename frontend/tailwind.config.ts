@@ -1,12 +1,13 @@
 import type { Config } from "tailwindcss";
 
 /**
- * ALTAIR design tokens.
+ * ALTAIR design tokens - "Journal print".
  *
- * The palette is deliberately narrow: one ink scale, one accent, and semantic
- * status colours. Research interfaces earn their credibility from typographic
- * hierarchy and precise spacing, not from decoration - so there are no
- * gradients here beyond a single subtle surface wash.
+ * Navy ink (#1B233B) for text and rules, red (#D14736) only for the primary
+ * action and the recommended/selected item, yellow (#E7BB14) only as a
+ * highlighter fill (never text), off-white paper (#F7F6F4) behind white panels
+ * with a 1px grey stroke (#A1A0A0). Square 2px corners, no shadows, no
+ * gradients: rules and typography carry the structure.
  */
 const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
@@ -29,6 +30,8 @@ const config: Config = {
         elevated: "var(--elevated)",
         sunken: "var(--sunken)",
         line: "var(--line)",
+        "line-soft": "var(--line-soft)",
+        highlight: "var(--highlight)",
         accent: {
           DEFAULT: "var(--accent)",
           soft: "var(--accent-soft)",
@@ -40,16 +43,17 @@ const config: Config = {
         neutral: "var(--neutral-status)",
       },
       fontFamily: {
+        serif: ["var(--font-serif)"],
         sans: ["var(--font-sans)"],
         mono: ["var(--font-mono)"],
       },
       fontSize: {
         "2xs": ["0.6875rem", { lineHeight: "1rem", letterSpacing: "0.04em" }],
       },
-      borderRadius: { sm: "4px", DEFAULT: "6px", md: "8px", lg: "12px", xl: "16px" },
+      borderRadius: { sm: "2px", DEFAULT: "2px", md: "2px", lg: "2px", xl: "2px" },
       boxShadow: {
-        card: "0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06)",
-        raised: "0 4px 16px rgba(15, 23, 42, 0.08)",
+        card: "none",
+        raised: "none",
       },
       keyframes: {
         pulseSoft: { "0%,100%": { opacity: "1" }, "50%": { opacity: "0.45" } },

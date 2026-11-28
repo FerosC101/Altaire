@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
@@ -16,14 +17,11 @@ const NAV = [
   { href: "/settings", label: "Settings", icon: GearIcon },
 ];
 
-export function Wordmark({ compact = false }: { compact?: boolean }) {
+export function Wordmark({ height = 20 }: { height?: number }) {
+  // native aspect ratio of the file ≈ 6.14 : 1
   return (
-    <span className="inline-flex items-baseline gap-2">
-      <span className="text-[15px] font-bold tracking-[0.16em] text-ink-900">ALTAIR</span>
-      {!compact && (
-        <span className="text-2xs font-medium uppercase tracking-[0.1em] text-ink-400">ML Research</span>
-      )}
-    </span>
+    <Image src="/brand/altair-wordmark.png" alt="ALTAIR" height={height}
+           width={Math.round(height * 6.14)} priority />
   );
 }
 
@@ -36,7 +34,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <aside className="sticky top-0 hidden h-screen w-[212px] shrink-0 flex-col border-r border-line bg-elevated md:flex">
         <div className="flex h-14 items-center px-5">
           <Link href="/" className="transition-opacity hover:opacity-70">
-            <Wordmark compact />
+            <Wordmark />
           </Link>
         </div>
 
@@ -84,7 +82,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-4 border-b border-line bg-elevated/85 px-5 backdrop-blur md:px-8">
           <div className="flex items-center gap-3 md:hidden">
-            <Link href="/"><Wordmark compact /></Link>
+            <Link href="/"><Wordmark /></Link>
           </div>
           <nav className="flex items-center gap-1 overflow-x-auto md:hidden">
             {NAV.slice(0, 4).map(({ href, label }) => (
