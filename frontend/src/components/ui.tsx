@@ -1,25 +1,32 @@
 import type { ReactNode } from "react";
 
+/*
+ * Shared "journal print" building blocks. White panels carry a 1px stroke
+ * (border-line) and no shadow; dividers inside a panel use border-line-soft.
+ * Red marks the recommended / selected thing; yellow is a fill only.
+ */
+
 /* --------------------------------------------------------------- surfaces */
 
 export function Card({
-  children, className = "", padded = true, as: Tag = "div",
-}: { children: ReactNode; className?: string; padded?: boolean; as?: "div" | "section" | "article" }) {
+  children, className = "", padded = true, as: Tag = "div", id,
+}: { children: ReactNode; className?: string; padded?: boolean; as?: "div" | "section" | "article"; id?: string }) {
   return (
-    <Tag className={`rounded-lg border border-line bg-elevated shadow-card ${padded ? "p-5" : ""} ${className}`}>
+    <Tag id={id} className={`rounded-sm border border-line bg-elevated ${padded ? "p-5" : ""} ${className}`}>
       {children}
     </Tag>
   );
 }
 
 export function SectionHeader({
-  title, description, action, level = 2,
-}: { title: string; description?: ReactNode; action?: ReactNode; level?: 1 | 2 | 3 }) {
-  const sizes = { 1: "text-xl", 2: "text-base", 3: "text-sm" } as const;
+  title, description, action, level = 2, kicker,
+}: { title: string; description?: ReactNode; action?: ReactNode; level?: 1 | 2 | 3; kicker?: string }) {
+  const sizes = { 1: "text-[17px]", 2: "text-base", 3: "text-[15px]" } as const;
   return (
     <div className="mb-3 flex items-start justify-between gap-4">
       <div className="min-w-0">
-        <h2 className={`${sizes[level]} font-semibold tracking-tight text-ink-900`}>{title}</h2>
+        {kicker && <div className="kicker mb-1">{kicker}</div>}
+        <h2 className={`${sizes[level]} font-semibold text-ink-900`}>{title}</h2>
         {description && <p className="mt-1 text-[13px] leading-relaxed text-ink-500">{description}</p>}
       </div>
       {action && <div className="shrink-0">{action}</div>}
@@ -27,9 +34,95 @@ export function SectionHeader({
   );
 }
 
-export function Label({ children }: { children: ReactNode }) {
+/** Page-level title block: optional kicker, serif H1, sans lede, right-hand action. */
+export function PageTitle({
+  title, description, action, kicker, size = "md",
+}: { title: ReactNode; description?: ReactNode; action?: ReactNode; kicker?: string; size?: "md" | "lg" }) {
   return (
-    <div className="text-2xs font-semibold uppercase tracking-[0.09em] text-ink-400">{children}</div>
+    <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="min-w-0">
+        {kicker && <div className="kicker mb-2">{kicker}</div>}
+        <h1 className={`font-serif font-semibold tracking-[-0.01em] text-ink-900 ${
+          size === "lg" ? "text-[34px] leading-tight md:text-[44px]" : "text-[32px] leading-tight"}`}>
+          {title}
+        </h1>
+        {description && <p className="mt-1.5 max-w-2xl text-[15px] leading-relaxed text-ink-500">{description}</p>}
+      </div>
+      {action && <div className="shrink-0">{action}</div>}
+    </div>
+  );
+}
+
+export function Label({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return (
+    <div className={`font-mono text-[11px] uppercase tracking-[0.1em] text-ink-500 ${className}`}>{children}</div>
+  );
+}
+
+/* ------------------------------------------------------- journal elements */
+
+/** A numbered figure: white panel with the chart, caption underneath. */
+export function Figure({
+  number, title, caption, children, id, className = "",
+}: { number: number; title?: ReactNode; caption?: ReactNode; children: ReactNode; id?: string; className?: string }) {
+  return (
+    <figure id={id} className={`scroll-mt-24 ${className}`}>
+      <div className="rounded-sm border border-line bg-elevated px-5 pb-4 pt-5 md:px-7 md:pt-6">
+        {title && <div className="mb-3 text-[15px] font-semibold text-ink-900">{title}</div>}
+        {children}
+      </div>
+      <figcaption className="mt-2.5 text-[14px] leading-relaxed text-ink-700">
+        <span className="font-mono font-bold text-ink-900">Fig. {number}.</span> {caption}
+      </figcaption>
+    </figure>
+  );
+}
+
+/** Caption line above a results table. */
+export function TableCaption({ number, children }: { number: number; children: ReactNode }) {
+  return (
+    <p className="mb-2 text-[14px] leading-relaxed text-ink-700">
+      <span className="font-mono font-bold text-ink-900">Table {number}.</span> {children}
+    </p>
+  );
+}
+
+/** White panel with a 4px yellow top edge: citations, decision changes, notes. */
+export function Callout({
+  children, className = "", title,
+}: { children: ReactNode; className?: string; title?: ReactNode }) {
+  return (
+    <div className={`rounded-sm border border-line border-t-4 border-t-highlight bg-elevated p-5 ${className}`}>
+      {title && <div className="mb-2 font-mono text-[12px] font-bold uppercase tracking-[0.1em] text-ink-900">{title}</div>}
+      {children}
+    </div>
+  );
+}
+
+/** Square footnote marker. Red for the first / critical note, ink otherwise. */
+export function NoteMarker({ n, tone = "ink" }: { n: number | string; tone?: "ink" | "red" }) {
+  return (
+    <span aria-hidden
+          className={`inline-flex h-[22px] w-[22px] shrink-0 items-center justify-center font-mono text-[12px] font-bold text-white ${
+            tone === "red" ? "bg-accent" : "bg-ink-800"}`}>
+      {n}
+    </span>
+  );
+}
+
+/** Superscript footnote reference pointing at a NoteMarker. */
+export function FootRef({ n, href }: { n: number | string; href?: string }) {
+  const inner = <sup className="ml-0.5 font-mono text-[0.55em] font-bold text-accent-ink">{n}</sup>;
+  return href ? <a href={href} aria-label={`Note ${n}`} className="no-underline hover:underline">{inner}</a> : inner;
+}
+
+/** Mono uppercase strip: breadcrumb left, run facts right, 1px ink rule under. */
+export function RunStrip({ left, right }: { left: ReactNode; right?: ReactNode }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-ink-800 pb-2 font-mono text-[12px] uppercase tracking-[0.08em] text-ink-500">
+      <div className="min-w-0 truncate">{left}</div>
+      {right && <div className="flex flex-wrap items-center gap-x-2">{right}</div>}
+    </div>
   );
 }
 
@@ -38,16 +131,16 @@ export function Label({ children }: { children: ReactNode }) {
 export type Tone = "neutral" | "accent" | "positive" | "caution" | "critical";
 
 const TONE_CLASSES: Record<Tone, string> = {
-  neutral: "bg-ink-100 text-ink-600 border-ink-200",
-  accent: "bg-accent-soft text-accent-ink border-transparent",
-  positive: "bg-[color-mix(in_srgb,var(--positive)_12%,transparent)] text-positive border-transparent",
-  caution: "bg-[color-mix(in_srgb,var(--caution)_14%,transparent)] text-caution border-transparent",
-  critical: "bg-[color-mix(in_srgb,var(--critical)_12%,transparent)] text-critical border-transparent",
+  neutral: "border-line bg-elevated text-ink-600",
+  accent: "border-transparent bg-accent-soft text-accent-ink",
+  positive: "border-ink-800 bg-ink-800 text-white",
+  caution: "border-highlight bg-highlight text-ink-900",
+  critical: "border-accent bg-accent text-white",
 };
 
 export function Pill({ children, tone = "neutral", className = "" }: { children: ReactNode; tone?: Tone; className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-2xs font-semibold uppercase tracking-[0.06em] ${TONE_CLASSES[tone]} ${className}`}>
+    <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm border px-2 py-0.5 font-mono text-[11px] uppercase leading-4 tracking-[0.08em] ${TONE_CLASSES[tone]} ${className}`}>
       {children}
     </span>
   );
@@ -56,14 +149,18 @@ export function Pill({ children, tone = "neutral", className = "" }: { children:
 const DOT_COLORS: Record<Tone, string> = {
   neutral: "bg-ink-400",
   accent: "bg-accent",
-  positive: "bg-positive",
-  caution: "bg-caution",
-  critical: "bg-critical",
+  positive: "bg-ink-800",
+  caution: "bg-highlight",
+  critical: "bg-accent",
 };
 
-export function StatusDot({ tone = "neutral", pulse = false }: { tone?: Tone; pulse?: boolean }) {
+export function StatusDot({
+  tone = "neutral", pulse = false, label,
+}: { tone?: Tone; pulse?: boolean; label?: string }) {
   return (
-    <span className={`inline-block h-1.5 w-1.5 shrink-0 rounded-full ${DOT_COLORS[tone]} ${pulse ? "animate-pulse-soft" : ""}`} />
+    <span role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true}
+          className={`inline-block h-1.5 w-1.5 shrink-0 rounded-full ${DOT_COLORS[tone]} ${
+            pulse || tone === "accent" ? "animate-pulse-soft" : ""}`} />
   );
 }
 
@@ -92,27 +189,43 @@ export function severityTone(severity: string | null | undefined): Tone {
 export function Stat({
   label, value, sub, tone = "neutral",
 }: { label: string; value: ReactNode; sub?: ReactNode; tone?: Tone }) {
-  const valueTone = tone === "neutral" ? "text-ink-900" : `text-${tone}`;
+  // Red is allowed here because the value is >= 24px. No other tone colours text.
+  const valueTone = tone === "accent" ? "text-accent" : tone === "critical" ? "text-accent-ink" : "text-ink-900";
   return (
     <div>
       <Label>{label}</Label>
-      <div className={`mt-1.5 text-2xl font-semibold tracking-tight tabular ${valueTone}`}>{value}</div>
+      <div className={`mt-1.5 font-mono text-[26px] font-bold leading-tight tabular ${valueTone}`}>{value}</div>
       {sub && <div className="mt-1 text-xs text-ink-500">{sub}</div>}
     </div>
   );
 }
 
-export function ProgressBar({
-  value, tone = "accent", indeterminate = false, className = "",
-}: { value: number; tone?: Tone; indeterminate?: boolean; className?: string }) {
-  const fill = { neutral: "bg-ink-400", accent: "bg-accent", positive: "bg-positive",
-    caution: "bg-caution", critical: "bg-critical" }[tone];
+/** A row of Stats inside one white Card, separated by soft vertical rules. */
+export function StatRow({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`relative h-1.5 w-full overflow-hidden rounded-full bg-ink-100 ${className}`}>
+    <div className={`grid grid-cols-2 rounded-sm border border-line bg-elevated sm:grid-flow-col sm:auto-cols-fr sm:grid-cols-none ${className}`}>
+      {children}
+    </div>
+  );
+}
+
+export function StatCell({ children }: { children: ReactNode }) {
+  return (
+    <div className="border-b border-r border-line-soft px-5 py-4 last:border-r-0 sm:border-b-0">{children}</div>
+  );
+}
+
+export function ProgressBar({
+  value, tone = "neutral", indeterminate = false, className = "",
+}: { value: number; tone?: Tone; indeterminate?: boolean; className?: string }) {
+  const fill = { neutral: "bg-ink-800", accent: "bg-accent", positive: "bg-ink-800",
+    caution: "bg-highlight", critical: "bg-accent" }[tone];
+  return (
+    <div className={`relative h-1.5 w-full overflow-hidden rounded-none bg-ink-100 ${className}`}>
       {indeterminate ? (
-        <div className={`absolute inset-y-0 w-1/3 rounded-full ${fill} animate-sweep`} />
+        <div className={`absolute inset-y-0 w-1/3 ${fill} animate-sweep`} />
       ) : (
-        <div className={`h-full rounded-full ${fill} transition-[width] duration-500 ease-out`}
+        <div className={`h-full ${fill} transition-[width] duration-500 ease-out`}
              style={{ width: `${Math.max(0, Math.min(1, value)) * 100}%` }} />
       )}
     </div>
@@ -125,9 +238,9 @@ export function EmptyState({
   title, description, action, icon,
 }: { title: string; description?: ReactNode; action?: ReactNode; icon?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-line px-6 py-12 text-center">
-      {icon && <div className="mb-3 text-ink-300">{icon}</div>}
-      <p className="text-sm font-medium text-ink-700">{title}</p>
+    <div className="flex flex-col items-center justify-center rounded-sm border border-dashed border-line bg-surface px-6 py-12 text-center">
+      {icon && <div className="mb-3 text-ink-400">{icon}</div>}
+      <p className="font-serif text-[18px] font-semibold text-ink-900">{title}</p>
       {description && <p className="mt-1.5 max-w-md text-[13px] leading-relaxed text-ink-500">{description}</p>}
       {action && <div className="mt-4">{action}</div>}
     </div>
@@ -138,26 +251,24 @@ export function ErrorState({
   title = "Something went wrong", message, remedy, onRetry,
 }: { title?: string; message: string; remedy?: string; onRetry?: () => void }) {
   return (
-    <div className="rounded-lg border border-[color-mix(in_srgb,var(--critical)_30%,var(--line))] bg-[color-mix(in_srgb,var(--critical)_5%,transparent)] p-4">
-      <p className="text-sm font-semibold text-critical">{title}</p>
+    <div role="alert" className="rounded-sm border border-line border-l-4 border-l-accent bg-elevated p-4">
+      <p className="text-sm font-semibold text-accent-ink">{title}</p>
       <p className="mt-1 text-[13px] leading-relaxed text-ink-700">{message}</p>
-      {remedy && <p className="mt-2 text-[13px] leading-relaxed text-ink-500"><span className="font-medium text-ink-600">How to fix: </span>{remedy}</p>}
+      {remedy && <p className="mt-2 text-[13px] leading-relaxed text-ink-500"><span className="font-medium text-ink-700">How to fix: </span>{remedy}</p>}
       {onRetry && (
-        <button onClick={onRetry} className="mt-3 rounded border border-line bg-elevated px-2.5 py-1 text-xs font-medium text-ink-700 hover:bg-ink-50">
-          Retry
-        </button>
+        <Button variant="secondary" size="sm" className="mt-3" onClick={onRetry}>Retry</Button>
       )}
     </div>
   );
 }
 
 export function Skeleton({ className = "" }: { className?: string }) {
-  return <div className={`animate-pulse-soft rounded bg-ink-100 ${className}`} />;
+  return <div className={`animate-pulse-soft rounded-none bg-ink-100 ${className}`} />;
 }
 
 export function LoadingBlock({ lines = 3 }: { lines?: number }) {
   return (
-    <div className="space-y-2">
+    <div className="space-y-2" aria-busy="true" aria-live="polite">
       {Array.from({ length: lines }).map((_, i) => (
         <Skeleton key={i} className={`h-3 ${i === lines - 1 ? "w-2/3" : "w-full"}`} />
       ))}
@@ -167,17 +278,20 @@ export function LoadingBlock({ lines = 3 }: { lines?: number }) {
 
 /* ------------------------------------------------------------------ table */
 
+/** Booktabs: 2px ink rule top and bottom, 1px ink under the head, no verticals. */
 export function Table({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`scroll-thin -mx-1 overflow-x-auto px-1 ${className}`}>
-      <table className="w-full min-w-[520px] border-collapse text-[13px]">{children}</table>
+    <div className={`scroll-thin overflow-x-auto ${className}`}>
+      <table className="w-full min-w-[520px] border-collapse border-y-2 border-ink-800 text-[13px] [&_tbody_tr:last-child_td]:border-b-0">
+        {children}
+      </table>
     </div>
   );
 }
 
 export function Th({ children, align = "left", className = "" }: { children?: ReactNode; align?: "left" | "right"; className?: string }) {
   return (
-    <th className={`border-b border-line pb-2 pr-4 text-2xs font-semibold uppercase tracking-[0.07em] text-ink-400 ${align === "right" ? "text-right" : "text-left"} ${className}`}>
+    <th className={`border-b border-ink-800 py-2.5 pr-4 text-[13px] font-semibold text-ink-900 first:pl-1 ${align === "right" ? "text-right" : "text-left"} ${className}`}>
       {children}
     </th>
   );
@@ -185,7 +299,7 @@ export function Th({ children, align = "left", className = "" }: { children?: Re
 
 export function Td({ children, align = "left", className = "", mono = false }: { children: ReactNode; align?: "left" | "right"; className?: string; mono?: boolean }) {
   return (
-    <td className={`border-b border-line py-2.5 pr-4 text-ink-700 ${align === "right" ? "text-right" : ""} ${mono ? "tabular" : ""} ${className}`}>
+    <td className={`border-b border-line-soft py-2.5 pr-4 text-ink-800 first:pl-1 ${align === "right" ? "text-right" : ""} ${mono ? "tabular" : ""} ${className}`}>
       {children}
     </td>
   );
@@ -193,20 +307,30 @@ export function Td({ children, align = "left", className = "", mono = false }: {
 
 /* ----------------------------------------------------------------- button */
 
+export type ButtonVariant = "primary" | "secondary" | "dark" | "ghost" | "danger";
+
+/** Class string for a button; also used to style links that act as buttons. */
+export function buttonClass(variant: ButtonVariant = "primary", size: "sm" | "md" = "md"): string {
+  const base = "inline-flex items-center justify-center gap-1.5 rounded-sm font-sans transition-colors " +
+    "disabled:cursor-not-allowed disabled:opacity-50 " +
+    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-800";
+  const sizes = { sm: "min-h-8 px-2.5 py-1 text-xs font-medium", md: "min-h-[44px] px-4 py-2 text-[14px] font-medium" };
+  const variants: Record<ButtonVariant, string> = {
+    primary: "bg-accent text-white !font-semibold hover:bg-accent-ink",
+    secondary: "border border-ink-800 bg-elevated text-ink-900 hover:bg-ink-50",
+    dark: "bg-ink-800 text-white hover:bg-ink-700",
+    ghost: "text-ink-700 hover:bg-ink-100",
+    danger: "border border-accent text-accent-ink hover:bg-accent-soft",
+  };
+  return `${base} ${sizes[size]} ${variants[variant]}`;
+}
+
 export function Button({
   children, variant = "primary", size = "md", className = "", ...props
-}: { children: ReactNode; variant?: "primary" | "secondary" | "ghost" | "danger"; size?: "sm" | "md" }
+}: { children: ReactNode; variant?: ButtonVariant; size?: "sm" | "md" }
   & React.ButtonHTMLAttributes<HTMLButtonElement>) {
-  const base = "inline-flex items-center justify-center gap-1.5 rounded font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50";
-  const sizes = { sm: "px-2.5 py-1 text-xs", md: "px-3.5 py-2 text-[13px]" };
-  const variants = {
-    primary: "bg-accent text-white hover:bg-accent-ink",
-    secondary: "border border-line bg-elevated text-ink-700 hover:bg-ink-50",
-    ghost: "text-ink-600 hover:bg-ink-100",
-    danger: "border border-[color-mix(in_srgb,var(--critical)_35%,var(--line))] text-critical hover:bg-[color-mix(in_srgb,var(--critical)_8%,transparent)]",
-  };
   return (
-    <button className={`${base} ${sizes[size]} ${variants[variant]} ${className}`} {...props}>
+    <button className={`${buttonClass(variant, size)} ${className}`} {...props}>
       {children}
     </button>
   );
