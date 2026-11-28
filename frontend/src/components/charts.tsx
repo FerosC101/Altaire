@@ -82,7 +82,7 @@ export function ModelComparisonChart({
 
   return (
     <ChartFrame height={Math.max(160, models.length * 42 + 40)}>
-      <BarChart data={data} layout="vertical" margin={{ top: 4, right: 64, bottom: 4, left: 4 }} barCategoryGap={10}>
+      <BarChart data={data} layout="vertical" margin={{ top: 4, right: 72, bottom: 4, left: 4 }} barCategoryGap={10}>
         <CartesianGrid horizontal={false} stroke={GRID} />
         <XAxis type="number" domain={domain} tick={AXIS} axisLine={BASELINE} tickLine={false}
                tickFormatter={(v) => formatMetricValue(metricName, v)} />
@@ -109,9 +109,15 @@ export function ModelComparisonChart({
                      content={(props: any) => {
                        const { x, y, width, height, value, index } = props;
                        const selected = data[index]?.selected;
+                       // Start the label past the error whisker: px-per-unit from this bar's own length.
+                       const span = Number(value) - domain[0];
+                       const std = data[index]?.std ?? 0;
+                       const whisker = span > 0 ? (std * Number(width)) / span : 0;
                        return (
-                         <text x={Number(x) + Number(width) + 10} y={Number(y) + Number(height) / 2} dy="0.35em"
-                               style={{ ...LABEL_STYLE, fontWeight: selected ? 700 : 400 }}>
+                         <text x={Number(x) + Number(width) + whisker + 8} y={Number(y) + Number(height) / 2} dy="0.35em"
+                               // A white halo keeps the label legible where an error whisker crosses it.
+                               style={{ ...LABEL_STYLE, fontWeight: selected ? 700 : 400,
+                                        paintOrder: "stroke", stroke: "var(--chart-surface)", strokeWidth: 4 }}>
                            {formatMetricValue(metricName, value as number)}
                          </text>
                        );

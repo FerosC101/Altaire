@@ -106,9 +106,9 @@ export default function ReportPage() {
           </ol>
         </nav>
 
-        <article className="mx-auto w-full max-w-[760px] rounded-sm border border-line bg-elevated px-6 py-8 md:px-12 md:py-10">
+        <article className="mx-auto w-full max-w-[760px] space-y-10 rounded-sm border border-line bg-elevated px-6 py-8 md:px-12 md:py-10">
           {data.sections.map((section, index) => (
-            <section key={section.key} id={section.key} className="scroll-mt-24 [&+&]:mt-10">
+            <section key={section.key} id={section.key} className="scroll-mt-24">
               <div className="prose-report">
                 <h2><span className="text-ink-500">{String(index + 1).padStart(2, "0")}</span> · {section.title}</h2>
                 <p>{section.body}</p>

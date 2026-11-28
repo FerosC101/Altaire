@@ -83,6 +83,12 @@ export default function RecommendationPage() {
   const comparisonFig = hasComparison ? ++figure : null;
   const breakdownFig = ++figure;
 
+  // Abstract: the first two justifications. If one already quotes the CV score,
+  // highlight it in place rather than repeating it in an extra sentence.
+  const abstractLines = current.justifications.slice(0, 2);
+  const cvText = winnerMeasurement?.cv_mean != null ? metric(winnerMeasurement.cv_mean) : null;
+  const metricInText = !!cvText && abstractLines.some((line) => line.includes(cvText));
+
   const kicker = `${sectionKicker("recommendation")}${current.stage !== "final" ? " · Provisional" : ""}`;
   const citation = `ALTAIR. ${project.data?.name ?? "Untitled project"}, iteration ${project.data?.current_iteration ?? current.iteration}. ` +
     `Recommendation: ${current.algorithm_name}, confidence ${percent(current.confidence, 0)}.`;
@@ -95,7 +101,12 @@ export default function RecommendationPage() {
           <div className="kicker">{kicker}</div>
           <h1 className="mt-3 max-w-[780px] font-serif text-[34px] font-semibold leading-[1.15] tracking-[-0.01em] text-ink-900 md:text-[44px]">
             {current.algorithm_name}
-            {notes.map((note) => <FootRef key={note.n} n={note.n} href={`#note-${note.n}`} />)}
+            {notes.map((note, i) => (
+              <span key={note.n}>
+                {i > 0 && <sup className="font-mono text-[0.55em] text-accent-ink">,</sup>}
+                <FootRef n={note.n} href={`#note-${note.n}`} />
+              </span>
+            ))}
           </h1>
           <p className="mt-2 text-[15px] text-ink-500">
             {current.stage === "final" ? "Recommended model" : "Provisional recommendation — experiments pending"}
@@ -107,9 +118,8 @@ export default function RecommendationPage() {
             <div className="min-w-[260px] flex-1">
               <div className="font-mono text-[12px] font-bold uppercase tracking-[0.1em] text-ink-900">Abstract</div>
               <p className="mt-2 font-serif text-[18px] leading-[1.6] text-ink-800">
-                {current.justifications[0] && <>{current.justifications[0]} </>}
-                {current.justifications[1] && <>{current.justifications[1]} </>}
-                {winnerMeasurement?.cv_mean != null && (
+                {abstractLines.map((line, i) => <span key={i}>{highlightMetric(line, cvText)} </span>)}
+                {winnerMeasurement?.cv_mean != null && !metricInText && (
                   <>
                     Cross-validated {metricLabel}:{" "}
                     <span className="mark">
@@ -348,6 +358,22 @@ export default function RecommendationPage() {
         </Callout>
       </aside>
     </div>
+  );
+}
+
+/** Wrap the first occurrence of the CV score (and a following "± / +/- std") in the highlighter. */
+function highlightMetric(line: string, cvText: string | null) {
+  if (!cvText) return line;
+  const at = line.indexOf(cvText);
+  if (at < 0) return line;
+  const rest = line.slice(at + cvText.length);
+  const std = rest.match(/^\s*(±|\+\/-)\s*[0-9.]+/)?.[0] ?? "";
+  return (
+    <>
+      {line.slice(0, at)}
+      <span className="mark">{cvText}{std}</span>
+      {rest.slice(std.length)}
+    </>
   );
 }
 

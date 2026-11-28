@@ -140,7 +140,7 @@ const TONE_CLASSES: Record<Tone, string> = {
 
 export function Pill({ children, tone = "neutral", className = "" }: { children: ReactNode; tone?: Tone; className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm border px-2 py-0.5 font-mono text-[11px] uppercase leading-4 tracking-[0.08em] ${TONE_CLASSES[tone]} ${className}`}>
+    <span className={`inline-flex h-fit items-center gap-1.5 whitespace-nowrap rounded-sm border px-2 py-0.5 font-mono text-[11px] uppercase leading-4 tracking-[0.08em] ${TONE_CLASSES[tone]} ${className}`}>
       {children}
     </span>
   );
