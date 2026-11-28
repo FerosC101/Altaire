@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { Experiment, ExperimentModel } from "@/lib/types";
 import { ModelComparisonChart, PredictionScatter, RocCurveChart } from "./charts";
-import { Card, Pill, ProgressBar, SectionHeader, Table, Td, Th, statusTone } from "./ui";
+import { Card, Figure, Label, Pill, ProgressBar, SectionHeader, Table, TableCaption, Td, Th, statusTone } from "./ui";
 import { count, formatMetricValue, metric, percent, seconds, titleCase } from "@/lib/format";
 
 const CLASSIFICATION_METRICS = ["accuracy", "precision_macro", "recall_macro", "f1_macro", "roc_auc"];
@@ -31,7 +31,7 @@ export function ExperimentView({ experiment, compact = false }: { experiment: Ex
   const detailModel = experiment.models.find((m) => m.id === selected);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <Card>
         <SectionHeader
           title={experiment.name}
@@ -49,33 +49,34 @@ export function ExperimentView({ experiment, compact = false }: { experiment: Ex
         {(experiment.status === "running" || experiment.status === "queued") && (
           <div className="mb-4">
             <div className="mb-1.5 flex items-center justify-between text-xs">
-              <span className="text-ink-600">{experiment.stage}</span>
-              <span className="tabular text-ink-400">{percent(experiment.progress, 0)}</span>
+              <span className="text-ink-700">{experiment.stage}</span>
+              <span className="tabular text-ink-500">{percent(experiment.progress, 0)}</span>
             </div>
             <ProgressBar value={experiment.progress} indeterminate={experiment.status === "queued"} />
           </div>
         )}
 
         {experiment.error && (
-          <div className="mb-4 rounded border border-[color-mix(in_srgb,var(--critical)_28%,var(--line))] bg-[color-mix(in_srgb,var(--critical)_5%,transparent)] px-3 py-2">
-            <p className="text-xs leading-relaxed text-critical">{experiment.error}</p>
+          <div role="alert" className="mb-4 rounded-sm border border-line border-l-4 border-l-accent bg-elevated px-3 py-2">
+            <p className="text-[13px] leading-relaxed text-accent-ink">{experiment.error}</p>
           </div>
         )}
 
         {/* The choice of selection metric is a research decision, so it is stated
             rather than assumed. */}
-        <div className="rounded-lg border border-line bg-sunken p-3.5">
+        <div className="rule-top rule-bottom py-3.5">
           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-            <span className="text-2xs font-semibold uppercase tracking-[0.09em] text-ink-400">Selection metric</span>
-            <span className="text-[13px] font-semibold text-ink-900">{experiment.primary_metric_label}</span>
-            <span className="text-2xs text-ink-400">
+            <Label>Selection metric</Label>
+            <span className="text-[14px] font-semibold text-ink-900">{experiment.primary_metric_label}</span>
+            <span className="text-xs text-ink-500">
               ({experiment.selection_basis === "cross_validation" ? "cross-validated mean" : "held-out split"},
               {experiment.higher_is_better ? " higher is better" : " lower is better"})
             </span>
           </div>
-          <p className="mt-1.5 text-xs leading-relaxed text-ink-600">{experiment.primary_metric_reason}</p>
+          <p className="mt-1.5 font-serif text-[15px] leading-relaxed text-ink-700">{experiment.primary_metric_reason}</p>
           {experiment.ranking_agreement && !experiment.ranking_agreement.agree && (
-            <p className="mt-2 border-t border-line pt-2 text-xs leading-relaxed text-caution">
+            <p className="mt-2 border-t border-line-soft pt-2 text-[13px] leading-relaxed text-ink-800">
+              <span className="mr-1.5 bg-highlight px-1 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-900">Caution</span>
               Cross-validation and the held-out split disagree on the winner (CV: {experiment.ranking_agreement.cv_winner},
               held-out: {experiment.ranking_agreement.holdout_winner}). ALTAIR selects on the cross-validated
               estimate; the disagreement is recorded as a limitation.
@@ -85,9 +86,9 @@ export function ExperimentView({ experiment, compact = false }: { experiment: Ex
       </Card>
 
       {completed.length > 0 && (
-        <Card>
-          <SectionHeader title="Model comparison"
-                         description={`Ranked by ${experiment.primary_metric_label}. Error bars show the fold-to-fold standard deviation — differences smaller than these are not evidence.`} />
+        <section className="space-y-6">
+          <Figure number={1} title="Model comparison"
+                  caption={`${experiment.primary_metric_label} by model, ranked. Error bars show the fold-to-fold standard deviation — differences smaller than these are not evidence. The selected model is marked in red.`}>
           <ModelComparisonChart
             metricName={experiment.primary_metric}
             metricLabel={experiment.primary_metric_label}
@@ -97,8 +98,13 @@ export function ExperimentView({ experiment, compact = false }: { experiment: Ex
               holdout: m.holdout_score, selected: m.rank === 1,
             }))}
           />
+          </Figure>
 
-          <div className="mt-5">
+          <div>
+            <TableCaption number={1}>
+              Model comparison. Metric columns show held-out test performance; the CV column is what the ranking uses.
+              Select a model to inspect it.
+            </TableCaption>
             <Table>
               <thead>
                 <tr>
@@ -116,16 +122,20 @@ export function ExperimentView({ experiment, compact = false }: { experiment: Ex
                 {completed.map((model) => (
                   <tr key={model.id}
                       onClick={() => setSelected(selected === model.id ? null : model.id)}
-                      className={`cursor-pointer transition-colors hover:bg-ink-50 ${model.rank === 1 ? "bg-accent-soft/40" : ""}`}>
+                      className={`cursor-pointer transition-colors ${model.rank === 1 ? "bg-elevated font-bold" : "hover:bg-ink-50"}`}>
                     <Td mono>{model.rank}</Td>
                     <Td>
-                      <span className="font-medium text-ink-900">{model.name}</span>
-                      {model.rank === 1 && <Pill tone="accent" className="ml-2">best</Pill>}
+                      <button type="button" aria-expanded={selected === model.id}
+                              onClick={(e) => { e.stopPropagation(); setSelected(selected === model.id ? null : model.id); }}
+                              className="rounded-sm text-left text-ink-900 underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-800">
+                        {model.name}
+                      </button>
+                      {model.rank === 1 && <Pill tone="critical" className="ml-2">best</Pill>}
                     </Td>
-                    <Td><span className="text-xs text-ink-500">{model.library}</span></Td>
+                    <Td><span className="font-normal text-ink-600">{model.library}</span></Td>
                     {columns.map((column) => (
                       <Td key={column} align="right" mono
-                          className={column === experiment.primary_metric ? "font-semibold text-ink-900" : ""}>
+                          className={column === experiment.primary_metric ? "font-bold text-ink-900" : ""}>
                         {formatMetricValue(column, model.metrics?.[column])}
                       </Td>
                     ))}
@@ -137,27 +147,23 @@ export function ExperimentView({ experiment, compact = false }: { experiment: Ex
                 ))}
               </tbody>
             </Table>
-            <p className="mt-2 text-2xs text-ink-400">
-              Metric columns show held-out test performance; the CV column is what the ranking uses.
-              Select a row to inspect a model.
-            </p>
           </div>
-        </Card>
+        </section>
       )}
 
       {incomplete.length > 0 && (
         <Card>
           <SectionHeader title="Models that did not produce a score" level={3}
                          description="Reported rather than dropped: an untested candidate has not been ruled out on evidence." />
-          <div className="space-y-2">
+          <div className="border-y border-ink-800">
             {incomplete.map((model) => (
-              <div key={model.id} className="flex gap-3 rounded border border-line bg-sunken px-3 py-2.5">
+              <div key={model.id} className="flex gap-3 border-b border-ink-800 py-2.5 last:border-b-0">
                 <Pill tone={model.status === "failed" ? "critical" : "caution"} className="mt-0.5 shrink-0">
                   {model.status}
                 </Pill>
                 <div className="min-w-0">
-                  <div className="text-[13px] font-medium text-ink-800">{model.name}</div>
-                  <p className="mt-0.5 break-words text-xs leading-relaxed text-ink-500">
+                  <div className="text-[14px] font-semibold text-ink-900">{model.name}</div>
+                  <p className="mt-0.5 break-words text-[13px] leading-relaxed text-accent-ink">
                     {model.error ?? "No reason recorded."}
                   </p>
                 </div>
@@ -167,11 +173,17 @@ export function ExperimentView({ experiment, compact = false }: { experiment: Ex
         </Card>
       )}
 
-      {!compact && detailModel && <ModelDetail experiment={experiment} model={detailModel} />}
+      {!compact && detailModel && <ModelDetail experiment={experiment} model={detailModel} firstFigure={completed.length > 0 ? 2 : 1} />}
 
       {!compact && (
         <Card>
           <SectionHeader title="Methodology" level={3} />
+          <p className="mb-3 font-serif text-[16px] leading-relaxed text-ink-800">
+            {titleCase(experiment.task_type)} models were trained with random seed {experiment.random_seed} and
+            evaluated by {experiment.cv_folds}-fold cross-validation
+            {experiment.n_train_rows != null && <> on {count(experiment.n_train_rows)} training rows, with {count(experiment.n_test_rows)} rows held out for testing</>}.
+            Models were ranked by {experiment.primary_metric_label}.
+          </p>
           <dl className="grid gap-x-8 gap-y-2 text-[13px] sm:grid-cols-2">
             <Detail label="Random seed" value={String(experiment.random_seed)} />
             <Detail label="Cross-validation" value={`${experiment.cv_folds}-fold${experiment.task_type !== "regression" ? ", stratified" : ""}`} />
@@ -181,9 +193,9 @@ export function ExperimentView({ experiment, compact = false }: { experiment: Ex
             <Detail label="Tracking" value={experiment.mlflow_run_id ? `MLflow ${experiment.mlflow_run_id.slice(0, 8)}` : "ALTAIR database"} />
           </dl>
           {experiment.preprocessing && Object.keys(experiment.preprocessing).length > 0 && (
-            <div className="mt-4 border-t border-line pt-3">
-              <div className="text-2xs font-semibold uppercase tracking-[0.09em] text-ink-400">Preprocessing</div>
-              <p className="mt-1.5 text-xs leading-relaxed text-ink-600">
+            <div className="mt-4 border-t border-line-soft pt-3">
+              <Label>Preprocessing</Label>
+              <p className="mt-1.5 font-serif text-[15px] leading-relaxed text-ink-800">
                 {String((experiment.preprocessing as any).strategy ?? "")}
               </p>
               <dl className="mt-2 grid gap-x-8 gap-y-1 text-xs sm:grid-cols-2">
@@ -193,8 +205,8 @@ export function ExperimentView({ experiment, compact = false }: { experiment: Ex
               {(experiment.preprocessing as any).dropped && (
                 <div className="mt-2 space-y-1">
                   {Object.entries((experiment.preprocessing as any).dropped as Record<string, string[]>).map(([reason, cols]) => (
-                    <p key={reason} className="text-xs text-ink-500">
-                      <span className="font-medium text-ink-600">Dropped ({reason}): </span>
+                    <p key={reason} className="text-xs text-ink-600">
+                      <span className="font-semibold text-ink-800">Dropped ({reason}): </span>
                       <span className="font-mono text-[11.5px]">{cols.join(", ")}</span>
                     </p>
                   ))}
@@ -208,52 +220,55 @@ export function ExperimentView({ experiment, compact = false }: { experiment: Ex
   );
 }
 
-function ModelDetail({ experiment, model }: { experiment: Experiment; model: ExperimentModel }) {
+function ModelDetail({
+  experiment, model, firstFigure,
+}: { experiment: Experiment; model: ExperimentModel; firstFigure: number }) {
   const extras = (model.extras ?? {}) as Record<string, any>;
   const roc = extras.roc_curve as { fpr: number; tpr: number }[] | undefined;
   const residuals = extras.residual_sample as { actual: number; predicted: number }[] | undefined;
   const confusion = extras.confusion_matrix as number[][] | undefined;
   const labels = (extras.class_labels as string[] | undefined) ?? [];
   const importance = extras.feature_importance as { feature: string; value: number; share: number; kind: string }[] | undefined;
+  let figure = firstFigure - 1;
 
   return (
     <Card>
       <SectionHeader title={`${model.name} — detail`}
                      description={`${model.library} · trained in ${seconds(model.train_seconds)}`} />
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
         {roc && roc.length > 0 && (
-          <div>
-            <div className="text-2xs font-semibold uppercase tracking-[0.09em] text-ink-400">ROC curve</div>
+          <Figure number={++figure} title="ROC curve"
+                  caption={<>Receiver operating characteristic for {model.name}{model.metrics?.roc_auc != null && <> (AUC <span className="font-mono">{metric(model.metrics.roc_auc, 3)}</span>)</>}. The dashed diagonal is the no-skill baseline.</>}>
             <RocCurveChart points={roc} auc={model.metrics?.roc_auc} />
-          </div>
+          </Figure>
         )}
         {residuals && residuals.length > 0 && (
-          <div>
-            <div className="text-2xs font-semibold uppercase tracking-[0.09em] text-ink-400">Predicted vs actual</div>
+          <Figure number={++figure} title="Predicted vs actual"
+                  caption={`Held-out predictions for ${model.name}. Points on the dashed line are exact.`}>
             <PredictionScatter points={residuals} />
-          </div>
+          </Figure>
         )}
         {confusion && confusion.length > 0 && (
           <div>
-            <div className="text-2xs font-semibold uppercase tracking-[0.09em] text-ink-400">Confusion matrix</div>
+            <Label>Confusion matrix</Label>
             <div className="mt-2 overflow-x-auto">
               <table className="border-collapse text-[12px]">
                 <thead>
                   <tr>
-                    <th className="px-2 py-1 text-2xs text-ink-400">actual \ predicted</th>
+                    <th className="px-2 py-1 text-left text-xs font-normal text-ink-500">actual \ predicted</th>
                     {labels.map((label) => (
-                      <th key={label} className="px-2.5 py-1 font-mono text-2xs text-ink-500">{label}</th>
+                      <th key={label} className="px-2.5 py-1 font-mono text-xs font-normal text-ink-600">{label}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   {confusion.map((row, i) => (
                     <tr key={i}>
-                      <td className="px-2 py-1 font-mono text-2xs text-ink-500">{labels[i] ?? i}</td>
+                      <td className="px-2 py-1 font-mono text-xs text-ink-600">{labels[i] ?? i}</td>
                       {row.map((value, j) => (
                         <td key={j}
-                            className={`tabular border border-line px-2.5 py-1 text-center ${
-                              i === j ? "bg-accent-soft font-semibold text-accent-ink" : "text-ink-600"}`}>
+                            className={`tabular border border-line-soft px-2.5 py-1 text-center ${
+                              i === j ? "bg-ink-100 font-bold text-ink-900" : "text-ink-700"}`}>
                           {value}
                         </td>
                       ))}
@@ -266,18 +281,16 @@ function ModelDetail({ experiment, model }: { experiment: Experiment; model: Exp
         )}
         {importance && importance.length > 0 && (
           <div>
-            <div className="text-2xs font-semibold uppercase tracking-[0.09em] text-ink-400">
-              Feature importance ({importance[0].kind.replace(/_/g, " ")})
-            </div>
+            <Label>Feature importance ({importance[0].kind.replace(/_/g, " ")})</Label>
             <div className="mt-2 space-y-1.5">
               {importance.slice(0, 10).map((item) => (
                 <div key={item.feature}>
                   <div className="flex items-baseline justify-between gap-3 text-xs">
-                    <span className="truncate font-mono text-[11.5px] text-ink-700">{item.feature}</span>
-                    <span className="tabular shrink-0 text-ink-500">{percent(item.share, 1)}</span>
+                    <span className="truncate font-mono text-[11.5px] text-ink-800">{item.feature}</span>
+                    <span className="tabular shrink-0 text-ink-600">{percent(item.share, 1)}</span>
                   </div>
-                  <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-ink-100">
-                    <div className="h-full rounded-full bg-accent"
+                  <div className="mt-1 h-1.5 w-full overflow-hidden bg-ink-100">
+                    <div className="h-full bg-ink-800"
                          style={{ width: `${Math.min(100, item.share * 100)}%` }} />
                   </div>
                 </div>
@@ -287,16 +300,16 @@ function ModelDetail({ experiment, model }: { experiment: Experiment; model: Exp
         )}
       </div>
 
-      <div className="mt-5 border-t border-line pt-3">
-        <div className="text-2xs font-semibold uppercase tracking-[0.09em] text-ink-400">Hyperparameters</div>
+      <div className="mt-5 border-t border-line-soft pt-3">
+        <Label>Hyperparameters</Label>
         <div className="mt-1.5 flex flex-wrap gap-1.5">
           {Object.entries(model.hyperparameters ?? {}).map(([key, value]) => (
-            <span key={key} className="rounded border border-line bg-sunken px-2 py-0.5 font-mono text-[11px] text-ink-600">
+            <span key={key} className="rounded-sm border border-line bg-elevated px-2 py-0.5 font-mono text-[11px] text-ink-700">
               {key}={String(value)}
             </span>
           ))}
           {Object.keys(model.hyperparameters ?? {}).length === 0 && (
-            <span className="text-xs text-ink-400">Library defaults.</span>
+            <span className="text-xs text-ink-500">Library defaults.</span>
           )}
         </div>
       </div>
@@ -306,9 +319,9 @@ function ModelDetail({ experiment, model }: { experiment: Experiment; model: Exp
 
 function Detail({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-baseline justify-between gap-4">
-      <dt className="text-ink-500">{label}</dt>
-      <dd className="tabular font-medium text-ink-800">{value}</dd>
+    <div className="flex items-baseline justify-between gap-4 border-b border-line-soft py-1">
+      <dt className="font-mono text-[12px] text-ink-600">{label}</dt>
+      <dd className="text-ink-900">{value}</dd>
     </div>
   );
 }

@@ -5,7 +5,8 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { useApi } from "@/lib/hooks";
 import { ExperimentView } from "@/components/ExperimentView";
-import { Button, Card, EmptyState, ErrorState, LoadingBlock, Pill, SectionHeader, statusTone } from "@/components/ui";
+import { Card, EmptyState, ErrorState, LoadingBlock, Pill, statusTone } from "@/components/ui";
+import { sectionKicker } from "@/components/projectSections";
 import { relativeTime } from "@/lib/format";
 
 export default function ProjectExperimentsPage() {
@@ -35,27 +36,30 @@ export default function ProjectExperimentsPage() {
   }
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[260px_1fr]">
+    <div className="space-y-6">
+    <div className="kicker">{sectionKicker("experiments")}</div>
+    <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
       <Card padded={false} className="h-fit overflow-hidden">
-        <div className="border-b border-line px-4 py-3">
-          <h2 className="text-[13px] font-semibold text-ink-900">Runs</h2>
-          <p className="mt-0.5 text-2xs text-ink-400">{experiments.length} experiment(s)</p>
+        <div className="border-b border-line-soft px-4 py-3">
+          <h2 className="text-[15px] font-semibold text-ink-900">Runs</h2>
+          <p className="mt-0.5 font-mono text-[11px] text-ink-500">{experiments.length} experiment(s)</p>
         </div>
-        <div className="divide-y divide-line">
+        <div className="divide-y divide-line-soft">
           {experiments.map((experiment) => (
             <button key={experiment.id} onClick={() => setSelected(experiment.id)}
-                    className={`block w-full px-4 py-3 text-left transition-colors ${
-                      selected === experiment.id ? "bg-accent-soft" : "hover:bg-ink-50"}`}>
+                    aria-pressed={selected === experiment.id}
+                    className={`block w-full border-l-2 px-4 py-3 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink-800 ${
+                      selected === experiment.id ? "border-accent bg-accent-soft" : "border-transparent hover:bg-ink-50"}`}>
               <div className="flex items-center justify-between gap-2">
-                <span className="truncate text-[13px] font-medium text-ink-900">
+                <span className="truncate text-[14px] font-semibold text-ink-900">
                   Experiment #{String(experiment.sequence).padStart(2, "0")}
                 </span>
                 <Pill tone={statusTone(experiment.status)}>{experiment.status}</Pill>
               </div>
-              <p className="mt-1 truncate text-2xs text-ink-500">
+              <p className="mt-1 truncate font-mono text-[11px] text-ink-600">
                 iteration {experiment.iteration} · {experiment.models.length} models
               </p>
-              <p className="mt-0.5 text-2xs text-ink-400">{relativeTime(experiment.created_at)}</p>
+              <p className="mt-0.5 font-mono text-[11px] text-ink-500">{relativeTime(experiment.created_at)}</p>
             </button>
           ))}
         </div>
@@ -65,6 +69,7 @@ export default function ProjectExperimentsPage() {
         {detail.loading && <Card><LoadingBlock lines={5} /></Card>}
         {detail.data && <ExperimentView experiment={detail.data} />}
       </div>
+    </div>
     </div>
   );
 }

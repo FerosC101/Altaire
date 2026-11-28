@@ -4,7 +4,10 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { api } from "@/lib/api";
 import { isProjectActive, useApi } from "@/lib/hooks";
-import { Button, Card, EmptyState, LoadingBlock, Pill, SectionHeader, Stat, StatusDot, statusTone } from "@/components/ui";
+import {
+  Button, Card, EmptyState, Label, LoadingBlock, Pill, SectionHeader, Stat, StatGroup, Table, Td, Th, buttonClass, statusTone,
+} from "@/components/ui";
+import { sectionKicker } from "@/components/projectSections";
 import { count, percent, relativeTime, taskLabel, titleCase } from "@/lib/format";
 import { Timeline } from "@/components/Timeline";
 
@@ -24,22 +27,24 @@ export default function ProjectOverviewPage() {
   }
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
-      <div className="space-y-5">
+    <div className="space-y-6">
+    <div className="kicker">{sectionKicker("")}</div>
+    <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+      <div className="space-y-6">
         <Card>
           <SectionHeader
             title="Dataset at a glance"
             description={project?.dataset ? undefined : "Upload a CSV to begin."}
             action={project?.dataset && (
-              <Link href={`/projects/${id}/dataset`} className="text-xs font-medium text-accent hover:underline">
-                Full profile
+              <Link href={`/projects/${id}/dataset`} className="text-[13px] font-medium text-ink-800 underline underline-offset-2 hover:text-accent-ink">
+                Full profile →
               </Link>
             )}
           />
           {!project?.dataset ? (
             <EmptyState title="No dataset yet"
                         description="ALTAIR needs a CSV before any agent can run."
-                        action={<Link href={`/projects/${id}/dataset`}><Button size="sm">Upload dataset</Button></Link>} />
+                        action={<Link href={`/projects/${id}/dataset`} className={buttonClass("primary", "sm")}>Upload dataset</Link>} />
           ) : !summary ? (
             <div className="space-y-3">
               <p className="text-[13px] text-ink-500">
@@ -51,20 +56,20 @@ export default function ProjectOverviewPage() {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-2 gap-5 sm:grid-cols-4">
+              <StatGroup>
                 <Stat label="Rows" value={count(summary.rows)} />
                 <Stat label="Columns" value={count(summary.columns)} />
                 <Stat label="Numerical" value={count(summary.numerical_features)} />
                 <Stat label="Categorical" value={count(summary.categorical_features)} />
-              </div>
-              <div className="mt-5 grid grid-cols-2 gap-5 border-t border-line pt-4 sm:grid-cols-4">
+              </StatGroup>
+              <StatGroup className="mt-5 grid-cols-2 border-t border-line-soft pt-4 sm:grid-cols-4">
                 <Stat label="Missing values" value={percent(summary.missing_ratio, 1)}
-                      tone={summary.missing_ratio > 0.15 ? "caution" : "neutral"} />
+                      sub={summary.missing_ratio > 0.15 ? <span className="bg-highlight px-1 text-ink-900">above 15%</span> : undefined} />
                 <Stat label="Duplicate rows" value={count(summary.duplicate_rows)}
-                      tone={summary.duplicate_rows > 0 ? "caution" : "neutral"} />
+                      sub={summary.duplicate_rows > 0 ? <span className="bg-highlight px-1 text-ink-900">duplicates present</span> : undefined} />
                 <div>
-                  <div className="text-2xs font-semibold uppercase tracking-[0.09em] text-ink-400">Target</div>
-                  <div className="mt-1.5 truncate font-mono text-[15px] font-semibold text-ink-900">
+                  <Label>Target</Label>
+                  <div className="mt-1.5 truncate font-mono text-[15px] font-bold text-ink-900">
                     {project.dataset.target_column ?? "—"}
                   </div>
                   <div className="mt-1 text-xs text-ink-500">
@@ -72,14 +77,14 @@ export default function ProjectOverviewPage() {
                   </div>
                 </div>
                 <div>
-                  <div className="text-2xs font-semibold uppercase tracking-[0.09em] text-ink-400">Detected task</div>
+                  <Label>Detected task</Label>
                   <div className="mt-1.5 text-[15px] font-semibold text-ink-900">{taskLabel(summary.detected_task)}</div>
-                  <div className="mt-1 text-xs tabular text-ink-500">{percent(summary.task_confidence, 0)} confidence</div>
+                  <div className="mt-1 font-mono text-xs text-ink-500">{percent(summary.task_confidence, 0)} confidence</div>
                 </div>
-              </div>
+              </StatGroup>
               {summary.task_reason && (
-                <p className="mt-4 border-t border-line pt-3 text-xs leading-relaxed text-ink-500">
-                  <span className="font-medium text-ink-600">Why: </span>{summary.task_reason}
+                <p className="mt-4 border-t border-line-soft pt-3 font-serif text-[15px] leading-relaxed text-ink-700">
+                  <span className="font-sans text-[13px] font-semibold text-ink-900">Why: </span>{summary.task_reason}
                 </p>
               )}
             </>
@@ -109,22 +114,22 @@ export default function ProjectOverviewPage() {
           <SectionHeader title="Recommendation" level={3} />
           {project?.recommendation ? (
             <>
-              <div className="text-2xs font-semibold uppercase tracking-[0.08em] text-ink-400">
+              <Label>
                 {project.recommendation.stage === "final" ? "Final" : "Provisional — experiments pending"}
-              </div>
-              <div className="mt-1.5 text-2xl font-semibold tracking-tight text-ink-900">
+              </Label>
+              <div className="mt-1.5 font-serif text-[24px] font-semibold leading-tight text-ink-900">
                 {project.recommendation.algorithm_name}
               </div>
-              <div className="mt-1 text-[13px] text-ink-500">{project.recommendation.library}</div>
+              <div className="mt-1 font-mono text-[13px] text-ink-500">{project.recommendation.library}</div>
               <div className="mt-4 flex items-baseline gap-2">
-                <span className="tabular text-3xl font-semibold text-accent">
+                <span className="font-mono text-[32px] font-bold leading-none text-accent">
                   {percent(project.recommendation.confidence, 0)}
                 </span>
-                <span className="text-xs text-ink-500">confidence</span>
+                <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-500">confidence</span>
               </div>
               <Link href={`/projects/${id}/recommendation`}
-                    className="mt-4 inline-block text-xs font-medium text-accent hover:underline">
-                See the evidence →
+                    className="mt-4 inline-block text-[14px] font-medium text-ink-800 underline underline-offset-2 hover:text-accent-ink">
+                Read the recommendation →
               </Link>
             </>
           ) : (
@@ -136,39 +141,42 @@ export default function ProjectOverviewPage() {
 
         <Card>
           <SectionHeader title="Agents" level={3}
-                         action={<Link href={`/projects/${id}/agents`} className="text-xs font-medium text-accent hover:underline">Detail</Link>} />
-          <div className="space-y-2">
-            {activity.data?.agents.map((agent) => (
-              <div key={agent.agent} className="flex items-center gap-2.5">
-                <StatusDot tone={statusTone(agent.status)} pulse={agent.status === "running"} />
-                <span className="flex-1 truncate text-[13px] text-ink-700">{agent.name}</span>
-                <span className="shrink-0 text-2xs uppercase tracking-[0.06em] text-ink-400">
-                  {agent.status === "pending" ? "waiting" : agent.status}
-                </span>
-              </div>
-            ))}
-            {!activity.data && <LoadingBlock lines={4} />}
-          </div>
+                         action={<Link href={`/projects/${id}/agents`} className="text-[13px] font-medium text-ink-800 underline underline-offset-2 hover:text-accent-ink">Detail →</Link>} />
+          {activity.data ? (
+            <Table className="[&_table]:min-w-0">
+              <thead><tr><Th>Agent</Th><Th align="right">Status</Th></tr></thead>
+              <tbody>
+                {activity.data.agents.map((agent) => (
+                  <tr key={agent.agent}>
+                    <Td className="truncate">{agent.name}</Td>
+                    <Td align="right">
+                      <Pill tone={statusTone(agent.status)}>{agent.status === "pending" ? "waiting" : agent.status}</Pill>
+                    </Td>
+                  </tr>
+                ))}
+              </tbody>
+            </Table>
+          ) : <LoadingBlock lines={4} />}
         </Card>
 
         <Card>
           <SectionHeader title="Run control" level={3} />
           <div className="space-y-3">
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-ink-500">Experiments</span>
-              <span className="tabular font-medium text-ink-800">{project?.experiment_count ?? 0}</span>
+            <div className="flex items-center justify-between text-[13px]">
+              <span className="text-ink-600">Experiments</span>
+              <span className="tabular text-ink-900">{project?.experiment_count ?? 0}</span>
             </div>
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-ink-500">Agent runs</span>
-              <span className="tabular font-medium text-ink-800">{project?.agent_run_count ?? 0}</span>
+            <div className="flex items-center justify-between text-[13px]">
+              <span className="text-ink-600">Agent runs</span>
+              <span className="tabular text-ink-900">{project?.agent_run_count ?? 0}</span>
             </div>
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-ink-500">Last updated</span>
-              <span className="font-medium text-ink-800">{relativeTime(project?.updated_at)}</span>
+            <div className="flex items-center justify-between text-[13px]">
+              <span className="text-ink-600">Last updated</span>
+              <span className="tabular text-ink-900">{relativeTime(project?.updated_at)}</span>
             </div>
-            <div className="border-t border-line pt-3">
+            <div className="border-t border-line-soft pt-3">
               {active ? (
-                <p className="text-xs leading-relaxed text-ink-500">
+                <p className="text-[13px] leading-relaxed text-ink-600">
                   {project?.status_detail || "Analysis running…"}
                 </p>
               ) : canStart ? (
@@ -181,7 +189,7 @@ export default function ProjectOverviewPage() {
                   )}
                 </div>
               ) : (
-                <p className="text-xs leading-relaxed text-ink-500">
+                <p className="text-[13px] leading-relaxed text-ink-600">
                   {project?.dataset ? "Waiting for dataset profiling to finish." : "Upload a dataset first."}
                 </p>
               )}
@@ -189,6 +197,7 @@ export default function ProjectOverviewPage() {
           </div>
         </Card>
       </div>
+    </div>
     </div>
   );
 }

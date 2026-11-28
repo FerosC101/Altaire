@@ -200,20 +200,19 @@ export function Stat({
   );
 }
 
-/** A row of Stats inside one white Card, separated by soft vertical rules. */
-export function StatRow({ children, className = "" }: { children: ReactNode; className?: string }) {
+/** Stats separated by soft vertical rules; pass grid columns via className. */
+export function StatGroup({ children, className = "grid-cols-2 sm:grid-cols-4" }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`grid grid-cols-2 rounded-sm border border-line bg-elevated sm:grid-flow-col sm:auto-cols-fr sm:grid-cols-none ${className}`}>
+    <div className={`grid gap-y-4 [&>*]:border-line-soft [&>*]:px-4 [&>*]:py-1 sm:[&>*:not(:first-child)]:border-l ${className}`}>
       {children}
     </div>
   );
 }
 
-export function StatCell({ children }: { children: ReactNode }) {
-  return (
-    <div className="border-b border-r border-line-soft px-5 py-4 last:border-r-0 sm:border-b-0">{children}</div>
-  );
-}
+/** Text inputs and selects: white, 1px stroke, 44px touch target, ink focus ring. */
+export const inputClass =
+  "min-h-[44px] w-full rounded-sm border border-line bg-elevated px-3 py-2.5 text-[14px] text-ink-900 " +
+  "placeholder:text-ink-400 focus:outline focus:outline-2 focus:outline-offset-0 focus:outline-ink-800";
 
 export function ProgressBar({
   value, tone = "neutral", indeterminate = false, className = "",

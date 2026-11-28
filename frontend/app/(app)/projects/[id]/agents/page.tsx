@@ -6,14 +6,11 @@ import { api } from "@/lib/api";
 import { isProjectActive, useApi } from "@/lib/hooks";
 import type { AgentActivityEntry } from "@/lib/types";
 import {
-  Button, Card, LoadingBlock, Pill, ProgressBar, SectionHeader, StatusDot,
+  Button, Card, Label, LoadingBlock, Pill, ProgressBar, SectionHeader, Table, Td, Th,
   severityTone, statusTone,
 } from "@/components/ui";
+import { sectionKicker } from "@/components/projectSections";
 import { seconds, timeOfDay, titleCase } from "@/lib/format";
-
-const STATUS_GLYPH: Record<string, string> = {
-  complete: "✓", running: "●", failed: "✕", skipped: "–", pending: "○",
-};
 
 export default function AgentsPage() {
   const { id } = useParams<{ id: string }>();
@@ -25,7 +22,8 @@ export default function AgentsPage() {
   const canStart = project.data?.dataset?.profiling_status === "profiled" && !active;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
+      <div className="kicker">{sectionKicker("agents")}</div>
       <Card>
         <SectionHeader
           title="Agent Activity"
@@ -43,13 +41,14 @@ export default function AgentsPage() {
         )}
         {!activity.data && <LoadingBlock lines={6} />}
 
-        <div className="divide-y divide-line">
-          {activity.data?.agents.map((agent) => (
-            <AgentRow key={agent.agent} agent={agent}
+        {/* Numbered steps joined by a 1px ink rule. */}
+        <ol className="relative mt-2">
+          {activity.data?.agents.map((agent, index, all) => (
+            <AgentRow key={agent.agent} agent={agent} step={index + 1} last={index === all.length - 1}
                       open={expanded === agent.agent}
                       onToggle={() => setExpanded(expanded === agent.agent ? null : agent.agent)} />
           ))}
-        </div>
+        </ol>
       </Card>
 
       <Card>
@@ -61,82 +60,99 @@ export default function AgentsPage() {
   );
 }
 
+function StepMarker({ status }: { status: AgentActivityEntry["status"] }) {
+  if (status === "running") {
+    return <span className="block h-2.5 w-2.5 animate-pulse-soft rounded-full bg-accent" aria-hidden />;
+  }
+  if (status === "complete") return <span className="block h-2.5 w-2.5 bg-ink-800" aria-hidden />;
+  if (status === "failed") return <span className="block h-2.5 w-2.5 bg-accent" aria-hidden />;
+  return <span className="block h-2.5 w-2.5 border border-ink-400 bg-elevated" aria-hidden />;
+}
+
 function AgentRow({
-  agent, open, onToggle,
-}: { agent: AgentActivityEntry; open: boolean; onToggle: () => void }) {
-  const tone = statusTone(agent.status);
+  agent, step, last, open, onToggle,
+}: { agent: AgentActivityEntry; step: number; last: boolean; open: boolean; onToggle: () => void }) {
   const hasDetail = !!agent.detail;
+  const detailId = `agent-detail-${agent.agent}`;
 
   return (
-    <div className="py-3.5">
-      <button onClick={onToggle} disabled={!hasDetail}
-              className="flex w-full items-start gap-3 text-left disabled:cursor-default">
-        <span className={`mt-0.5 w-4 shrink-0 text-center font-mono text-sm ${
-          tone === "positive" ? "text-positive" : tone === "critical" ? "text-critical"
-            : tone === "accent" ? "text-accent" : "text-ink-300"}`}>
-          {STATUS_GLYPH[agent.status] ?? "○"}
-        </span>
+    <li className="relative grid grid-cols-[44px_1fr] gap-x-3">
+      {/* connector */}
+      {!last && <span aria-hidden className="absolute bottom-0 left-[21px] top-8 w-px bg-ink-800" />}
+      <div className="relative z-10 flex flex-col items-center pt-3">
+        <span className="font-mono text-[13px] font-bold text-ink-900">{String(step).padStart(2, "0")}</span>
+        <span className="mt-1.5 bg-elevated p-0.5"><StepMarker status={agent.status} /></span>
+      </div>
 
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[13.5px] font-semibold text-ink-900">{agent.name}</span>
-            {agent.status === "running" && <StatusDot tone="accent" pulse />}
-            {agent.run_count > 1 && <Pill>{agent.run_count} runs</Pill>}
-            {agent.reasoning_source === "llm_augmented" && <Pill tone="accent">LLM-augmented</Pill>}
-            {agent.reasoning_source === "deterministic" && agent.status === "complete" && (
-              <Pill>Deterministic</Pill>
-            )}
+      <div className={`min-w-0 py-3 ${last ? "" : "border-b border-line-soft"}`}>
+        <button onClick={onToggle} disabled={!hasDetail} aria-expanded={hasDetail ? open : undefined}
+                aria-controls={hasDetail ? detailId : undefined}
+                className="flex w-full items-start gap-3 rounded-sm text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-800 disabled:cursor-default">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[15px] font-semibold text-ink-900">{agent.name}</span>
+              {agent.status === "running" && <Pill tone="accent">running</Pill>}
+              {agent.status === "failed" && <Pill tone="critical">failed</Pill>}
+              {agent.status === "skipped" && <Pill>skipped</Pill>}
+              {agent.run_count > 1 && <Pill>{agent.run_count} runs</Pill>}
+              {agent.reasoning_source === "llm_augmented" && <Pill tone="positive">LLM-augmented</Pill>}
+              {agent.reasoning_source === "deterministic" && agent.status === "complete" && (
+                <Pill>Deterministic</Pill>
+              )}
+            </div>
+            <p className="mt-1 text-[14px] leading-relaxed text-ink-700">
+              {agent.status === "pending" ? "Waiting" : agent.summary || agent.current_task}
+            </p>
+            {agent.error && <p className="mt-1 text-[13px] text-accent-ink">{agent.error}</p>}
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-ink-500">
+              <span className="font-sans text-[12px]">{agent.role}</span>
+              {agent.finished_at && <span>{timeOfDay(agent.finished_at)}</span>}
+              {agent.duration_ms != null && <span>{seconds(agent.duration_ms / 1000)}</span>}
+              {agent.iteration != null && <span>iteration {agent.iteration}</span>}
+            </div>
           </div>
-          <p className="mt-1 text-[13px] leading-relaxed text-ink-600">
-            {agent.status === "pending" ? "Waiting" : agent.summary || agent.current_task}
-          </p>
-          {agent.error && <p className="mt-1 text-xs text-critical">{agent.error}</p>}
-          <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-2xs text-ink-400">
-            <span>{agent.role}</span>
-            {agent.finished_at && <span className="tabular">{timeOfDay(agent.finished_at)}</span>}
-            {agent.duration_ms != null && <span className="tabular">{seconds(agent.duration_ms / 1000)}</span>}
-            {agent.iteration != null && <span>iteration {agent.iteration}</span>}
-          </div>
-        </div>
 
-        {hasDetail && (
-          <span className="mt-1 shrink-0 text-xs text-ink-400">{open ? "Hide" : "Inspect"}</span>
-        )}
-      </button>
+          {hasDetail && (
+            <span className="mt-1 shrink-0 text-[13px] text-ink-700 underline underline-offset-2">{open ? "Hide" : "Inspect"}</span>
+          )}
+        </button>
 
-      {open && agent.detail && <AgentDetail agent={agent} />}
-    </div>
+        {open && agent.detail && <div id={detailId}><AgentDetail agent={agent} /></div>}
+      </div>
+    </li>
   );
 }
 
 function AgentDetail({ agent }: { agent: AgentActivityEntry }) {
   const detail = agent.detail!;
   return (
-    <div className="mt-3.5 ml-7 animate-slide-in space-y-4 rounded-lg border border-line bg-sunken p-4">
+    <div className="mt-3.5 animate-slide-in space-y-4 rounded-sm border border-line bg-elevated p-4">
       {/* Only concise decision rationale, evidence and findings are exposed -
           never the model's private chain of thought. */}
       {detail.rationale.length > 0 && (
         <section>
-          <h4 className="text-2xs font-semibold uppercase tracking-[0.09em] text-ink-400">Decision rationale</h4>
-          <ul className="mt-1.5 space-y-1.5">
+          <h4><Label>Decision rationale</Label></h4>
+          <ol className="mt-1.5 space-y-1.5">
             {detail.rationale.map((line, index) => (
-              <li key={index} className="text-[13px] leading-relaxed text-ink-700">{line}</li>
+              <li key={index} className="flex gap-2 font-serif text-[15px] leading-relaxed text-ink-800">
+                <span className="font-mono text-[12px] leading-[1.9] text-ink-500">{index + 1}.</span>{line}
+              </li>
             ))}
-          </ul>
+          </ol>
         </section>
       )}
 
       {detail.evidence.length > 0 && (
         <section>
-          <h4 className="text-2xs font-semibold uppercase tracking-[0.09em] text-ink-400">Evidence</h4>
-          <div className="mt-1.5 overflow-hidden rounded border border-line">
+          <h4><Label>Evidence</Label></h4>
+          <div className="mt-1.5 border-y border-ink-800 font-mono text-[12px]">
             {detail.evidence.slice(0, 12).map((item, index) => (
               <div key={index}
-                   className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 border-b border-line bg-elevated px-3 py-1.5 last:border-b-0">
-                <span className="font-mono text-[12px] text-ink-600">{item.metric}</span>
-                <span className="tabular text-[12.5px] font-medium text-ink-900">{String(item.value)}</span>
-                <span className="text-2xs text-ink-400">{item.source}</span>
-                {item.note && <span className="w-full text-2xs leading-relaxed text-ink-500">{item.note}</span>}
+                   className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 border-b border-line-soft py-1.5 last:border-b-0">
+                <span className="text-ink-600">{item.metric}</span>
+                <span className="font-bold text-ink-900">{String(item.value)}</span>
+                <span className="text-ink-500">{item.source}</span>
+                {item.note && <span className="w-full font-sans text-xs leading-relaxed text-ink-600">{item.note}</span>}
               </div>
             ))}
           </div>
@@ -145,26 +161,26 @@ function AgentDetail({ agent }: { agent: AgentActivityEntry }) {
 
       {detail.findings.length > 0 && (
         <section>
-          <h4 className="text-2xs font-semibold uppercase tracking-[0.09em] text-ink-400">Findings</h4>
-          <div className="mt-1.5 space-y-2">
+          <h4><Label>Findings</Label></h4>
+          <div className="mt-1.5 border-y border-ink-800">
             {detail.findings.map((finding, index) => (
-              <div key={index} className="rounded border border-line bg-elevated p-3">
+              <div key={index} className="border-b border-line-soft py-2.5 last:border-b-0">
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                  <span className="text-[13px] font-medium text-ink-900">{finding.title}</span>
+                  <span className="text-[14px] font-semibold text-ink-900">{finding.title}</span>
                   <div className="flex shrink-0 gap-1.5">
                     {finding.blocking && <Pill tone="critical">blocking</Pill>}
                     <Pill tone={severityTone(finding.severity)}>{finding.severity}</Pill>
                   </div>
                 </div>
-                <p className="mt-1 text-xs leading-relaxed text-ink-600">{finding.detail}</p>
+                <p className="mt-1 font-serif text-[15px] leading-relaxed text-ink-700">{finding.detail}</p>
                 {finding.evidence && (
-                  <p className="mt-1.5 text-xs leading-relaxed text-ink-500">
-                    <span className="font-medium text-ink-600">Evidence: </span>{finding.evidence}
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-ink-600">
+                    <span className="font-semibold text-ink-800">Evidence: </span>{finding.evidence}
                   </p>
                 )}
                 {finding.recommendation && (
-                  <p className="mt-1 text-xs leading-relaxed text-ink-500">
-                    <span className="font-medium text-ink-600">Recommendation: </span>{finding.recommendation}
+                  <p className="mt-1 text-[13px] leading-relaxed text-ink-600">
+                    <span className="font-semibold text-ink-800">Recommendation: </span>{finding.recommendation}
                   </p>
                 )}
               </div>
@@ -175,16 +191,16 @@ function AgentDetail({ agent }: { agent: AgentActivityEntry }) {
 
       {detail.tool_calls.length > 0 && (
         <section>
-          <h4 className="text-2xs font-semibold uppercase tracking-[0.09em] text-ink-400">Tool calls</h4>
+          <h4><Label>Tool calls</Label></h4>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
             {detail.tool_calls.map((call, index) => (
               <span key={index}
-                    className={`inline-flex items-center gap-1.5 rounded border px-2 py-0.5 font-mono text-[11px] ${
-                      call.status === "ok" ? "border-line bg-elevated text-ink-600"
-                        : "border-[color-mix(in_srgb,var(--critical)_30%,var(--line))] text-critical"}`}
+                    className={`inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 font-mono text-[11px] ${
+                      call.status === "ok" ? "border-line bg-elevated text-ink-700"
+                        : "border-accent text-accent-ink"}`}
                     title={call.error || call.summary}>
                 {call.tool}
-                <span className="tabular text-ink-400">{call.duration_ms}ms</span>
+                <span className="text-ink-500">{call.duration_ms}ms</span>
               </span>
             ))}
           </div>
@@ -193,11 +209,11 @@ function AgentDetail({ agent }: { agent: AgentActivityEntry }) {
 
       {agent.history.length > 1 && (
         <section>
-          <h4 className="text-2xs font-semibold uppercase tracking-[0.09em] text-ink-400">Run history</h4>
+          <h4><Label>Run history</Label></h4>
           <div className="mt-1.5 space-y-1">
             {agent.history.map((run, index) => (
               <div key={index} className="flex items-baseline gap-2 text-xs">
-                <span className="tabular text-ink-400">iteration {run.iteration}</span>
+                <span className="tabular text-ink-500">iteration {run.iteration}</span>
                 <Pill tone={statusTone(run.status)}>{run.status}</Pill>
                 <span className="truncate text-ink-600">{run.summary}</span>
               </div>
@@ -213,22 +229,18 @@ function ToolCatalog() {
   const { data } = useApi(() => api.getTools(), []);
   if (!data) return <LoadingBlock lines={3} />;
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {Object.entries(data.categories).map(([category, tools]) => (
-        <div key={category}>
-          <div className="text-2xs font-semibold uppercase tracking-[0.09em] text-ink-400">
-            {titleCase(category)} tools
-          </div>
-          <ul className="mt-2 space-y-1.5">
-            {tools.map((tool) => (
-              <li key={tool.name} title={tool.description}
-                  className="rounded border border-line bg-sunken px-2 py-1 font-mono text-[11.5px] text-ink-700">
-                {tool.name}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
+    <Table>
+      <thead><tr><Th>Category</Th><Th>Tool</Th><Th>Description</Th></tr></thead>
+      <tbody>
+        {Object.entries(data.categories).flatMap(([category, tools]) =>
+          tools.map((tool, index) => (
+            <tr key={tool.name}>
+              <Td className="whitespace-nowrap text-ink-600">{index === 0 ? titleCase(category) : ""}</Td>
+              <Td><span className="font-mono text-[12px] text-ink-900">{tool.name}</span></Td>
+              <Td className="text-[13px] text-ink-700">{tool.description}</Td>
+            </tr>
+          )))}
+      </tbody>
+    </Table>
   );
 }

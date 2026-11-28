@@ -7,8 +7,9 @@ import { useApi } from "@/lib/hooks";
 import type { ReportSection } from "@/lib/types";
 import { Timeline } from "@/components/Timeline";
 import {
-  Button, Card, EmptyState, LoadingBlock, Pill, SectionHeader, Table, Td, Th, severityTone,
+  Button, Callout, Card, EmptyState, Label, LoadingBlock, Pill, Table, Td, Th, severityTone,
 } from "@/components/ui";
+import { sectionKicker } from "@/components/projectSections";
 import { count, formatMetricValue, metric, percent, seconds } from "@/lib/format";
 
 export default function ReportPage() {
@@ -22,7 +23,7 @@ export default function ReportPage() {
     return (
       <EmptyState title="No report yet"
                   description="A research report is generated automatically when the multi-agent analysis completes."
-                  action={<Button size="sm" onClick={async () => {
+                  action={<Button onClick={async () => {
                     setBusy(true);
                     try { await api.getReport(id, true); await refresh(); } finally { setBusy(false); }
                   }} disabled={busy}>{busy ? "Generating…" : "Generate now"}</Button>} />
@@ -40,61 +41,64 @@ export default function ReportPage() {
   }
 
   return (
-    <div className="space-y-5">
-      <Card>
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="min-w-0">
-            <h1 className="text-lg font-semibold tracking-tight text-ink-900">{data.title}</h1>
-            <p className="mt-1 text-xs text-ink-500">
-              Version {data.version} · generated from persisted artefacts only
-            </p>
-          </div>
-          <div className="flex gap-2">
+    <div className="space-y-8">
+      <div className="flex flex-wrap items-start justify-between gap-6">
+        <div className="min-w-0 max-w-[780px]">
+          <div className="kicker">{sectionKicker("report")}</div>
+          <h1 className="mt-3 font-serif text-[34px] font-semibold leading-[1.15] tracking-[-0.01em] text-ink-900 md:text-[42px]">
+            {data.title}
+          </h1>
+          <p className="mt-2 font-mono text-[12px] uppercase tracking-[0.08em] text-ink-500">
+            Version {data.version} · generated from persisted artefacts only
+          </p>
+        </div>
+        <Callout title="Export" className="w-full sm:w-auto">
+          <div className="flex flex-wrap gap-2">
             <Button size="sm" variant="secondary" onClick={async () => {
               await navigator.clipboard.writeText(data.markdown);
               setCopied(true);
               setTimeout(() => setCopied(false), 1800);
             }}>{copied ? "Copied" : "Copy Markdown"}</Button>
-            <Button size="sm" variant="secondary" onClick={download}>Download .md</Button>
+            <Button size="sm" variant="dark" onClick={download}>Download .md</Button>
             <Button size="sm" onClick={async () => {
               setBusy(true);
               try { await api.getReport(id, true); await refresh(); } finally { setBusy(false); }
             }} disabled={busy}>{busy ? "Regenerating…" : "Regenerate"}</Button>
           </div>
-        </div>
+        </Callout>
+      </div>
 
-        <div className="mt-5 grid grid-cols-2 gap-5 border-t border-line pt-4 sm:grid-cols-4">
-          <div>
-            <div className="text-2xs font-semibold uppercase tracking-[0.09em] text-ink-400">Initial recommendation</div>
-            <div className="mt-1 text-[14px] font-semibold text-ink-600">{data.initial_recommendation ?? "—"}</div>
-          </div>
-          <div>
-            <div className="text-2xs font-semibold uppercase tracking-[0.09em] text-ink-400">Final recommendation</div>
-            <div className="mt-1 text-[14px] font-semibold text-ink-900">{data.final_recommendation ?? "—"}</div>
-          </div>
-          <div>
-            <div className="text-2xs font-semibold uppercase tracking-[0.09em] text-ink-400">Decision changed</div>
-            <div className="mt-1">
-              <Pill tone={data.decision_changed ? "caution" : "positive"}>
-                {data.decision_changed ? "Yes — revised" : "No — validated"}
-              </Pill>
-            </div>
-          </div>
-          <div>
-            <div className="text-2xs font-semibold uppercase tracking-[0.09em] text-ink-400">Iterations</div>
-            <div className="tabular mt-1 text-[14px] font-semibold text-ink-900">{data.summary.iterations}</div>
-          </div>
+      <dl className="rule-top rule-bottom grid grid-cols-2 gap-5 py-4 sm:grid-cols-4">
+        <div>
+          <dt><Label>Initial recommendation</Label></dt>
+          <dd className="mt-1 font-serif text-[17px] font-semibold text-ink-500">{data.initial_recommendation ?? "—"}</dd>
         </div>
-      </Card>
+        <div>
+          <dt><Label>Final recommendation</Label></dt>
+          <dd className="mt-1 font-serif text-[17px] font-semibold text-ink-900">{data.final_recommendation ?? "—"}</dd>
+        </div>
+        <div>
+          <dt><Label>Decision changed</Label></dt>
+          <dd className="mt-1.5">
+            <Pill tone={data.decision_changed ? "caution" : "positive"}>
+              {data.decision_changed ? "Yes — revised" : "No — validated"}
+            </Pill>
+          </dd>
+        </div>
+        <div>
+          <dt><Label>Iterations</Label></dt>
+          <dd className="mt-1 font-mono text-[17px] font-bold text-ink-900">{data.summary.iterations}</dd>
+        </div>
+      </dl>
 
-      <div className="grid gap-5 lg:grid-cols-[200px_1fr]">
-        <nav className="sticky top-20 hidden h-fit lg:block">
-          <div className="text-2xs font-semibold uppercase tracking-[0.09em] text-ink-400">Contents</div>
+      <div className="grid gap-8 lg:grid-cols-[200px_1fr]">
+        <nav aria-label="Report contents" className="sticky top-24 hidden h-fit lg:block">
+          <Label className="font-bold text-ink-900">Contents</Label>
           <ol className="mt-2 space-y-1">
             {data.sections.map((section, index) => (
               <li key={section.key}>
-                <a href={`#${section.key}`} className="flex gap-2 py-0.5 text-xs text-ink-500 hover:text-accent">
-                  <span className="tabular text-ink-300">{String(index + 1).padStart(2, "0")}</span>
+                <a href={`#${section.key}`} className="flex gap-2 py-0.5 text-[13px] text-ink-600 hover:text-accent-ink hover:underline">
+                  <span className="font-mono text-ink-500">{String(index + 1).padStart(2, "0")}</span>
                   {section.title}
                 </a>
               </li>
@@ -102,16 +106,17 @@ export default function ReportPage() {
           </ol>
         </nav>
 
-        <div className="space-y-4">
-          {data.sections.map((section) => (
-            <Card key={section.key} as="section" className="scroll-mt-20">
-              <div id={section.key} />
-              <h2 className="text-[15px] font-semibold tracking-tight text-ink-900">{section.title}</h2>
-              <p className="mt-2 text-[13px] leading-relaxed text-ink-600">{section.body}</p>
+        <article className="mx-auto w-full max-w-[760px] rounded-sm border border-line bg-elevated px-6 py-8 md:px-12 md:py-10">
+          {data.sections.map((section, index) => (
+            <section key={section.key} id={section.key} className="scroll-mt-24 [&+&]:mt-10">
+              <div className="prose-report">
+                <h2><span className="text-ink-500">{String(index + 1).padStart(2, "0")}</span> · {section.title}</h2>
+                <p>{section.body}</p>
+              </div>
               <SectionData section={section} />
-            </Card>
+            </section>
           ))}
-        </div>
+        </article>
       </div>
     </div>
   );
@@ -126,11 +131,11 @@ function SectionData({ section }: { section: ReportSection }) {
       return (
         <>
           {Array.isArray(data.warnings) && data.warnings.length > 0 && (
-            <ul className="mt-3 space-y-1.5">
+            <ul className="mt-3 border-y border-ink-800">
               {data.warnings.map((warning: any, index: number) => (
-                <li key={index} className="flex gap-2.5">
+                <li key={index} className="flex gap-3 border-b border-line-soft py-2 last:border-b-0">
                   <Pill tone={severityTone(warning.severity)} className="mt-0.5 shrink-0">{warning.severity}</Pill>
-                  <span className="text-xs leading-relaxed text-ink-600">{warning.message}</span>
+                  <span className="text-[14px] leading-relaxed text-ink-800">{warning.message}</span>
                 </li>
               ))}
             </ul>
@@ -142,7 +147,7 @@ function SectionData({ section }: { section: ReportSection }) {
                 {data.target_relationships.map((rel: any) => (
                   <tr key={rel.feature}>
                     <Td><span className="font-mono text-[12.5px]">{rel.feature}</span></Td>
-                    <Td><span className="text-xs text-ink-500">{rel.statistic.replace(/_/g, " ")}</span></Td>
+                    <Td><span className="text-ink-600">{rel.statistic.replace(/_/g, " ")}</span></Td>
                     <Td align="right" mono>{metric(rel.value, 3)}</Td>
                   </tr>
                 ))}
@@ -161,20 +166,20 @@ function SectionData({ section }: { section: ReportSection }) {
               {(data.candidates ?? []).map((candidate: any) => (
                 <tr key={candidate.algorithm}>
                   <Td><span className="font-medium text-ink-900">{candidate.name}</span></Td>
-                  <Td><span className="text-xs text-ink-500">{candidate.library}</span></Td>
+                  <Td><span className="text-ink-600">{candidate.library}</span></Td>
                   <Td align="right" mono>{metric(candidate.suitability, 2)}</Td>
-                  <Td className="max-w-[420px] text-xs">{candidate.why_appropriate?.[0] ?? "—"}</Td>
+                  <Td className="max-w-[420px]">{candidate.why_appropriate?.[0] ?? "—"}</Td>
                 </tr>
               ))}
             </tbody>
           </Table>
           {Array.isArray(data.excluded) && data.excluded.length > 0 && (
-            <div className="mt-3 border-t border-line pt-3">
-              <div className="text-2xs font-semibold uppercase tracking-[0.09em] text-ink-400">Excluded</div>
+            <div className="mt-4">
+              <Label>Excluded</Label>
               <ul className="mt-1.5 space-y-1">
                 {data.excluded.map((item: any) => (
-                  <li key={item.algorithm} className="text-xs leading-relaxed text-ink-500">
-                    <span className="font-medium text-ink-600">{item.name}: </span>{item.reason}
+                  <li key={item.algorithm} className="text-[13px] leading-relaxed text-ink-600">
+                    <span className="font-semibold text-ink-800">{item.name}: </span>{item.reason}
                   </li>
                 ))}
               </ul>
@@ -185,22 +190,22 @@ function SectionData({ section }: { section: ReportSection }) {
 
     case "agent_analysis":
       return (
-        <div className="mt-3 space-y-2.5">
+        <div className="mt-3 border-y border-ink-800">
           {(data.agents ?? []).map((agent: any) => (
-            <div key={agent.agent} className="rounded border border-line bg-sunken p-3">
+            <div key={agent.agent} className="border-b border-line-soft py-3 last:border-b-0">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-[13px] font-semibold text-ink-900">
                   {agent.agent.replace(/_/g, " ").replace(/\b\w/g, (c: string) => c.toUpperCase())}
                 </span>
-                <Pill tone={agent.reasoning_source === "llm_augmented" ? "accent" : "neutral"}>
+                <Pill tone={agent.reasoning_source === "llm_augmented" ? "positive" : "neutral"}>
                   {agent.reasoning_source === "llm_augmented" ? "LLM-augmented" : "Deterministic"}
                 </Pill>
               </div>
-              <p className="mt-1 text-xs leading-relaxed text-ink-600">{agent.summary}</p>
+              <p className="mt-1 font-serif text-[15px] leading-relaxed text-ink-800">{agent.summary}</p>
               {agent.rationale?.length > 0 && (
                 <ul className="mt-2 space-y-1">
                   {agent.rationale.slice(0, 3).map((line: string, index: number) => (
-                    <li key={index} className="text-xs leading-relaxed text-ink-500">· {line}</li>
+                    <li key={index} className="text-[13px] leading-relaxed text-ink-600">— {line}</li>
                   ))}
                 </ul>
               )}
@@ -211,20 +216,20 @@ function SectionData({ section }: { section: ReportSection }) {
 
     case "adversarial_verification":
       return (
-        <div className="mt-3 space-y-2.5">
+        <div className="mt-3 border-y border-ink-800">
           {(data.challenges ?? []).map((challenge: any, index: number) => (
-            <div key={index} className="rounded border border-line bg-sunken p-3">
+            <div key={index} className="border-b border-line-soft py-3 last:border-b-0">
               <div className="flex flex-wrap items-start justify-between gap-2">
-                <span className="text-[13px] font-medium text-ink-900">{challenge.challenge}</span>
+                <span className="font-serif text-[15px] font-semibold text-ink-900">{challenge.challenge}</span>
                 <div className="flex shrink-0 gap-1.5">
                   {challenge.blocking && <Pill tone="critical">blocking</Pill>}
                   <Pill tone={severityTone(challenge.severity)}>{challenge.severity}</Pill>
                 </div>
               </div>
-              <dl className="mt-2 space-y-1 text-xs leading-relaxed">
-                <div><dt className="inline font-medium text-ink-600">Risk: </dt><dd className="inline text-ink-500">{challenge.risk}</dd></div>
-                <div><dt className="inline font-medium text-ink-600">Evidence: </dt><dd className="inline text-ink-500">{challenge.evidence}</dd></div>
-                <div><dt className="inline font-medium text-ink-600">Recommendation: </dt><dd className="inline text-ink-500">{challenge.recommendation}</dd></div>
+              <dl className="mt-2 space-y-1 text-[13px] leading-relaxed">
+                <div><dt className="inline font-semibold text-ink-800">Risk: </dt><dd className="inline text-ink-600">{challenge.risk}</dd></div>
+                <div><dt className="inline font-semibold text-ink-800">Evidence: </dt><dd className="inline text-ink-600">{challenge.evidence}</dd></div>
+                <div><dt className="inline font-semibold text-ink-800">Recommendation: </dt><dd className="inline text-ink-600">{challenge.recommendation}</dd></div>
               </dl>
             </div>
           ))}
@@ -237,7 +242,7 @@ function SectionData({ section }: { section: ReportSection }) {
           {(data.experiments ?? []).map((experiment: any) => (
             <div key={experiment.id}>
               <div className="mb-1.5 flex items-center gap-2">
-                <span className="text-[13px] font-semibold text-ink-800">{experiment.name}</span>
+                <span className="text-[14px] font-semibold text-ink-900">{experiment.name}</span>
                 <Pill>{experiment.status}</Pill>
               </div>
               <Table>
@@ -253,11 +258,11 @@ function SectionData({ section }: { section: ReportSection }) {
                     <tr key={model.id}>
                       <Td mono>{model.rank ?? "—"}</Td>
                       <Td><span className="font-medium text-ink-900">{model.name}</span></Td>
-                      <Td><span className="text-xs text-ink-500">{model.library}</span></Td>
+                      <Td><span className="text-ink-600">{model.library}</span></Td>
                       <Td align="right" mono>
                         {model.status === "complete"
                           ? formatMetricValue(experiment.primary_metric, model.primary_score)
-                          : <span className="text-xs text-ink-400">{model.status}</span>}
+                          : <span className="text-ink-500">{model.status}</span>}
                       </Td>
                       <Td align="right" mono>{formatMetricValue(experiment.primary_metric, model.holdout_score)}</Td>
                       <Td align="right" mono>{metric(model.cv_std, 3)}</Td>
@@ -273,13 +278,11 @@ function SectionData({ section }: { section: ReportSection }) {
 
     case "self_reflection":
       return (
-        <div className="mt-3 space-y-2.5">
+        <div className="mt-3 border-y border-ink-800">
           {(data.reflections ?? []).map((reflection: any) => (
-            <div key={reflection.iteration} className="rounded border border-line bg-sunken p-3">
+            <div key={reflection.iteration} className="border-b border-line-soft py-3 last:border-b-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-2xs font-semibold uppercase tracking-[0.08em] text-ink-400">
-                  Iteration {reflection.iteration}
-                </span>
+                <Label>Iteration {reflection.iteration}</Label>
                 <Pill tone={reflection.supported ? "positive" : "caution"}>
                   {reflection.supported ? "Supported: YES" : "Supported: NO"}
                 </Pill>
@@ -288,9 +291,9 @@ function SectionData({ section }: { section: ReportSection }) {
                 </Pill>
                 {reflection.triggered_new_iteration && <Pill tone="accent">returned to analysis</Pill>}
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-ink-600">{reflection.explanation}</p>
+              <p className="mt-2 font-serif text-[15px] leading-relaxed text-ink-800">{reflection.explanation}</p>
               {reflection.revised_algorithm && (
-                <p className="mt-1.5 text-xs text-ink-500">
+                <p className="mt-1.5 text-[13px] text-ink-600">
                   <span className="font-medium text-ink-600">{reflection.original_algorithm}</span>
                   {" → "}
                   <span className="font-medium text-ink-800">{reflection.revised_algorithm}</span>
@@ -303,26 +306,26 @@ function SectionData({ section }: { section: ReportSection }) {
 
     case "final_recommendation":
       return (
-        <div className="mt-3 grid gap-3 md:grid-cols-2">
+        <div className="mt-3 grid md:grid-cols-2">
           {["initial", "final"].map((stage) => {
             const rec = data[stage];
             if (!rec) return null;
             return (
               <div key={stage}
-                   className={`rounded-lg border p-4 ${stage === "final" ? "border-accent/40 bg-accent-soft" : "border-line bg-sunken"}`}>
-                <div className="text-2xs font-semibold uppercase tracking-[0.09em] text-ink-400">
-                  {stage === "final" ? "Final" : "Initial"}
-                </div>
-                <div className="mt-1 text-lg font-semibold text-ink-900">{rec.algorithm_name}</div>
-                <div className="tabular mt-0.5 text-xs text-ink-500">
+                   className={stage === "final" ? "border-t-2 border-accent py-4 md:pl-6" : "border-ink-800 py-4 pr-6 md:border-r"}>
+                <Label>{stage === "final" ? "Final" : "Initial"}</Label>
+                <div className={`mt-1 font-serif text-[20px] font-semibold ${stage === "final" ? "text-ink-900" : "text-ink-500"}`}>{rec.algorithm_name}</div>
+                <div className="mt-0.5 font-mono text-[12px] text-ink-500">
                   {percent(rec.confidence, 0)} confidence · {rec.library}
                 </div>
                 {stage === "final" && rec.justifications?.length > 0 && (
-                  <ul className="mt-2.5 space-y-1 border-t border-line pt-2">
+                  <ol className="mt-2.5 space-y-1 border-t border-line-soft pt-2">
                     {rec.justifications.map((line: string, index: number) => (
-                      <li key={index} className="text-xs leading-relaxed text-ink-600">· {line}</li>
+                      <li key={index} className="flex gap-2 font-serif text-[15px] leading-relaxed text-ink-800">
+                        <span className="font-mono text-[12px] leading-[1.9] text-ink-500">{index + 1}.</span>{line}
+                      </li>
                     ))}
-                  </ul>
+                  </ol>
                 )}
               </div>
             );
@@ -334,8 +337,8 @@ function SectionData({ section }: { section: ReportSection }) {
       return (
         <ul className="mt-3 space-y-1.5">
           {(data.limitations ?? []).map((item: string, index: number) => (
-            <li key={index} className="flex gap-2.5 text-xs leading-relaxed text-ink-600">
-              <span className="mt-[6px] h-1 w-1 shrink-0 rounded-full bg-caution" />
+            <li key={index} className="flex gap-2.5 font-serif text-[15px] leading-relaxed text-ink-800">
+              <span aria-hidden className="text-ink-500">—</span>
               <span>{item}</span>
             </li>
           ))}
@@ -386,9 +389,9 @@ function SectionData({ section }: { section: ReportSection }) {
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 border-b border-line py-1">
-      <dt className="text-ink-500">{label}</dt>
-      <dd className="tabular font-medium text-ink-800">{value}</dd>
+    <div className="flex items-baseline justify-between gap-4 border-b border-line-soft py-1.5">
+      <dt className="text-ink-600">{label}</dt>
+      <dd className="tabular text-ink-900">{value}</dd>
     </div>
   );
 }

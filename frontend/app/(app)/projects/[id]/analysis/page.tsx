@@ -4,9 +4,10 @@ import { useParams } from "next/navigation";
 import { api } from "@/lib/api";
 import { isProjectActive, useApi } from "@/lib/hooks";
 import {
-  Button, Card, EmptyState, LoadingBlock, Pill, ProgressBar, SectionHeader,
-  Stat, Table, Td, Th, severityTone,
+  Button, Card, EmptyState, Figure, Label, LoadingBlock, NoteMarker, Pill, ProgressBar, SectionHeader,
+  Stat, StatGroup, Table, TableCaption, Td, Th, severityTone,
 } from "@/components/ui";
+import { sectionKicker } from "@/components/projectSections";
 import { FeatureAssociationChart } from "@/components/charts";
 import { count, metric, percent, taskLabel, titleCase } from "@/lib/format";
 
@@ -32,9 +33,11 @@ export default function AnalysisPage() {
   }
 
   const canStart = project.data.dataset.profiling_status === "profiled" && !active;
+  let highIndex = 0;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
+      <div className="kicker">{sectionKicker("analysis")}</div>
       <Card>
         <SectionHeader
           title="Analysis status"
@@ -53,18 +56,18 @@ export default function AnalysisPage() {
             </div>
           ) : undefined}
         />
-        <div className="grid grid-cols-2 gap-5 sm:grid-cols-4">
-          <Stat label="Stage" value={<span className="text-lg">{titleCase(analysis.data?.status ?? "—")}</span>} />
+        <StatGroup>
+          <Stat label="Stage" value={<span className="font-sans text-lg font-semibold">{titleCase(analysis.data?.status ?? "—")}</span>} />
           <Stat label="Iteration" value={analysis.data?.iteration ?? 0} />
           <Stat label="Agents complete"
                 value={`${analysis.data?.agents_completed.length ?? 0}/${analysis.data?.agents_expected.length ?? 7}`} />
-          <Stat label="Detected task" value={<span className="text-lg">{taskLabel(analysis.data?.detected_task)}</span>}
-                sub={analysis.data?.task_confidence != null ? `${percent(analysis.data.task_confidence, 0)} confidence` : undefined} />
-        </div>
+          <Stat label="Detected task" value={<span className="font-serif text-lg font-semibold">{taskLabel(analysis.data?.detected_task)}</span>}
+                sub={analysis.data?.task_confidence != null ? <span className="font-mono">{percent(analysis.data.task_confidence, 0)} confidence</span> : undefined} />
+        </StatGroup>
         {active && <ProgressBar className="mt-4" value={analysis.data?.progress ?? 0} />}
       </Card>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <SectionHeader title="Dataset Analyst findings"
                          description={analyst?.summary || "The Dataset Analyst has not run yet."} />
@@ -73,18 +76,19 @@ export default function AnalysisPage() {
             <>
               <div className="space-y-2.5">
                 {analyst.detail.rationale.map((line, index) => (
-                  <p key={index} className="text-[13px] leading-relaxed text-ink-600">{line}</p>
+                  <p key={index} className="font-serif text-[15px] leading-relaxed text-ink-800">{line}</p>
                 ))}
               </div>
-              <div className="mt-4 space-y-2 border-t border-line pt-3">
+              <div className="mt-4 border-t border-line-soft">
                 {analyst.detail.findings.slice(0, 8).map((finding, index) => (
-                  <div key={index} className="flex gap-2.5">
+                  <div key={index} className="flex gap-2.5 border-b border-line-soft py-2.5 last:border-b-0">
+                    {finding.severity === "high" && <NoteMarker n={++highIndex} tone="red" />}
                     <Pill tone={severityTone(finding.severity)} className="mt-0.5 shrink-0">
                       {finding.severity}
                     </Pill>
                     <div className="min-w-0">
-                      <div className="text-[13px] font-medium text-ink-800">{finding.title}</div>
-                      <p className="mt-0.5 text-xs leading-relaxed text-ink-500">{finding.detail}</p>
+                      <div className="text-[14px] font-semibold text-ink-900">{finding.title}</div>
+                      <p className="mt-0.5 font-serif text-[15px] leading-relaxed text-ink-700">{finding.detail}</p>
                     </div>
                   </div>
                 ))}
@@ -98,25 +102,27 @@ export default function AnalysisPage() {
                          description={classifier?.summary || "The Task Classifier has not run yet."} />
           {profile && (
             <>
-              <div className="rounded-lg border border-line bg-sunken p-4">
-                <div className="text-2xs font-semibold uppercase tracking-[0.09em] text-ink-400">Detected task</div>
-                <div className="mt-1 text-xl font-semibold uppercase tracking-tight text-ink-900">
+              <div className="rule-top rule-bottom py-4">
+                <Label>Detected task</Label>
+                <div className="mt-1 font-serif text-[26px] font-semibold leading-tight text-ink-900">
                   {taskLabel(profile.task)}
                 </div>
                 <div className="mt-3 flex items-baseline gap-2">
-                  <span className="text-2xs font-semibold uppercase tracking-[0.09em] text-ink-400">Confidence</span>
-                  <span className="tabular text-lg font-semibold text-accent">{percent(profile.task_confidence, 0)}</span>
+                  <Label>Confidence</Label>
+                  <span className="mark text-[17px] font-bold">{percent(profile.task_confidence, 0)}</span>
                 </div>
-                <p className="mt-3 border-t border-line pt-2.5 text-[13px] leading-relaxed text-ink-600">
-                  <span className="font-medium text-ink-700">Reason: </span>{profile.task_reason}
+                <p className="mt-3 border-t border-line-soft pt-2.5 font-serif text-[15px] leading-relaxed text-ink-700">
+                  <span className="font-sans text-[13px] font-semibold text-ink-900">Reason: </span>{profile.task_reason}
                 </p>
               </div>
               {classifier?.detail && classifier.detail.rationale.length > 0 && (
-                <ul className="mt-4 space-y-1.5">
+                <ol className="mt-4 space-y-1.5">
                   {classifier.detail.rationale.map((line, index) => (
-                    <li key={index} className="text-xs leading-relaxed text-ink-500">· {line}</li>
+                    <li key={index} className="flex gap-2 text-[13px] leading-relaxed text-ink-700">
+                      <span className="font-mono text-[12px] text-ink-500">{index + 1}.</span>{line}
+                    </li>
                   ))}
-                </ul>
+                </ol>
               )}
             </>
           )}
@@ -125,15 +131,15 @@ export default function AnalysisPage() {
       </div>
 
       {profile && (
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid gap-6 lg:grid-cols-2">
           <Card>
             <SectionHeader title="Structure and dimensionality" level={3} />
-            <div className="grid grid-cols-2 gap-5">
+            <StatGroup className="grid-cols-2">
               <Stat label="Usable features" value={count(profile.usable_feature_count)} />
               <Stat label="Rows per feature" value={metric(profile.samples_per_feature, 1)}
-                    tone={profile.samples_per_feature < 10 ? "caution" : "neutral"} />
-            </div>
-            <dl className="mt-4 space-y-2 border-t border-line pt-3 text-[13px]">
+                    sub={profile.samples_per_feature < 10 ? <span className="bg-highlight px-1 text-ink-900">fewer than 10</span> : undefined} />
+            </StatGroup>
+            <dl className="mt-4 space-y-2 border-t border-line-soft pt-3 text-[13px]">
               <Row label="Excluded as identifiers" value={profile.id_like_features.join(", ") || "none"} />
               <Row label="Constant / near-constant" value={profile.constant_features.join(", ") || "none"} />
               <Row label="High-cardinality categoricals" value={profile.high_cardinality_features.join(", ") || "none"} />
@@ -141,25 +147,24 @@ export default function AnalysisPage() {
             </dl>
           </Card>
 
-          <Card>
-            <SectionHeader title="Strongest measured associations" level={3}
-                           description="What the target actually correlates with, by the statistic appropriate to each variable type." />
+          <Figure number={1} title="Strongest measured associations"
+                  caption="What the target actually correlates with, by the statistic appropriate to each variable type (Pearson r, η or Cramér's V). Top ten features.">
             {profile.target_relationships.length > 0
               ? <FeatureAssociationChart relationships={profile.target_relationships} />
-              : <p className="py-6 text-center text-xs text-ink-400">No measurable associations were found.</p>}
-          </Card>
+              : <p className="py-6 text-center text-[13px] text-ink-500">No measurable associations were found.</p>}
+          </Figure>
 
           {profile.leakage_risks.length > 0 && (
             <Card className="lg:col-span-2">
               <SectionHeader title="Potential leakage"
                              description="Features so strongly tied to the target that they may encode the answer." />
-              <ul className="space-y-2">
+              <ul className="border-y-2 border-ink-800">
                 {profile.leakage_risks.map((risk, index) => (
-                  <li key={index} className="flex gap-3 rounded border border-line bg-sunken px-3 py-2.5">
+                  <li key={index} className="flex gap-3 border-b border-line-soft py-3 last:border-b-0">
                     <Pill tone={severityTone(risk.severity)} className="mt-0.5 shrink-0">{risk.severity}</Pill>
                     <div>
-                      <span className="font-mono text-[12.5px] font-medium text-ink-900">{risk.feature}</span>
-                      <p className="mt-0.5 text-xs leading-relaxed text-ink-600">{risk.reason}</p>
+                      <span className="font-mono text-[12.5px] font-bold text-ink-900">{risk.feature}</span>
+                      <p className="mt-0.5 font-serif text-[15px] leading-relaxed text-ink-700">{risk.reason}</p>
                     </div>
                   </li>
                 ))}
@@ -169,8 +174,8 @@ export default function AnalysisPage() {
 
           {profile.strong_feature_pairs.length > 0 && (
             <Card className="lg:col-span-2">
-              <SectionHeader title="Collinear feature pairs" level={3}
-                             description="|r| ≥ 0.85. Linear-model coefficients become unstable here; tree ensembles are unaffected." />
+              <SectionHeader title="Collinear feature pairs" level={3} />
+              <TableCaption number={1}>Feature pairs with |r| ≥ 0.85. Linear-model coefficients become unstable here; tree ensembles are unaffected.</TableCaption>
               <Table>
                 <thead><tr><Th>Feature A</Th><Th>Feature B</Th><Th align="right">Pearson r</Th></tr></thead>
                 <tbody>
@@ -194,7 +199,7 @@ export default function AnalysisPage() {
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-baseline justify-between gap-4">
-      <dt className="shrink-0 text-ink-500">{label}</dt>
+      <dt className="shrink-0 text-ink-600">{label}</dt>
       <dd className="truncate text-right font-mono text-[12.5px] text-ink-800">{value}</dd>
     </div>
   );
