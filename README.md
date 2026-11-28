@@ -67,6 +67,12 @@ make backend          # FastAPI on :8000
 make frontend         # Next.js on :3000  (second terminal)
 ```
 
+The dev server runs on Turbopack (`next dev --turbopack`). Webpack refuses to run from any
+path that contains a `!` (it is reserved for loader syntax), so plain `next dev` and
+`npm run build` fail if the repo lives under such a directory. From a path like that, use
+`npm run build:turbo` for a local production build, or move the repo. Docker builds are
+unaffected because they build in `/app`.
+
 PostgreSQL is the production target. If it is unreachable, ALTAIR falls back to a local
 SQLite file so the platform still boots — and says so in the UI and in `GET /api/system/status`.
 Set `ALTAIR_DB_FALLBACK_SQLITE=false` to make an unreachable database a hard failure.

@@ -1,0 +1,86 @@
+# ALTAIR — Stabilisation TODO
+
+Goal: fix the current system as a whole before adding new features.
+Items are in priority order. Work top to bottom.
+
+---
+
+## 1. Make `make frontend` work out of the box  ← start here
+
+**Why first:** it blocks everything else. Nobody can run or check the UI
+without a manual workaround, and every later task needs a working dev loop.
+
+**Problem:** `next dev` (webpack) fails because the repo path contains a `!`
+(`.../!Aila/...`). Next's webpack config schema treats `!` as loader syntax.
+Turbopack (`--turbo`) works.
+
+- [x] Change the `dev` script in [frontend/package.json](frontend/package.json) to `next dev --turbopack -p 3000`
+- [x] Check that `next build` still works from this path. Webpack build fails here too, so added `npm run build:turbo`; `build` stays on webpack for Docker (builds in `/app`)
+- [x] Add a note to the README about the `!` limitation for anyone who needs webpack
+- [x] **Done when:** a fresh `make frontend` serves every page (dashboard, projects, datasets, experiments, reports) with no manual steps. Verified: all static routes return 200
+
+## 2. Add database migrations (Alembic)
+
+**Why now:** the schema is created only by `Base.metadata.create_all` in
+[backend/app/db.py:81](backend/app/db.py#L81). That cannot change existing
+tables. Any schema change, including the future auth work on `users`, would
+need a fresh database. This has to be in place before the schema changes again.
+
+- [ ] Add `alembic` to [backend/requirements-dev.txt](backend/requirements-dev.txt) and initialise it in `backend/`
+- [ ] Point `env.py` at the app's `Base.metadata` and the configured DB URL (SQLite locally, Postgres in docker-compose)
+- [ ] Generate a baseline revision that matches the current schema exactly
+- [ ] Replace `create_all` at startup with `alembic upgrade head`. Keep `create_all` for tests only, or run migrations in tests too
+- [ ] Add a `make migrate` target. Update `make docker` / the backend entrypoint so it runs migrations
+- [ ] **Done when:** a fresh DB built with `alembic upgrade head` matches the old `create_all` schema, and `make test` passes
+
+## 3. Restore XGBoost on this host (libomp)
+
+**Why:** the platform skips XGBoost quietly, so part of the algorithm catalogue
+is never exercised and test results look greener than they are.
+
+- [ ] `brew install libomp`, then confirm `python -c "import xgboost"` works in `backend/.venv`
+- [ ] Document the macOS prerequisite in the README and in the `make install` comment
+- [ ] Make the skip visible: log a clear warning or show "unavailable" in the catalogue, rather than dropping it without a word. See [backend/app/core/algorithms.py](backend/app/core/algorithms.py)
+- [ ] Check that the XGBoost paths in [backend/tests/test_agents.py](backend/tests/test_agents.py) actually run, not skip
+- [ ] **Done when:** `make test` runs the XGBoost cases on this machine and an experiment run includes XGBoost on the leaderboard
+
+## 4. End-to-end check on a real (non-synthetic) dataset
+
+**Why:** the profiling heuristics (leakage, imbalance, imputation bias) have
+only been checked against the controlled synthetic demo. This is the main
+check that the system as it stands is correct.
+
+- [ ] Pick 1–2 public datasets with known quirks (e.g. class imbalance, missing values, a leaky ID or target-derived column)
+- [ ] Run the full flow: upload → profile → experiment → report
+- [ ] Write down expected vs. actual findings for each heuristic, and log false positives and false negatives
+- [ ] Fix any heuristic bugs found, then add the dataset (or a small sample of it) as a regression test fixture
+- [ ] **Done when:** the real dataset passes end to end, and its known issues are flagged correctly or the gaps are tracked as issues
+
+## 5. Clear the Starlette `TestClient` deprecation warning
+
+**Why:** harmless today, but it will break on the next FastAPI/Starlette
+upgrade. It is cheap to fix while the test suite is being worked on anyway.
+
+- [ ] Find what triggers the warning (the httpx usage under `starlette.testclient`) and update the test setup or pin compatible `httpx`/`starlette` versions
+- [ ] Optionally add `-W error::DeprecationWarning` (scoped to our code) to pytest config so new warnings surface
+- [ ] **Done when:** `make test` runs with no deprecation warnings
+
+## 6. Minimal authentication / authorisation
+
+**Why last in this phase:** it matters most for any deployment beyond local
+use, but it is new functionality. It relies on #2 (migrations), because it will
+almost certainly change the `users` table (password hash, roles, etc.).
+
+- [ ] Decide the approach: session cookie or JWT, and password hashing (argon2/bcrypt)
+- [ ] Add a migration for any `users` columns that are needed
+- [ ] Add login/logout endpoints and a `current_user` FastAPI dependency. Protect the existing routes
+- [ ] Scope projects/datasets/experiments to their owner (basic authorisation)
+- [ ] Frontend: login page, redirect for unauthenticated users, send credentials on API calls
+- [ ] Tests for protected vs. unprotected access
+- [ ] Update the README "not suitable for public deployment" note once this is done
+- [ ] **Done when:** every API route except health/login needs auth, and users only see their own data
+
+---
+
+### Out of scope until the above is done
+- New features and new pages
