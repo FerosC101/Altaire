@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { Experiment, ExperimentModel } from "@/lib/types";
 import { ModelComparisonChart, PredictionScatter, RocCurveChart } from "./charts";
-import { Card, Figure, Label, Pill, ProgressBar, SectionHeader, Table, TableCaption, Td, Th, statusTone } from "./ui";
+import { Card, Disclosure, Figure, Label, Pill, ProgressBar, SectionHeader, Table, TableCaption, Td, Th, statusTone } from "./ui";
 import { count, formatMetricValue, metric, percent, seconds, titleCase } from "@/lib/format";
 
 const CLASSIFICATION_METRICS = ["accuracy", "precision_macro", "recall_macro", "f1_macro", "roc_auc"];
@@ -73,7 +73,12 @@ export function ExperimentView({ experiment, compact = false }: { experiment: Ex
               {experiment.higher_is_better ? " higher is better" : " lower is better"})
             </span>
           </div>
-          <p className="mt-1.5 font-serif text-[15px] leading-relaxed text-ink-700">{experiment.primary_metric_reason}</p>
+          <details className="group mt-1">
+            <summary className="cursor-pointer list-none text-[13px] text-ink-700 underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink-800 [&::-webkit-details-marker]:hidden">
+              <span className="group-open:hidden">Why this metric?</span><span className="hidden group-open:inline">Hide</span>
+            </summary>
+            <p className="mt-1.5 font-serif text-[15px] leading-relaxed text-ink-700">{experiment.primary_metric_reason}</p>
+          </details>
           {experiment.ranking_agreement && !experiment.ranking_agreement.agree && (
             <p className="mt-2 border-t border-line-soft pt-2 text-[13px] leading-relaxed text-ink-800">
               <span className="mr-1.5 bg-highlight px-1 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-900">Caution</span>
@@ -176,8 +181,9 @@ export function ExperimentView({ experiment, compact = false }: { experiment: Ex
       {!compact && detailModel && <ModelDetail experiment={experiment} model={detailModel} firstFigure={completed.length > 0 ? 2 : 1} />}
 
       {!compact && (
-        <Card>
-          <SectionHeader title="Methodology" level={3} />
+        <div className="border-t border-ink-800">
+        <Disclosure summary="Methodology"
+                    meta={<span className="font-mono text-[12px] text-ink-500">seed {experiment.random_seed} · {experiment.cv_folds}-fold CV</span>}>
           <p className="mb-3 font-serif text-[16px] leading-relaxed text-ink-800">
             {titleCase(experiment.task_type)} models were trained with random seed {experiment.random_seed} and
             evaluated by {experiment.cv_folds}-fold cross-validation
@@ -214,7 +220,8 @@ export function ExperimentView({ experiment, compact = false }: { experiment: Ex
               )}
             </div>
           )}
-        </Card>
+        </Disclosure>
+        </div>
       )}
     </div>
   );

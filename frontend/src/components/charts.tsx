@@ -279,7 +279,7 @@ export function ConfidenceBreakdownChart({
 
   return (
     <ChartFrame height={data.length * 38 + 30}>
-      <BarChart data={data} layout="vertical" margin={{ top: 4, right: 74, bottom: 4, left: 4 }} barCategoryGap={8}>
+      <BarChart data={data} layout="vertical" margin={{ top: 4, right: 48, bottom: 4, left: 4 }} barCategoryGap={8}>
         <CartesianGrid horizontal={false} stroke={GRID} />
         <XAxis type="number" domain={[0, 1]} tick={AXIS} axisLine={BASELINE} tickLine={false}
                tickFormatter={(v) => `${(v * 100).toFixed(0)}%`} />
@@ -297,9 +297,10 @@ export function ConfidenceBreakdownChart({
         />
         <Bar dataKey="value" radius={0} maxBarSize={16} isAnimationActive={false}>
           {data.map((entry) => <Cell key={entry.key} fill={fillFor(entry)} />)}
-          <LabelList dataKey="weight" position="right" offset={10}
-                     formatter={(v: number) => `w ${(v * 100).toFixed(0)}%`}
-                     style={{ ...LABEL_STYLE, fill: "var(--ink-600)" }} />
+          {/* Show the component score; its weight is in the tooltip. */}
+          <LabelList dataKey="value" position="right" offset={10}
+                     formatter={(v: number) => v.toFixed(2)}
+                     style={LABEL_STYLE} />
         </Bar>
       </BarChart>
     </ChartFrame>

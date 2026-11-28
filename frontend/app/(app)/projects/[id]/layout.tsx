@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useParams } from "next/navigation";
 import { api } from "@/lib/api";
 import { isProjectActive, useApi } from "@/lib/hooks";
-import { ErrorState, Label, Pill, ProgressBar, RunStrip, statusTone } from "@/components/ui";
+import { ErrorState, Pill, ProgressBar, RunStrip, statusTone } from "@/components/ui";
 import { PROJECT_SECTIONS } from "@/components/projectSections";
 import { percent, taskLabel, titleCase } from "@/lib/format";
 
@@ -38,44 +38,31 @@ export default function ProjectLayout({ children }: { children: React.ReactNode 
           right={
             <>
               {project?.is_demo && <Pill>Demo</Pill>}
-              <span>{titleCase(project?.status ?? "unknown")}</span>
+              <Pill tone={statusTone(project?.status)}>{titleCase(project?.status ?? "unknown")}</Pill>
               {iteration > 0 && <><span aria-hidden>·</span><span>Iteration {iteration}</span></>}
               {project?.dataset && <><span aria-hidden>·</span><span className="normal-case">{project.dataset.name}</span></>}
             </>
           }
         />
 
-        <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
-          <div className="min-w-0">
-            <h1 className="font-serif text-[32px] font-semibold leading-tight tracking-[-0.01em] text-ink-900">
-              {project?.name ?? "Loading…"}
-            </h1>
-            <p className="mt-1.5 text-[15px] text-ink-500">
-              {project?.dataset ? project.dataset.name : "No dataset uploaded yet"}
-              {project?.dataset?.target_column && (
-                <> · target <span className="font-mono text-ink-800">{project.dataset.target_column}</span></>
-              )}
-            </p>
-          </div>
-
-          <dl className="flex flex-wrap items-start gap-8">
-            <div>
-              <dt><Label>Detected task</Label></dt>
-              <dd className="mt-1 text-[14px] font-semibold text-ink-900">
-                {taskLabel(project?.detected_task)}
-                {project?.task_confidence != null && (
-                  <span className="ml-2 font-mono text-[12px] font-normal text-ink-500">{percent(project.task_confidence, 0)}</span>
+        <div className="mt-6 min-w-0">
+          <h1 className="font-serif text-[30px] font-semibold leading-tight tracking-[-0.01em] text-ink-900">
+            {project?.name ?? "Loading…"}
+          </h1>
+          <p className="mt-1.5 text-[15px] text-ink-600">
+            {project?.dataset ? (
+              <>
+                Predicting <span className="font-mono text-ink-900">{project.dataset.target_column ?? "—"}</span>
+                {project.detected_task && (
+                  <> · {taskLabel(project.detected_task)}
+                    {project.task_confidence != null && (
+                      <span className="ml-1 font-mono text-[13px] text-ink-500">({percent(project.task_confidence, 0)})</span>
+                    )}
+                  </>
                 )}
-              </dd>
-            </div>
-            <div>
-              <dt><Label>Status</Label></dt>
-              <dd className="mt-1 flex items-center gap-2">
-                <Pill tone={statusTone(project?.status)}>{titleCase(project?.status ?? "unknown")}</Pill>
-                {iteration > 0 && <span className="font-mono text-[12px] text-ink-500">iter. {iteration}</span>}
-              </dd>
-            </div>
-          </dl>
+              </>
+            ) : "No dataset uploaded yet"}
+          </p>
         </div>
 
         {/* While the pipeline runs, the header itself narrates what is happening -

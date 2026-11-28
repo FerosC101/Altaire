@@ -61,7 +61,7 @@ export function Timeline({ events }: { events: TimelineEvent[] }) {
                         {TYPE_LABEL[event.type]} · {timeOfDay(event.timestamp)}
                       </span>
                     </div>
-                    <p className="mt-0.5 text-[13px] leading-relaxed text-ink-600">{event.detail}</p>
+                    <p className="mt-0.5 line-clamp-2 text-[13px] leading-relaxed text-ink-600" title={event.detail}>{event.detail}</p>
                     {event.triggered_new_iteration && (
                       <p className="mt-1.5 inline-block bg-highlight px-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-900">
                         ↳ returned to multi-agent analysis

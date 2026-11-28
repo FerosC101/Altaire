@@ -126,6 +126,28 @@ export function RunStrip({ left, right }: { left: ReactNode; right?: ReactNode }
   );
 }
 
+/**
+ * Collapsible section for secondary detail, so pages lead with the answer and
+ * keep the full evidence one click away. Native <details>: keyboard and screen
+ * reader support come for free. Stack several inside a `border-t border-ink-800`.
+ */
+export function Disclosure({
+  summary, meta, children, id, defaultOpen = false, className = "",
+}: { summary: ReactNode; meta?: ReactNode; children: ReactNode; id?: string; defaultOpen?: boolean; className?: string }) {
+  return (
+    <details id={id} open={defaultOpen} className={`group scroll-mt-24 border-b border-ink-800 ${className}`}>
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-3.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-800 [&::-webkit-details-marker]:hidden">
+        <span className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="text-[15px] font-semibold text-ink-900">{summary}</span>
+          {meta}
+        </span>
+        <span aria-hidden className="shrink-0 font-mono text-[18px] leading-none text-ink-600 transition-transform group-open:rotate-45">+</span>
+      </summary>
+      <div className="pb-5">{children}</div>
+    </details>
+  );
+}
+
 /* ----------------------------------------------------------------- status */
 
 export type Tone = "neutral" | "accent" | "positive" | "caution" | "critical";

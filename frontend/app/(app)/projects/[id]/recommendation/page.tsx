@@ -8,11 +8,11 @@ import { isProjectActive, useApi } from "@/lib/hooks";
 import type { Recommendation } from "@/lib/types";
 import { ConfidenceBreakdownChart, ModelComparisonChart, type ModelBar } from "@/components/charts";
 import {
-  Button, Callout, Card, EmptyState, Figure, FootRef, Label, LoadingBlock, NoteMarker, Pill,
+  Button, Callout, Card, Disclosure, EmptyState, Figure, FootRef, Label, LoadingBlock, NoteMarker, Pill,
   Stat, Table, TableCaption, Td, Th, buttonClass, severityTone, statusTone,
 } from "@/components/ui";
 import { sectionKicker } from "@/components/projectSections";
-import { formatMetricValue, metric, percent, titleCase } from "@/lib/format";
+import { formatMetricValue, metric, percent, seconds, titleCase } from "@/lib/format";
 
 const DISPLAY_METRICS = ["accuracy", "f1_macro", "roc_auc", "precision_macro", "recall_macro",
   "mae", "rmse", "r2", "mse"];
@@ -83,11 +83,25 @@ export default function RecommendationPage() {
   const comparisonFig = hasComparison ? ++figure : null;
   const breakdownFig = ++figure;
 
-  // Abstract: the first two justifications. If one already quotes the CV score,
-  // highlight it in place rather than repeating it in an extra sentence.
-  const abstractLines = current.justifications.slice(0, 2);
+  // Abstract: one sentence, preferably the justification that quotes the
+  // measured score (highlighted in place); the full list sits in a disclosure.
   const cvText = winnerMeasurement?.cv_mean != null ? metric(winnerMeasurement.cv_mean) : null;
-  const metricInText = !!cvText && abstractLines.some((line) => line.includes(cvText));
+  const measuredLine = cvText ? current.justifications.find((line) => line.includes(cvText)) : undefined;
+  const abstractLines = measuredLine ? [measuredLine] : current.justifications.slice(0, 1);
+  const metricInText = !!measuredLine;
+
+  // Table 1: every candidate, recommended first. Falls back to the
+  // alternatives list when the API returned no candidate records.
+  type Row = { key: string; name: string; confidence: number; untested: boolean; measured: Measured & { train_seconds?: number | null } | null };
+  const rows: Row[] = candidates.length
+    ? [...candidates]
+        .sort((a, b) => (a.algorithm === current.algorithm ? -1 : b.algorithm === current.algorithm ? 1 : 0))
+        .map((c) => ({ key: c.algorithm, name: c.name ?? c.algorithm, confidence: c.confidence,
+                       untested: !!c.untested, measured: c.measured ?? null }))
+    : [{ key: current.algorithm, name: current.algorithm_name, confidence: current.confidence, untested: false, measured: null },
+       ...current.alternatives.map((a) => ({ key: a.algorithm, name: a.name, confidence: a.confidence,
+                                             untested: a.untested, measured: null }))];
+  const anyMeasured = rows.some((r) => r.measured);
 
   const kicker = `${sectionKicker("recommendation")}${current.stage !== "final" ? " · Provisional" : ""}`;
   const citation = `ALTAIR. ${project.data?.name ?? "Untitled project"}, iteration ${project.data?.current_iteration ?? current.iteration}. ` +
@@ -108,10 +122,9 @@ export default function RecommendationPage() {
               </span>
             ))}
           </h1>
-          <p className="mt-2 text-[15px] text-ink-500">
-            {current.stage === "final" ? "Recommended model" : "Provisional recommendation — experiments pending"}
-            {" · "}library <span className="font-mono text-ink-800">{titleCase(current.library)}</span>
-          </p>
+          {current.stage !== "final" && (
+            <p className="mt-2 text-[15px] text-ink-600">Provisional — experiments are still pending.</p>
+          )}
 
           {/* Abstract */}
           <div className="rule-top rule-bottom mt-6 flex flex-wrap gap-x-8 gap-y-5 py-5">
@@ -149,45 +162,29 @@ export default function RecommendationPage() {
           </div>
         </header>
 
-        {/* Measured performance */}
-        {winnerMeasurement && (
-          <section aria-labelledby="measured-heading">
-            <h2 id="measured-heading" className="text-[16px] font-semibold text-ink-900">Measured performance</h2>
-            <div className="mt-3 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
-              {Object.entries(winnerMeasurement.metrics ?? {})
-                .filter(([name]) => DISPLAY_METRICS.includes(name))
-                .map(([name, value]) => (
-                  <Stat key={name} label={METRIC_LABELS[name] ?? name} value={formatMetricValue(name, value as number)} />
-                ))}
-            </div>
-            <p className="mt-3 text-[13px] text-ink-500">
-              Held-out test split. Ranking used the cross-validated {breakdown.selection_metric_label ?? "selection metric"}
-              {winnerMeasurement.cv_mean != null && (
-                <> (<span className="font-mono">{metric(winnerMeasurement.cv_mean)} ± {metric(winnerMeasurement.cv_std, 3)}</span>)</>
-              )}.
-            </p>
-          </section>
-        )}
-
         {/* Fig. 1: model comparison */}
         {hasComparison && (
           <Figure number={comparisonFig!}
-                  caption={<>{metricLabel} by model (cross-validated; whiskers show the fold standard deviation). The recommended model is marked in red.</>}>
+                  caption={<>Cross-validated {metricLabel} by model. The recommended model is marked in red.</>}>
             <ModelComparisonChart models={bars} metricName={metricName} metricLabel={metricLabel}
                                   higherIsBetter={!LOWER_IS_BETTER.includes(metricName)} />
           </Figure>
         )}
 
         {/* Fig. 2: confidence breakdown */}
-        <div className="space-y-4">
+        <div className="space-y-3">
           <Figure number={breakdownFig} id="breakdown"
-                  title="How the confidence was computed"
-                  caption={breakdown.explanation || "Component scores and their weights."}>
-            <p className="mb-3 text-[13px] leading-relaxed text-ink-500">
-              The language model does not set this number. Each component is measured, weighted and recorded.
-            </p>
+                  caption={<>Composition of the confidence score. Yellow marks the adversarial check{breakdown.components.empirical != null && <>; red, the measured result</>}.</>}>
             <ConfidenceBreakdownChart components={breakdown.components} weights={breakdown.weights} />
           </Figure>
+          {breakdown.explanation && (
+            <Disclosure summary="How the score is calculated" className="border-t border-t-ink-800">
+              <p className="font-serif text-[16px] leading-relaxed text-ink-800">{breakdown.explanation}</p>
+              <p className="mt-2 text-[13px] text-ink-600">
+                The language model does not set this number. Each component is measured, weighted and recorded.
+              </p>
+            </Disclosure>
+          )}
           {breakdown.promotion_note && (
             <Callout title="Promotion note">
               <p className="font-serif text-[16px] leading-relaxed text-ink-800">{breakdown.promotion_note}</p>
@@ -195,100 +192,116 @@ export default function RecommendationPage() {
           )}
         </div>
 
-        {/* Table 1: why selected + alternatives */}
-        <section aria-labelledby="why-heading">
-          <h2 id="why-heading" className="text-[16px] font-semibold text-ink-900">Why ALTAIR selected this</h2>
-          <ol className="mt-3 space-y-2.5">
-            {current.justifications.map((line, index) => (
-              <li key={index} className="flex gap-3 font-serif text-[16px] leading-relaxed text-ink-800">
-                <span className="w-5 shrink-0 font-mono text-[13px] leading-[1.9] text-ink-500">{index + 1}.</span>
-                <span>{line}</span>
-              </li>
-            ))}
-          </ol>
-          {current.library_reason && (
-            <p className="mt-4 text-[14px] leading-relaxed text-ink-700">
-              <span className="font-semibold text-ink-900">Why this library: </span>{current.library_reason}
-            </p>
-          )}
-
-          <div className="mt-6">
-            <TableCaption number={1}>Candidates and the confidence each earned. The recommended model is the first row.</TableCaption>
-            <Table>
-              <thead>
-                <tr><Th>Model</Th><Th align="right">Confidence</Th><Th /></tr>
-              </thead>
-              <tbody>
-                <tr className="bg-elevated">
-                  <Td className="font-bold text-ink-900">{current.algorithm_name}</Td>
-                  <Td align="right" mono className="font-bold text-ink-900">{percent(current.confidence, 0)}</Td>
-                  <Td><Pill tone="critical">recommended</Pill></Td>
-                </tr>
-                {current.alternatives.map((alt) => (
-                  <tr key={alt.algorithm}>
-                    <Td>{alt.name}</Td>
-                    <Td align="right" mono>{percent(alt.confidence, 0)}</Td>
-                    <Td>{alt.untested && <Pill tone="caution">untested</Pill>}</Td>
+        {/* Table 1: candidates */}
+        <section aria-label="Candidates">
+          <TableCaption number={1}>
+            Candidates{anyMeasured ? <> measured on the same splits and random seed</> : null}. The recommended model is the first row.
+          </TableCaption>
+          <Table>
+            <thead>
+              <tr>
+                <Th>Model</Th>
+                {anyMeasured && <Th align="right">{metricLabel} (CV)</Th>}
+                {anyMeasured && <Th align="right">Held-out</Th>}
+                <Th align="right">Confidence</Th>
+                {anyMeasured && <Th align="right">Fit time</Th>}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row, index) => {
+                const top = index === 0;
+                return (
+                  <tr key={row.key} className={top ? "bg-elevated font-bold" : undefined}>
+                    <Td className={top ? "text-ink-900" : undefined}>
+                      {row.name}{top && " (recommended)"}
+                      {row.untested && <Pill tone="caution" className="ml-2">untested</Pill>}
+                    </Td>
+                    {anyMeasured && <Td align="right" mono>{row.measured?.primary_score != null ? formatMetricValue(metricName, row.measured.primary_score) : "—"}</Td>}
+                    {anyMeasured && <Td align="right" mono>{row.measured?.holdout_score != null ? formatMetricValue(metricName, row.measured.holdout_score) : "—"}</Td>}
+                    <Td align="right" mono>{percent(row.confidence, 0)}</Td>
+                    {anyMeasured && <Td align="right" mono>{seconds(row.measured?.train_seconds)}</Td>}
                   </tr>
-                ))}
-              </tbody>
-            </Table>
-            {current.alternatives.length === 0 && (
-              <p className="mt-2 text-[13px] text-ink-500">No alternative candidates were scored.</p>
-            )}
-          </div>
+                );
+              })}
+            </tbody>
+          </Table>
         </section>
 
-        {/* Initial vs final */}
-        {data.initial && data.final && (
-          <section id="initial-vs-final" aria-labelledby="ivf-heading" className="scroll-mt-24">
-            <h2 id="ivf-heading" className="text-[16px] font-semibold text-ink-900">Initial vs final</h2>
-            <p className="mt-1 text-[13px] text-ink-500">
-              Researchers need to see whether the system changed its decision — and why.
-            </p>
-            <div className="mt-4 grid md:grid-cols-2">
-              <RecommendationCard label="Initial recommendation" recommendation={data.initial} muted />
-              <RecommendationCard label="Final recommendation" recommendation={data.final} />
-            </div>
-          </section>
-        )}
-
-        {/* Adversarial verification */}
-        {challenges.length > 0 && (
-          <section aria-labelledby="adv-heading">
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div>
-                <h2 id="adv-heading" className="text-[16px] font-semibold text-ink-900">Adversarial verification</h2>
-                <p className="mt-1 text-[13px] text-ink-500">
-                  The Skeptic Agent returned {verdict ?? "a verdict"} after testing {checks.length} challenge categories.
-                </p>
-              </div>
-              {verdict && <Pill tone={verdict === "REJECT" ? "critical" : statusTone(verdict)}>{verdict}</Pill>}
-            </div>
-            <ol className="mt-4 border-y-2 border-ink-800">
-              {challenges.map((challenge, index) => (
-                <li key={index} className="grid gap-x-5 gap-y-2 border-b border-line-soft py-4 last:border-b-0 md:grid-cols-[110px_1fr]">
-                  <div className="flex flex-wrap items-start gap-1.5">
-                    <Pill tone={severityTone(challenge.severity)}>{challenge.severity}</Pill>
-                    {challenge.blocking && <Pill tone="critical">blocking</Pill>}
-                  </div>
-                  <div className="min-w-0">
-                    <p className="font-serif text-[16px] font-semibold leading-snug text-ink-900">{challenge.challenge}</p>
-                    {challenge.risk && <p className="mt-1 font-serif text-[15px] leading-relaxed text-ink-700">{challenge.risk}</p>}
-                    <dl className="mt-2 grid gap-1 text-[13px] leading-relaxed text-ink-700">
-                      {challenge.evidence && (
-                        <div><dt className="inline font-semibold text-ink-900">Evidence: </dt><dd className="inline">{challenge.evidence}</dd></div>
-                      )}
-                      {challenge.recommendation && (
-                        <div><dt className="inline font-semibold text-ink-900">Resolution: </dt><dd className="inline">{challenge.recommendation}</dd></div>
-                      )}
-                    </dl>
-                  </div>
+        {/* Secondary detail, collapsed by default */}
+        <div className="border-t border-ink-800">
+          <Disclosure summary="Why ALTAIR selected this"
+                      meta={<span className="font-mono text-[12px] text-ink-500">{current.justifications.length} reasons</span>}>
+            <ol className="space-y-2.5">
+              {current.justifications.map((line, index) => (
+                <li key={index} className="flex gap-3 font-serif text-[16px] leading-relaxed text-ink-800">
+                  <span className="w-5 shrink-0 font-mono text-[13px] leading-[1.9] text-ink-500">{index + 1}.</span>
+                  <span>{line}</span>
                 </li>
               ))}
             </ol>
-          </section>
-        )}
+            {current.library_reason && (
+              <p className="mt-4 text-[14px] leading-relaxed text-ink-700">
+                <span className="font-semibold text-ink-900">Library — {titleCase(current.library)}: </span>{current.library_reason}
+              </p>
+            )}
+          </Disclosure>
+
+          {winnerMeasurement?.metrics && (
+            <Disclosure summary="All held-out metrics"
+                        meta={<span className="font-mono text-[12px] text-ink-500">{current.algorithm_name}</span>}>
+              <div className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-5">
+                {Object.entries(winnerMeasurement.metrics)
+                  .filter(([name]) => DISPLAY_METRICS.includes(name))
+                  .map(([name, value]) => (
+                    <Stat key={name} label={METRIC_LABELS[name] ?? name} value={formatMetricValue(name, value as number)} />
+                  ))}
+              </div>
+            </Disclosure>
+          )}
+
+          {data.initial && data.final && (
+            <Disclosure id="initial-vs-final" summary="Initial vs final" defaultOpen={!!revised}
+                        meta={revised ? <Pill tone="caution">revised</Pill> : <Pill tone="positive">validated</Pill>}>
+              <div className="grid md:grid-cols-2">
+                <RecommendationCard label="Initial" recommendation={data.initial} muted />
+                <RecommendationCard label="Final" recommendation={data.final} />
+              </div>
+            </Disclosure>
+          )}
+
+          {challenges.length > 0 && (
+            <Disclosure summary="Adversarial verification"
+                        meta={<>
+                          {verdict && <Pill tone={verdict === "REJECT" ? "critical" : statusTone(verdict)}>{verdict}</Pill>}
+                          <span className="font-mono text-[12px] text-ink-500">
+                            {challenges.length} challenge{challenges.length === 1 ? "" : "s"} · {checks.length} checks
+                          </span>
+                        </>}>
+              <ol>
+                {challenges.map((challenge, index) => (
+                  <li key={index} className="grid gap-x-5 gap-y-2 border-b border-line-soft py-3 first:pt-0 last:border-b-0 md:grid-cols-[110px_1fr]">
+                    <div className="flex flex-wrap items-start gap-1.5">
+                      <Pill tone={severityTone(challenge.severity)}>{challenge.severity}</Pill>
+                      {challenge.blocking && <Pill tone="critical">blocking</Pill>}
+                    </div>
+                    <div className="min-w-0">
+                      <p className="font-serif text-[16px] font-semibold leading-snug text-ink-900">{challenge.challenge}</p>
+                      {challenge.risk && <p className="mt-1 text-[14px] leading-relaxed text-ink-700">{challenge.risk}</p>}
+                      <dl className="mt-2 grid gap-1 text-[13px] leading-relaxed text-ink-700">
+                        {challenge.evidence && (
+                          <div><dt className="inline font-semibold text-ink-900">Evidence: </dt><dd className="inline">{challenge.evidence}</dd></div>
+                        )}
+                        {challenge.recommendation && (
+                          <div><dt className="inline font-semibold text-ink-900">Resolution: </dt><dd className="inline">{challenge.recommendation}</dd></div>
+                        )}
+                      </dl>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </Disclosure>
+          )}
+        </div>
       </article>
 
       {/* ------------------------------------------------------- side column */}
@@ -410,11 +423,6 @@ function RecommendationCard({
         <span className="font-mono">iteration {recommendation.iteration}</span>
         {recommendation.superseded && <Pill tone="caution">superseded</Pill>}
       </div>
-      {recommendation.justifications.length > 0 && (
-        <p className={`mt-2.5 border-t border-line-soft pt-2 font-serif text-[15px] leading-relaxed ${muted ? "text-ink-500" : "text-ink-800"}`}>
-          {recommendation.justifications[recommendation.justifications.length - 1]}
-        </p>
-      )}
     </div>
   );
 }

@@ -4,7 +4,7 @@ import { useParams } from "next/navigation";
 import { api } from "@/lib/api";
 import { isProjectActive, useApi } from "@/lib/hooks";
 import {
-  Button, Card, EmptyState, Figure, Label, LoadingBlock, NoteMarker, Pill, ProgressBar, SectionHeader,
+  Button, Card, Disclosure, EmptyState, Figure, Label, LoadingBlock, NoteMarker, Pill, ProgressBar, SectionHeader,
   Stat, StatGroup, Table, TableCaption, Td, Th, severityTone,
 } from "@/components/ui";
 import { sectionKicker } from "@/components/projectSections";
@@ -74,12 +74,7 @@ export default function AnalysisPage() {
           {!analyst?.detail && <LoadingBlock lines={3} />}
           {analyst?.detail && (
             <>
-              <div className="space-y-2.5">
-                {analyst.detail.rationale.map((line, index) => (
-                  <p key={index} className="font-serif text-[15px] leading-relaxed text-ink-800">{line}</p>
-                ))}
-              </div>
-              <div className="mt-4 border-t border-line-soft">
+              <div className="border-t border-line-soft">
                 {analyst.detail.findings.slice(0, 8).map((finding, index) => (
                   <div key={index} className="flex gap-2.5 border-b border-line-soft py-2.5 last:border-b-0">
                     {finding.severity === "high" && <NoteMarker n={++highIndex} tone="red" />}
@@ -93,6 +88,15 @@ export default function AnalysisPage() {
                   </div>
                 ))}
               </div>
+              {analyst.detail.rationale.length > 0 && (
+                <Disclosure summary="Analyst reasoning" className="border-t border-t-ink-800 mt-2">
+                  <div className="space-y-2.5">
+                    {analyst.detail.rationale.map((line, index) => (
+                      <p key={index} className="font-serif text-[15px] leading-relaxed text-ink-800">{line}</p>
+                    ))}
+                  </div>
+                </Disclosure>
+              )}
             </>
           )}
         </Card>
@@ -116,13 +120,15 @@ export default function AnalysisPage() {
                 </p>
               </div>
               {classifier?.detail && classifier.detail.rationale.length > 0 && (
-                <ol className="mt-4 space-y-1.5">
+                <Disclosure summary="Classifier reasoning" className="mt-2">
+                <ol className="space-y-1.5">
                   {classifier.detail.rationale.map((line, index) => (
                     <li key={index} className="flex gap-2 text-[13px] leading-relaxed text-ink-700">
                       <span className="font-mono text-[12px] text-ink-500">{index + 1}.</span>{line}
                     </li>
                   ))}
                 </ol>
+                </Disclosure>
               )}
             </>
           )}

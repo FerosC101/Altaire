@@ -6,7 +6,7 @@ import { api } from "@/lib/api";
 import { isProjectActive, useApi } from "@/lib/hooks";
 import type { AgentActivityEntry } from "@/lib/types";
 import {
-  Button, Card, Label, LoadingBlock, Pill, ProgressBar, SectionHeader, Table, Td, Th,
+  Button, Card, Disclosure, Label, LoadingBlock, Pill, ProgressBar, SectionHeader, Table, Td, Th,
   severityTone, statusTone,
 } from "@/components/ui";
 import { sectionKicker } from "@/components/projectSections";
@@ -51,11 +51,12 @@ export default function AgentsPage() {
         </ol>
       </Card>
 
-      <Card>
-        <SectionHeader title="Tool layer" level={3}
-                       description="Agents act only through named, recorded tools — an MCP-compatible surface, so the same tools can be served over MCP without changing the handlers." />
-        <ToolCatalog />
-      </Card>
+      <div className="border-t border-ink-800">
+        <Disclosure summary="Tool layer"
+                    meta={<span className="text-[13px] text-ink-500">The recorded, MCP-compatible tools agents act through</span>}>
+          <ToolCatalog />
+        </Disclosure>
+      </div>
     </div>
   );
 }
@@ -90,22 +91,19 @@ function AgentRow({
                 className="flex w-full items-start gap-3 rounded-sm text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-800 disabled:cursor-default">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[15px] font-semibold text-ink-900">{agent.name}</span>
+              <span className="text-[15px] font-semibold text-ink-900" title={agent.role}>{agent.name}</span>
               {agent.status === "running" && <Pill tone="accent">running</Pill>}
               {agent.status === "failed" && <Pill tone="critical">failed</Pill>}
               {agent.status === "skipped" && <Pill>skipped</Pill>}
               {agent.run_count > 1 && <Pill>{agent.run_count} runs</Pill>}
               {agent.reasoning_source === "llm_augmented" && <Pill tone="positive">LLM-augmented</Pill>}
-              {agent.reasoning_source === "deterministic" && agent.status === "complete" && (
-                <Pill>Deterministic</Pill>
-              )}
+
             </div>
             <p className="mt-1 text-[14px] leading-relaxed text-ink-700">
               {agent.status === "pending" ? "Waiting" : agent.summary || agent.current_task}
             </p>
             {agent.error && <p className="mt-1 text-[13px] text-accent-ink">{agent.error}</p>}
             <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-ink-500">
-              <span className="font-sans text-[12px]">{agent.role}</span>
               {agent.finished_at && <span>{timeOfDay(agent.finished_at)}</span>}
               {agent.duration_ms != null && <span>{seconds(agent.duration_ms / 1000)}</span>}
               {agent.iteration != null && <span>iteration {agent.iteration}</span>}
