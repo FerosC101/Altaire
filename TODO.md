@@ -27,7 +27,7 @@ Turbopack (`--turbo`) works.
 - [x] Replace `create_all` at startup with `alembic upgrade head`. Pre-Alembic databases are stamped at `0001`; partial schemas are refused with a clear error
 - [x] Add `make migrate` and `make migration m="..."`. Copy `alembic.ini` and `migrations/` into the backend Docker image
 - [x] Tests in [backend/tests/test_migrations.py](backend/tests/test_migrations.py): fresh DB, legacy adoption, partial-schema refusal, model drift
-- [ ] Verify on PostgreSQL (`docker compose up`, including an existing pre-Alembic volume). Not done yet: Docker daemon was not running
+- [x] Verified on PostgreSQL 16 (compose `db` service): `0001`+`0002` upgrade, `alembic check`, full downgrade/upgrade, pre-Alembic adoption with data, the full test suite (100 passed), and the backend image starting against it. No real pre-Alembic Postgres volume existed for the main stack, so adoption was tested on a constructed one
 
 ## 3. Restore XGBoost on this host (libomp) ✅
 
