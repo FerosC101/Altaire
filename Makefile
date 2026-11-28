@@ -21,6 +21,7 @@ install:
 	$(PIP) install --upgrade pip
 	$(PIP) install -r backend/requirements-dev.txt
 	-$(PIP) install xgboost   # optional; ALTAIR degrades gracefully without it
+	@$(PY) -c "import xgboost" >/dev/null 2>&1 || echo "WARNING: XGBoost cannot load, so its algorithms will be unavailable. On macOS run: brew install libomp"
 	cd frontend && npm install --no-audit --no-fund
 
 backend:

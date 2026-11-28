@@ -146,3 +146,39 @@ def test_results_are_reproducible_for_a_fixed_seed(binary_frame):
     first = engine.run_experiment(binary_frame, profile, **kwargs)
     second = engine.run_experiment(binary_frame, profile, **kwargs)
     assert first["results"][0].metrics == second["results"][0].metrics
+
+
+# ---------------------------------------------------------------- XGBoost
+# XGBoost is an optional library: on macOS it needs `brew install libomp`. When
+# it cannot load, these tests skip with the reason (shown by pytest's -rs) rather
+# than silently passing, so a degraded catalogue is visible in every test run.
+def _require_xgboost() -> None:
+    from app.core.algorithms import library_available, library_unavailable_reason
+
+    if not library_available("xgboost"):
+        pytest.skip(f"XGBoost unavailable: {library_unavailable_reason('xgboost')}")
+
+
+def test_xgboost_classifier_trains_and_is_scored(binary_frame):
+    _require_xgboost()
+    profile = _profile(binary_frame, "churned")
+    outcome = engine.run_experiment(
+        binary_frame, profile, target="churned", task="binary_classification",
+        candidates=["xgboost_classifier"], cv_folds=3,
+    )
+    (result,) = outcome["results"]
+    assert result.status == "complete", result.error
+    assert result.cv_mean is not None
+    assert 0.0 <= result.metrics["accuracy"] <= 1.0
+
+
+def test_xgboost_regressor_trains_and_is_scored(regression_frame):
+    _require_xgboost()
+    profile = _profile(regression_frame, "price")
+    outcome = engine.run_experiment(
+        regression_frame, profile, target="price", task="regression",
+        candidates=["xgboost_regressor"], cv_folds=3,
+    )
+    (result,) = outcome["results"]
+    assert result.status == "complete", result.error
+    assert result.metrics["r2"] > 0.5

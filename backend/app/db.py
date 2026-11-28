@@ -13,6 +13,9 @@ from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 from .config import settings
 
 log = logging.getLogger("altair.db")
+# Alembic logs one INFO line per internal plugin on every upgrade; keep only
+# the useful "Running upgrade ..." lines from alembic.runtime.migration.
+logging.getLogger("alembic.runtime.plugins").setLevel(logging.WARNING)
 
 # JSONB on PostgreSQL, plain JSON elsewhere. Used for every structured
 # agent/profile payload so nothing is stringly-typed.

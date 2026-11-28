@@ -61,6 +61,15 @@ Then open <http://localhost:3000>.
 
 ### Option B — Local
 
+On macOS, install the OpenMP runtime first. XGBoost needs it to load:
+
+```bash
+brew install libomp
+```
+
+Without it ALTAIR still runs, but XGBoost shows as unavailable in the algorithm catalogue, is
+skipped in experiments, and its tests are reported as skipped.
+
 ```bash
 make install          # backend venv + npm install
 make backend          # FastAPI on :8000
@@ -312,7 +321,7 @@ then apply to them normally.
 ## Tests
 
 ```bash
-make test          # 70 tests
+make test          # 72 tests
 ```
 
 Covering: profiling and target/task detection (including the continuous-target-as-identifier

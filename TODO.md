@@ -29,16 +29,13 @@ Turbopack (`--turbo`) works.
 - [x] Tests in [backend/tests/test_migrations.py](backend/tests/test_migrations.py): fresh DB, legacy adoption, partial-schema refusal, model drift
 - [ ] Verify on PostgreSQL (`docker compose up`, including an existing pre-Alembic volume). Not done yet: Docker daemon was not running
 
-## 3. Restore XGBoost on this host (libomp)
+## 3. Restore XGBoost on this host (libomp) ✅
 
-**Why:** the platform skips XGBoost quietly, so part of the algorithm catalogue
-is never exercised and test results look greener than they are.
-
-- [ ] `brew install libomp`, then confirm `python -c "import xgboost"` works in `backend/.venv`
-- [ ] Document the macOS prerequisite in the README and in the `make install` comment
-- [ ] Make the skip visible: log a clear warning or show "unavailable" in the catalogue, rather than dropping it without a word. See [backend/app/core/algorithms.py](backend/app/core/algorithms.py)
-- [ ] Check that the XGBoost paths in [backend/tests/test_agents.py](backend/tests/test_agents.py) actually run, not skip
-- [ ] **Done when:** `make test` runs the XGBoost cases on this machine and an experiment run includes XGBoost on the leaderboard
+- [x] `brew install libomp`. `import xgboost` (3.4.1) now works in `backend/.venv`
+- [x] Document the macOS prerequisite in the README. `make install` now warns if XGBoost cannot load
+- [x] Make the skip visible. The catalogue already reported XGBoost as "unavailable" with the load error and logged a warning. Pytest now runs with `-rs`, so skipped tests and their reasons always show in the summary
+- [x] No test actually trained XGBoost before. Added real classifier/regressor training tests to [backend/tests/test_experiments.py](backend/tests/test_experiments.py), which skip with the load error if it is missing
+- [x] **Done when:** verified. `make test` runs the XGBoost cases (72 passed), and a full demo pipeline run puts `xgboost_classifier` on the leaderboard (rank 4/6, ROC AUC 0.672)
 
 ## 4. End-to-end check on a real (non-synthetic) dataset
 
