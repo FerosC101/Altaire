@@ -91,5 +91,9 @@ between users, and no browser-level test of the sign-in redirect (checked by cur
 
 ---
 
-### Out of scope until the above is done
-- New features and new pages
+### Next phase: features
+
+- [ ] **Self-registration** so anyone can create an account (today an admin creates every account with
+  `make create-user`). Decide first: open sign-up or invite-only, whether email verification is needed,
+  and add sign-in rate limiting / lockout at the same time, since open sign-up makes it more urgent.
+  Backend pieces already exist: `auth.hash_password`, `auth.validate_new_password`, `create_session`.
