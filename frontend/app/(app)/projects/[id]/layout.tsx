@@ -92,7 +92,7 @@ export default function ProjectLayout({ children }: { children: React.ReactNode 
           return (
             <Link key={label} href={href} aria-current={isActive ? "page" : undefined}
                   className={`-mb-px flex shrink-0 items-baseline gap-2 border-b-2 px-3.5 py-2.5 text-[14px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink-800 ${
-                    isActive ? "border-accent font-semibold text-ink-900" : "border-transparent text-ink-500 hover:text-ink-900"}`}>
+                    isActive ? "underline-draw border-transparent font-semibold text-ink-900" : "border-transparent text-ink-500 hover:text-ink-900"}`}>
               <span className="font-mono text-[12px]">{index + 1}</span>
               {label}
             </Link>
@@ -100,7 +100,7 @@ export default function ProjectLayout({ children }: { children: React.ReactNode 
         })}
       </nav>
 
-      <div className="animate-slide-in">{children}</div>
+      <div key={pathname} className="page-enter">{children}</div>
     </div>
   );
 }

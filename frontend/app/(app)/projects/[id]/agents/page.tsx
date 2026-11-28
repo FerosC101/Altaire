@@ -42,7 +42,7 @@ export default function AgentsPage() {
         {!activity.data && <LoadingBlock lines={6} />}
 
         {/* Numbered steps joined by a 1px ink rule. */}
-        <ol className="relative mt-2">
+        <ol className="stagger relative mt-2">
           {activity.data?.agents.map((agent, index, all) => (
             <AgentRow key={agent.agent} agent={agent} step={index + 1} last={index === all.length - 1}
                       open={expanded === agent.agent}

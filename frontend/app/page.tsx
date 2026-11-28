@@ -71,7 +71,7 @@ export default function LandingPage() {
       {/* ---------------------------------------------------------- hero */}
       <section className="border-b border-ink-800">
         <div className="mx-auto grid max-w-[1280px] items-start gap-12 px-5 py-16 md:px-10 md:py-24 lg:grid-cols-[minmax(0,1fr)_400px]">
-          <div className="max-w-2xl">
+          <div className="stagger max-w-2xl">
             <div className="kicker">Self-reflective multi-agent framework</div>
             <h1 className="mt-4 font-serif text-[40px] font-semibold leading-[1.1] tracking-[-0.01em] text-ink-900 md:text-[56px]">
               Autonomous intelligence for better machine-learning decisions.
@@ -98,7 +98,7 @@ export default function LandingPage() {
 
           {/* Live capability panel: what this deployment can actually do, read
               from the API rather than asserted in marketing copy. */}
-          <aside aria-label="This deployment" className="hidden rounded-sm border border-line bg-elevated p-5 lg:block">
+          <aside aria-label="This deployment" className="page-enter hidden rounded-sm border border-line bg-elevated p-5 lg:block">
             <div className="flex items-center justify-between">
               <Label className="font-bold text-ink-900">This deployment</Label>
               <span className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-600">
@@ -210,7 +210,7 @@ Final Recommendation`}</pre>
             Every stage is visible while it happens. You always know what ALTAIR is doing, why, what it
             found, and whether it changed its mind.
           </p>
-          <ol className="mt-8 grid gap-x-12 border-t border-ink-800 sm:grid-cols-2">
+          <ol className="stagger reveal mt-8 grid gap-x-12 border-t border-ink-800 sm:grid-cols-2">
             {PIPELINE.map(({ step, detail }, index) => (
               <li key={step} className="grid grid-cols-[40px_1fr] gap-x-3 border-b border-ink-800 py-4">
                 <span className="font-mono text-[14px] font-bold text-ink-900">{String(index + 1).padStart(2, "0")}</span>

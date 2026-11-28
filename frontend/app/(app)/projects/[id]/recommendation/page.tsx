@@ -12,6 +12,7 @@ import {
   Stat, Table, TableCaption, Td, Th, buttonClass, severityTone, statusTone,
 } from "@/components/ui";
 import { sectionKicker } from "@/components/projectSections";
+import { CountUp } from "@/components/motion";
 import { formatMetricValue, metric, percent, seconds, titleCase } from "@/lib/format";
 
 const DISPLAY_METRICS = ["accuracy", "f1_macro", "roc_auc", "precision_macro", "recall_macro",
@@ -153,7 +154,7 @@ export default function RecommendationPage() {
             <div className="w-[180px] shrink-0 border-l border-ink-800 pl-6">
               <div className="font-mono text-[12px] font-bold uppercase tracking-[0.1em] text-ink-900">Confidence</div>
               <div className="mt-1 font-mono text-[56px] font-bold leading-none text-accent">
-                {percent(current.confidence, 0)}
+                <CountUp value={current.confidence} format={(v) => percent(v, 0)} />
               </div>
               <a href="#breakdown" className="mt-3 inline-block text-[13px] text-ink-700 underline underline-offset-2 hover:text-accent-ink">
                 How it is built ↓
@@ -312,7 +313,7 @@ export default function RecommendationPage() {
           {notes.length === 0 ? (
             <p className="mt-3 text-[14px] text-ink-500">No open challenges.</p>
           ) : (
-            <ol className="mt-3 space-y-5">
+            <ol className="stagger mt-3 space-y-5">
               {notes.map((note) => (
                 <li key={note.n} id={`note-${note.n}`} className="flex scroll-mt-24 gap-3">
                   <NoteMarker n={note.n} tone={note.kind === "challenge" ? "red" : "ink"} />

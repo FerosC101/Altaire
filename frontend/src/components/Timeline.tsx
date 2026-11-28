@@ -44,7 +44,7 @@ export function Timeline({ events }: { events: TimelineEvent[] }) {
               {revised && <Pill tone="caution">Revised</Pill>}
             </div>
 
-            <ol className="relative ml-[13px] space-y-4 border-l border-ink-800 pl-6">
+            <ol className="stagger relative ml-[13px] space-y-4 border-l border-ink-800 pl-6">
               {group.map((event, index) => {
                 step += 1;
                 return (

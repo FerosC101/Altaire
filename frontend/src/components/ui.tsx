@@ -66,7 +66,7 @@ export function Figure({
   number, title, caption, children, id, className = "",
 }: { number: number; title?: ReactNode; caption?: ReactNode; children: ReactNode; id?: string; className?: string }) {
   return (
-    <figure id={id} className={`scroll-mt-24 ${className}`}>
+    <figure id={id} className={`reveal scroll-mt-24 ${className}`}>
       <div className="rounded-sm border border-line bg-elevated px-5 pb-4 pt-5 md:px-7 md:pt-6">
         {title && <div className="mb-3 text-[15px] font-semibold text-ink-900">{title}</div>}
         {children}
@@ -225,7 +225,7 @@ export function Stat({
 /** Stats separated by soft vertical rules; pass grid columns via className. */
 export function StatGroup({ children, className = "grid-cols-2 sm:grid-cols-4" }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`grid gap-y-4 [&>*]:border-line-soft [&>*]:px-4 [&>*]:py-1 sm:[&>*:not(:first-child)]:border-l ${className}`}>
+    <div className={`stagger grid gap-y-4 [&>*]:border-line-soft [&>*]:px-4 [&>*]:py-1 sm:[&>*:not(:first-child)]:border-l ${className}`}>
       {children}
     </div>
   );
@@ -303,7 +303,7 @@ export function LoadingBlock({ lines = 3 }: { lines?: number }) {
 export function Table({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <div className={`scroll-thin overflow-x-auto ${className}`}>
-      <table className="w-full min-w-[520px] border-collapse border-y-2 border-ink-800 text-[13px] [&_tbody_tr:last-child_td]:border-b-0">
+      <table className="rows-hover w-full min-w-[520px] border-collapse border-y-2 border-ink-800 text-[13px] [&_tbody_tr:last-child_td]:border-b-0">
         {children}
       </table>
     </div>
@@ -332,7 +332,7 @@ export type ButtonVariant = "primary" | "secondary" | "dark" | "ghost" | "danger
 
 /** Class string for a button; also used to style links that act as buttons. */
 export function buttonClass(variant: ButtonVariant = "primary", size: "sm" | "md" = "md"): string {
-  const base = "inline-flex items-center justify-center gap-1.5 rounded-sm font-sans transition-colors " +
+  const base = "press inline-flex items-center justify-center gap-1.5 rounded-sm font-sans " +
     "disabled:cursor-not-allowed disabled:opacity-50 " +
     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-800";
   const sizes = { sm: "min-h-8 px-2.5 py-1 text-xs font-medium", md: "min-h-[44px] px-4 py-2 text-[14px] font-medium" };

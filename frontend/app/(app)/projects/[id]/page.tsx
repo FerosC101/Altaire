@@ -8,6 +8,7 @@ import {
   Button, Card, EmptyState, Label, LoadingBlock, Pill, SectionHeader, Stat, StatGroup, Table, Td, Th, buttonClass, statusTone,
 } from "@/components/ui";
 import { sectionKicker } from "@/components/projectSections";
+import { CountUp } from "@/components/motion";
 import { count, percent, relativeTime, taskLabel, titleCase } from "@/lib/format";
 import { Timeline } from "@/components/Timeline";
 
@@ -123,7 +124,7 @@ export default function ProjectOverviewPage() {
               <div className="mt-1 font-mono text-[13px] text-ink-500">{project.recommendation.library}</div>
               <div className="mt-4 flex items-baseline gap-2">
                 <span className="font-mono text-[32px] font-bold leading-none text-accent">
-                  {percent(project.recommendation.confidence, 0)}
+                  <CountUp value={project.recommendation.confidence} format={(v) => percent(v, 0)} />
                 </span>
                 <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-500">confidence</span>
               </div>

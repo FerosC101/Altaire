@@ -15,10 +15,16 @@ import { formatMetricValue, metric, percent } from "@/lib/format";
  *    (--chart-3) marks penalty or adversarial components;
  *  - square bars, horizontal hairline gridlines only, a 1.5px ink baseline,
  *    Space Mono axis ticks and direct labels;
- *  - a hover tooltip on every plot;
+ *  - a hover tooltip on every plot; marks grow in over 700ms, unless the
+ *    user prefers reduced motion (Recharts animates in JS, so CSS can't stop it);
  *  - every chart is a numbered figure accompanied by the same numbers in a
  *    table elsewhere on the page.
  */
+
+/** Recharts animates in JavaScript, so honour prefers-reduced-motion here. */
+function animate(): boolean {
+  return typeof window === "undefined" || !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+}
 
 const AXIS = { fontSize: 11, fill: "var(--chart-axis)", fontFamily: "var(--font-mono)" };
 const GRID = "var(--chart-grid)";
@@ -100,7 +106,7 @@ export function ModelComparisonChart({
             return <TooltipBox title={d.name} rows={rows} />;
           }}
         />
-        <Bar dataKey="score" radius={0} maxBarSize={18} isAnimationActive={false}>
+        <Bar dataKey="score" radius={0} maxBarSize={18} isAnimationActive={animate()} animationDuration={700} animationEasing="ease-out">
           {data.map((entry) => (
             <Cell key={entry.name} fill={entry.selected ? "var(--chart-selected)" : "var(--chart-1)"} />
           ))}
@@ -150,7 +156,7 @@ export function ClassDistributionChart({
             return <TooltipBox title={d.label} rows={[["Rows", d.count.toLocaleString()], ["Share", percent(d.ratio)]]} />;
           }}
         />
-        <Bar dataKey="count" fill="var(--chart-1)" radius={0} maxBarSize={16} isAnimationActive={false}>
+        <Bar dataKey="count" fill="var(--chart-1)" radius={0} maxBarSize={16} isAnimationActive={animate()} animationDuration={700} animationEasing="ease-out">
           <LabelList dataKey="ratio" position="right" offset={10}
                      formatter={(v: number) => percent(v)}
                      style={LABEL_STYLE} />
@@ -183,7 +189,7 @@ export function HistogramChart({
                                rows={[[label, d.count.toLocaleString()]]} />;
           }}
         />
-        <Bar dataKey="count" fill="var(--chart-1)" radius={0} isAnimationActive={false} />
+        <Bar dataKey="count" fill="var(--chart-1)" radius={0} isAnimationActive={animate()} animationDuration={700} animationEasing="ease-out" />
       </BarChart>
     </ChartFrame>
   );
@@ -214,7 +220,7 @@ export function RocCurveChart({ points, auc }: { points: { fpr: number; tpr: num
           }}
         />
         <Line type="monotone" dataKey="tpr" stroke="var(--chart-selected)" strokeWidth={2} dot={false}
-              isAnimationActive={false} />
+              isAnimationActive={animate()} animationDuration={700} animationEasing="ease-out" />
       </LineChart>
     </ChartFrame>
   );
@@ -252,7 +258,7 @@ export function PredictionScatter({ points }: { points: { actual: number; predic
                                       ["Error", metric(d.predicted - d.actual, 2)]]} />;
           }}
         />
-        <Scatter data={points} fill="var(--chart-1)" fillOpacity={0.55} isAnimationActive={false} />
+        <Scatter data={points} fill="var(--chart-1)" fillOpacity={0.55} isAnimationActive={animate()} animationDuration={700} animationEasing="ease-out" />
       </ScatterChart>
     </ChartFrame>
   );
@@ -295,7 +301,7 @@ export function ConfidenceBreakdownChart({
                                       ["Contribution", percent(d.contribution)]]} />;
           }}
         />
-        <Bar dataKey="value" radius={0} maxBarSize={16} isAnimationActive={false}>
+        <Bar dataKey="value" radius={0} maxBarSize={16} isAnimationActive={animate()} animationDuration={700} animationEasing="ease-out">
           {data.map((entry) => <Cell key={entry.key} fill={fillFor(entry)} />)}
           {/* Show the component score; its weight is in the tooltip. */}
           <LabelList dataKey="value" position="right" offset={10}
@@ -331,7 +337,7 @@ export function FeatureAssociationChart({
                                rows={[[d.statistic.replace(/_/g, " "), metric(d.value, 3)]]} />;
           }}
         />
-        <Bar dataKey="strength" fill="var(--chart-1)" radius={0} maxBarSize={14} isAnimationActive={false}>
+        <Bar dataKey="strength" fill="var(--chart-1)" radius={0} maxBarSize={14} isAnimationActive={animate()} animationDuration={700} animationEasing="ease-out">
           <LabelList dataKey="value" position="right" offset={8}
                      formatter={(v: number) => metric(v, 2)}
                      style={LABEL_STYLE} />

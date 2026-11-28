@@ -27,7 +27,7 @@ export function Wordmark({ height = 20 }: { height?: number }) {
 
 /** Decorative star: sits at the far right of the header, never next to the wordmark. */
 export function BrandStar({ size = 28 }: { size?: number }) {
-  return <Image src="/brand/altair-star.png" alt="" aria-hidden width={size} height={size} />;
+  return <Image src="/brand/altair-star.png" alt="" aria-hidden width={size} height={size} className="star" />;
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -62,7 +62,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   href={href}
                   aria-current={active ? "page" : undefined}
                   className={`shrink-0 border-b-2 px-3.5 py-3 text-[15px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink-800 ${
-                    active ? "border-accent font-semibold text-ink-900" : "border-transparent text-ink-500 hover:text-ink-900"
+                    active ? "underline-draw border-transparent font-semibold text-ink-900" : "border-transparent text-ink-500 hover:text-ink-900"
                   }`}
                 >
                   {label}
@@ -71,7 +71,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             })}
           </nav>
 
-          <div className="ml-auto flex items-center gap-4">
+          <div className="star-hover ml-auto flex items-center gap-4">
             <div className="flex items-center gap-2" title={modeFull}>
               <StatusDot tone={llm ? "positive" : "neutral"} label={modeFull} />
               <span className="hidden font-mono text-[11px] uppercase tracking-[0.1em] text-ink-600 md:inline">
@@ -87,7 +87,11 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-[1280px] px-5 pb-16 pt-10 md:px-10">{children}</main>
+      {/* Re-keyed only when the top-level section changes, so project tabs and
+          their data are not remounted. */}
+      <main key={pathname.split("/")[1] ?? ""} className="page-enter mx-auto w-full max-w-[1280px] px-5 pb-16 pt-10 md:px-10">
+        {children}
+      </main>
     </div>
   );
 }
