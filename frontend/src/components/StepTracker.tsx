@@ -11,7 +11,9 @@ export const STEP_NAMES = [
 
 export type StepState = "done" | "current" | "failed" | "todo";
 
-export function StepTracker({ steps, label }: { steps: StepState[]; label: string }) {
+export function StepTracker({
+  steps, label, showNames = false,
+}: { steps: StepState[]; label: string; showNames?: boolean }) {
   const last = steps.length - 1;
   const reached = steps.reduce((n, s, i) => (s !== "todo" ? i : n), -1);
   const failed = steps.includes("failed");
@@ -48,6 +50,13 @@ export function StepTracker({ steps, label }: { steps: StepState[]; label: strin
                 )}
               </span>
               <span className="font-mono text-[11px] text-ink-600">{String(i + 1).padStart(2, "0")}</span>
+              {showNames && (
+                <span className={`px-0.5 text-center text-[12px] leading-tight ${
+                  state === "current" ? "font-semibold text-ink-900"
+                    : state === "failed" ? "font-semibold text-accent-ink" : "text-ink-600"}`}>
+                  {STEP_NAMES[i]}
+                </span>
+              )}
             </span>
           );
         })}

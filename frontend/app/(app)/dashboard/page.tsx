@@ -3,31 +3,15 @@
 import Link from "next/link";
 import { useState } from "react";
 import { api } from "@/lib/api";
-import { isProjectActive, useApi } from "@/lib/hooks";
-import type { AgentActivityEntry, Project } from "@/lib/types";
+import { useApi } from "@/lib/hooks";
+import type { Project } from "@/lib/types";
 import { BrandStar } from "@/components/Shell";
-import { STEP_NAMES, StepLegend, StepTracker, type StepState } from "@/components/StepTracker";
-import { ErrorState, LoadingBlock, Pill, type Tone } from "@/components/ui";
-import { percent, taskLabel } from "@/lib/format";
+import { StepLegend, StepTracker } from "@/components/StepTracker";
+import { KIND_TAG, describe, kindOf, needsActivity, stepsFor, type Kind } from "@/components/projectState";
+import { ErrorState, LoadingBlock, Pill } from "@/components/ui";
+import { percent } from "@/lib/format";
 
-type Kind = "ready" | "running" | "needs" | "failed";
 type Filter = "all" | "running" | "ready" | "needs";
-
-const KIND_TAG: Record<Kind, { label: string; tone: Tone }> = {
-  ready: { label: "Ready", tone: "positive" },
-  running: { label: "Running", tone: "accent" },
-  needs: { label: "Needs you", tone: "caution" },
-  failed: { label: "Failed", tone: "critical" },
-};
-
-/** Which lane a project belongs in, from the fields the list already returns. */
-function kindOf(p: Project): Kind {
-  if (p.status === "complete") return "ready";
-  if (p.status === "failed") return "failed";
-  if (!p.dataset || p.status === "created") return "needs";
-  if (p.status === "profiled" && p.agent_run_count === 0) return "needs";
-  return isProjectActive(p.status) ? "running" : "needs";
-}
 
 const inFilter = (k: Kind, f: Filter) =>
   f === "all" || k === f || (f === "needs" && k === "failed");
@@ -102,58 +86,16 @@ export default function DashboardPage() {
 /* ------------------------------------------------------------- one card */
 
 function ProjectCard({ project, kind }: { project: Project; kind: Kind }) {
-  // Per-agent progress only matters while a project is in flight (or stopped
-  // part-way); finished and not-started projects are drawn from their status.
-  const needsActivity = kind === "running" || kind === "failed";
+  const fetchActivity = needsActivity(kind);
   const activity = useApi(
-    () => (needsActivity ? api.getActivity(project.id) : Promise.resolve(null as never)),
-    [project.id, needsActivity],
-    { immediate: needsActivity, pollMs: kind === "running" ? 4000 : 0, active: kind === "running" },
+    () => (fetchActivity ? api.getActivity(project.id) : Promise.resolve(null as never)),
+    [project.id, fetchActivity],
+    { immediate: fetchActivity, pollMs: kind === "running" ? 4000 : 0, active: kind === "running" },
   );
 
   const steps = stepsFor(kind, project, activity.data?.agents);
-  const reachedIndex = steps.findIndex((s) => s === "current" || s === "failed");
-  const doneCount = steps.filter((s) => s === "done").length;
+  const { headline, sub, cta, trackerLabel } = describe(kind, project, steps);
   const tag = KIND_TAG[kind];
-  const base = `/projects/${project.id}`;
-
-  let headline: string;
-  let sub: string;
-  let cta: { label: string; href: string };
-  switch (kind) {
-    case "ready":
-      headline = project.recommendation ? `Recommends ${project.recommendation.algorithm_name}` : "Analysis complete";
-      sub = [taskLabel(project.detected_task), project.current_iteration > 1 ? `${project.current_iteration} iterations` : null]
-        .filter(Boolean).join(" · ");
-      cta = { label: "Read the recommendation →", href: `${base}/recommendation` };
-      break;
-    case "running": {
-      const i = reachedIndex >= 0 ? reachedIndex : Math.min(doneCount, 6);
-      headline = `Step ${i + 1} of 7 · ${STEP_NAMES[i]}`;
-      sub = project.status_detail || "The agents are working.";
-      cta = { label: "Watch it live →", href: `${base}/agents` };
-      break;
-    }
-    case "failed":
-      headline = reachedIndex >= 0 ? `Stopped at step ${reachedIndex + 1} · ${STEP_NAMES[reachedIndex]}` : "The analysis stopped";
-      sub = project.status_detail || "No reason was recorded.";
-      cta = { label: "See what went wrong →", href: `${base}/agents` };
-      break;
-    default:
-      if (!project.dataset) {
-        headline = "Waiting for a dataset";
-        sub = "Upload a CSV and the agents start on their own.";
-        cta = { label: "Upload a CSV →", href: `${base}/dataset` };
-      } else {
-        headline = "Ready to analyse";
-        sub = "The dataset is profiled. Start the agents when you’re ready.";
-        cta = { label: "Open the project →", href: base };
-      }
-  }
-
-  const trackerLabel = kind === "ready"
-    ? "All seven steps done"
-    : `${doneCount} of 7 steps done${reachedIndex >= 0 ? `, step ${reachedIndex + 1} ${kind === "failed" ? "failed" : "in progress"}` : ""}`;
 
   return (
     <Link href={cta.href}
@@ -192,24 +134,8 @@ function ProjectCard({ project, kind }: { project: Project; kind: Kind }) {
         )}
       </div>
       <div className="mt-3.5 text-[14px] font-semibold text-ink-900 underline underline-offset-[3px] group-hover:text-accent-ink">
-        {cta.label}
+        {cta.label} →
       </div>
     </Link>
   );
-}
-
-/** Map a project (and, when loaded, its agents) onto the seven tracker marks. */
-function stepsFor(kind: Kind, project: Project, agents?: AgentActivityEntry[]): StepState[] {
-  if (kind === "ready") return Array(7).fill("done");
-  if (!agents) {
-    if (kind === "running" && project.status === "profiling") return ["current", ...Array(6).fill("todo")];
-    if (kind === "needs" && project.dataset?.profiling_status === "profiled") return ["done", ...Array(6).fill("todo")];
-    return Array(7).fill("todo");
-  }
-  const ordered = [...agents].sort((a, b) => a.order - b.order).slice(0, 7);
-  return ordered.map((a): StepState =>
-    a.status === "complete" || a.status === "skipped" ? "done"
-      : a.status === "running" ? "current"
-      : a.status === "failed" ? "failed"
-      : "todo");
 }
