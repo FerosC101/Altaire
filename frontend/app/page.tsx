@@ -7,6 +7,7 @@ import { api, AltairApiError } from "@/lib/api";
 import { useApi } from "@/lib/hooks";
 import { BrandStar, Wordmark } from "@/components/Shell";
 import { StatusDot, buttonClass } from "@/components/ui";
+import { Reveal } from "@/components/motion";
 
 /* The seven agents, placed as a constellation. x / y are % of the sky box. */
 const AGENTS = [
@@ -83,14 +84,14 @@ export default function LandingPage() {
     <div className="min-h-screen bg-surface">
       {/* ================================================ act 1: the sky */}
       <section className="relative overflow-hidden bg-ink-800 text-[#F7F6F4]">
-        <div aria-hidden className="absolute inset-0">
+        <div aria-hidden className="sky-fade absolute inset-0">
           {DUST.map((d, i) => (
             <span key={i} className="sky-blink absolute h-0.5 w-0.5 rounded-full bg-[#F7F6F4]"
                   style={{ left: `${d.left}%`, top: `${d.top}%`, animationDelay: `${d.delay}s` }} />
           ))}
         </div>
 
-        <header className="relative mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4 border-b border-[#F7F6F4]/20 px-5 py-4 md:px-10">
+        <header className="drop-in relative mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4 border-b border-[#F7F6F4]/20 px-5 py-4 md:px-10">
           <Link href="/" aria-label="ALTAIR home"
                 className="font-serif text-[24px] tracking-[0.18em] text-[#F7F6F4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight">
             ALTAIR<span className="text-highlight">.</span>
@@ -133,7 +134,7 @@ export default function LandingPage() {
             <div className="relative w-full" style={{ aspectRatio: "6 / 4.4" }}>
               <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none"
                    className="absolute inset-0 h-full w-full overflow-visible">
-                <polyline className="sky-draw" points={CONSTELLATION} fill="none"
+                <polyline className="sky-draw delay-1" points={CONSTELLATION} fill="none"
                           stroke="#A9ADB8" strokeWidth={1} vectorEffect="non-scaling-stroke" />
               </svg>
               {AGENTS.map((a, i) => {
@@ -142,8 +143,8 @@ export default function LandingPage() {
                 return (
                   <button key={a.name} onClick={() => pick(i)} aria-pressed={on}
                           aria-label={`Agent ${i + 1}: ${a.name}`}
-                          className="absolute h-11 w-11 -translate-x-1/2 -translate-y-1/2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight"
-                          style={{ left: `${a.x}%`, top: `${a.y}%` }}>
+                          className="sky-pop absolute h-11 w-11 -translate-x-1/2 -translate-y-1/2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight"
+                          style={{ left: `${a.x}%`, top: `${a.y}%`, animationDelay: `${0.3 + i * 0.12}s` }}>
                     {on && <span className="sky-ring absolute left-1/2 top-1/2 h-[22px] w-[22px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-highlight" />}
                     <span className="absolute left-1/2 top-1/2 transition-colors duration-300"
                           style={{ width: size, height: size, transform: "translate(-50%,-50%) rotate(45deg)",
@@ -155,7 +156,7 @@ export default function LandingPage() {
                 );
               })}
             </div>
-            <div className="mt-5 min-h-[80px] border-t border-[#F7F6F4]/25 pt-3.5">
+            <div className="page-enter mt-5 min-h-[80px] border-t border-[#F7F6F4]/25 pt-3.5" style={{ animationDelay: "1.1s" }}>
               <div className="font-mono text-[12px] uppercase tracking-[0.1em] text-[#C9CCD4]">Agent {pad(active + 1)} of 07</div>
               <div key={active} className="page-enter">
                 <div className="mt-1 font-serif text-[24px] font-semibold">{agent.name}</div>
@@ -167,7 +168,7 @@ export default function LandingPage() {
       </section>
 
       {/* ============================================ act 2: the pipeline */}
-      <section id="how" className="mx-auto max-w-[1280px] scroll-mt-6 px-5 pt-24 md:px-10">
+      <Reveal as="section" id="how" className="mx-auto max-w-[1280px] scroll-mt-6 px-5 pt-24 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
           <div className="max-w-[640px]">
             <div className="kicker">How it works</div>
@@ -189,7 +190,7 @@ export default function LandingPage() {
                   <div className="absolute left-0 top-0 h-0.5 bg-accent transition-[width] duration-700 ease-[cubic-bezier(.6,0,.3,1)]"
                        style={{ width: `${(active / (PIPELINE.length - 1)) * 100}%` }} />
                 </div>
-                <div role="group" aria-label="Pipeline steps" className="-mt-[10px] grid grid-cols-7 gap-1.5">
+                <div role="group" aria-label="Pipeline steps" className="stagger-in -mt-[10px] grid grid-cols-7 gap-1.5">
                   {PIPELINE.map((s, i) => {
                     const on = i === active;
                     const done = i < active;
@@ -234,11 +235,11 @@ export default function LandingPage() {
             finds the recommendation unsupported, the run goes back to the agents and tries again.
           </figcaption>
         </figure>
-      </section>
+      </Reveal>
 
       {/* ================================================== act 3: the ask */}
-      <section className="mx-auto max-w-[1280px] px-5 pt-24 md:px-10">
-        <div className="reveal flex flex-wrap items-center justify-between gap-6 rounded-sm border border-line border-t-4 border-t-highlight bg-elevated px-6 py-8 md:px-10">
+      <Reveal as="section" className="mx-auto max-w-[1280px] px-5 pt-24 md:px-10">
+        <div className="flex flex-wrap items-center justify-between gap-6 rounded-sm border border-line border-t-4 border-t-highlight bg-elevated px-6 py-8 md:px-10">
           <div className="flex items-center gap-5">
             <BrandStar size={48} />
             <p className="font-serif text-[24px] font-semibold text-ink-900 md:text-[28px]">
@@ -247,7 +248,7 @@ export default function LandingPage() {
           </div>
           <Link href="/projects/new" className={`${buttonClass("primary")} min-h-12 px-6 text-[16px]`}>Start a project</Link>
         </div>
-      </section>
+      </Reveal>
 
       <footer className="mx-auto mt-20 flex max-w-[1280px] flex-wrap items-center justify-between gap-4 border-t border-ink-800 px-5 pb-12 pt-7 md:px-10">
         <div>

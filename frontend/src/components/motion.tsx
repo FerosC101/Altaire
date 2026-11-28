@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 function prefersReducedMotion(): boolean {
   return typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -41,5 +41,36 @@ export function CountUp({
       <span aria-hidden>{format(shown)}</span>
       <span className="sr-only">{format(value)}</span>
     </span>
+  );
+}
+
+/**
+ * Fades and lifts its content in when it scrolls into view. Content already on
+ * screen at load is left alone, and with no JavaScript (or reduced motion) the
+ * content is simply visible: it is only hidden once we know we can reveal it.
+ */
+export function Reveal({
+  children, className = "", as: Tag = "div", id,
+}: { children: ReactNode; className?: string; as?: "div" | "section"; id?: string }) {
+  const ref = useRef<HTMLElement>(null);
+  const [phase, setPhase] = useState<"idle" | "pending" | "in">("idle");
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || prefersReducedMotion() || !("IntersectionObserver" in window)) return;
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return; // already visible
+    setPhase("pending");
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { setPhase("in"); io.disconnect(); }
+    }, { threshold: 0.15 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const state = phase === "pending" ? "is-pending" : phase === "in" ? "is-in" : "";
+  return (
+    <Tag ref={ref as never} id={id} className={`reveal-io ${state} ${className}`}>
+      {children}
+    </Tag>
   );
 }

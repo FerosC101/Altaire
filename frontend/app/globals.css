@@ -59,6 +59,11 @@
 
 html, body { height: 100%; }
 
+/* Smooth scrolling for in-page links ("See how it works", "How it is built",
+   footnotes, report contents). Next.js turns it off during route changes via
+   data-scroll-behavior on <html>; reduced motion turns it off entirely. */
+html { scroll-behavior: smooth; }
+
 body {
   background: var(--surface);
   color: var(--ink-800);
@@ -161,10 +166,34 @@ details[open] > summary + * { animation: unfold .28s ease-out; }
 .sky-draw { stroke-dasharray: 2400; animation: sky-draw 3.2s ease-out .4s both; }
 .sky-ring { animation: sky-ring 2.4s ease-out infinite; }
 
+/* Opening sequence on the landing page. */
+@keyframes drop-in { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+@keyframes sky-pop { from { opacity: 0; transform: translate(-50%,-50%) scale(.3); } to { opacity: 1; transform: translate(-50%,-50%) scale(1); } }
+.drop-in { animation: drop-in .6s cubic-bezier(.2,.7,.2,1) both; }
+.sky-fade { animation: fade 1.6s ease-out both; }
+.sky-pop { animation: sky-pop .5s cubic-bezier(.2,.8,.2,1.2) both; }
+.delay-1 { animation-delay: .9s; }
+
+/* Scroll-in reveal (IntersectionObserver, see <Reveal>): works in every browser. */
+.reveal-io { transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+.reveal-io.is-pending { opacity: 0; transform: translateY(28px); }
+.reveal-io.is-pending .stagger-in > * { opacity: 0; }
+.reveal-io.is-in .stagger-in > * { animation: rise .5s cubic-bezier(.2,.7,.2,1) both; }
+.reveal-io.is-in .stagger-in > *:nth-child(1) { animation-delay: .15s; }
+.reveal-io.is-in .stagger-in > *:nth-child(2) { animation-delay: .22s; }
+.reveal-io.is-in .stagger-in > *:nth-child(3) { animation-delay: .29s; }
+.reveal-io.is-in .stagger-in > *:nth-child(4) { animation-delay: .36s; }
+.reveal-io.is-in .stagger-in > *:nth-child(5) { animation-delay: .43s; }
+.reveal-io.is-in .stagger-in > *:nth-child(6) { animation-delay: .50s; }
+.reveal-io.is-in .stagger-in > *:nth-child(7) { animation-delay: .57s; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .001ms !important; animation-delay: 0s !important;
     animation-iteration-count: 1 !important; transition-duration: .001ms !important;
   }
   .reveal { animation: none !important; }
+  html { scroll-behavior: auto; }
+  .reveal-io.is-pending { opacity: 1; transform: none; }
+  .reveal-io.is-pending .stagger-in > * { opacity: 1; }
 }
