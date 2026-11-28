@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import logging
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -11,7 +13,7 @@ from fastapi.responses import JSONResponse
 from .agents.orchestrator import seed_agents
 from .api import analysis, datasets, demo, experiments, projects, recommendations, system
 from .config import settings
-from .db import SessionLocal, init_db
+from .db import ACTIVE_DATABASE_URL, SessionLocal, init_db
 from .errors import AltairError
 
 logging.basicConfig(
@@ -20,7 +22,25 @@ logging.basicConfig(
 )
 log = logging.getLogger("altair")
 
+
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    """Startup: apply migrations and seed the agent registry."""
+    init_db()
+    db = SessionLocal()
+    try:
+        seed_agents(db)
+    finally:
+        db.close()
+    # The database actually in use, which differs from the configured one
+    # after a fallback to SQLite. Credentials are stripped.
+    log.info("ALTAIR ready. LLM provider: %s. Database: %s.",
+             settings.llm_provider or "none", ACTIVE_DATABASE_URL.split("@")[-1])
+    yield
+
+
 app = FastAPI(
+    lifespan=lifespan,
     title="ALTAIR API",
     version="1.0.0",
     description=(
@@ -73,16 +93,6 @@ async def unhandled_error_handler(request: Request, exc: Exception) -> JSONRespo
     })
 
 
-@app.on_event("startup")
-def on_startup() -> None:
-    init_db()
-    db = SessionLocal()
-    try:
-        seed_agents(db)
-    finally:
-        db.close()
-    log.info("ALTAIR ready. LLM provider: %s. Database: %s.",
-             settings.llm_provider or "none", settings.database_url.split("@")[-1])
 
 
 for router in (projects.router, datasets.router, analysis.router, experiments.router,

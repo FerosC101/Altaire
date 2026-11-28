@@ -63,14 +63,13 @@ Follow-ups (not fixed here, worth tracking):
 - ALTAIR flags placeholder codes but does not recode them; the user decides whether `"unknown"` is a category or a gap
 - A `duration`-style leak still produces a PASS verdict with a high score; only a human can confirm when a value is known
 
-## 5. Clear the Starlette `TestClient` deprecation warning
+## 5. Clear the Starlette `TestClient` deprecation warning ✅
 
-**Why:** harmless today, but it will break on the next FastAPI/Starlette
-upgrade. It is cheap to fix while the test suite is being worked on anyway.
-
-- [ ] Find what triggers the warning (the httpx usage under `starlette.testclient`) and update the test setup or pin compatible `httpx`/`starlette` versions
-- [ ] Optionally add `-W error::DeprecationWarning` (scoped to our code) to pytest config so new warnings surface
-- [ ] **Done when:** `make test` runs with no deprecation warnings
+- [x] Cause: Starlette 1.10's test client prefers `httpx2` and warns when it falls back to `httpx`. Added `httpx2` to [backend/requirements-dev.txt](backend/requirements-dev.txt) (test-only; the app's own LLM client keeps using `httpx`)
+- [x] The blanket `ignore::DeprecationWarning` in [backend/pytest.ini](backend/pytest.ini) was hiding a second one in our code: FastAPI's deprecated `@app.on_event("startup")`. Moved startup to a `lifespan` handler in [backend/app/main.py](backend/app/main.py)
+- [x] Replaced the blanket ignore: deprecation, pending-deprecation, future and Starlette deprecation warnings now fail the suite. Verified by uninstalling `httpx2`, which makes the suite stop with the warning as an error
+- [x] Also fixed: the startup log printed the configured Postgres URL even after falling back to SQLite; it now prints the database actually in use
+- [x] **Done when:** `make test` runs with no deprecation warnings (81 passed, 0 warnings)
 
 ## 6. Minimal authentication / authorisation
 
