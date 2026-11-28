@@ -97,3 +97,6 @@ between users, and no browser-level test of the sign-in redirect (checked by cur
   `make create-user`). Decide first: open sign-up or invite-only, whether email verification is needed,
   and add sign-in rate limiting / lockout at the same time, since open sign-up makes it more urgent.
   Backend pieces already exist: `auth.hash_password`, `auth.validate_new_password`, `create_session`.
+- [ ] **Account page** where any user can change their name, email and password (today only the admin
+  CLI can: `python -m app.cli set-password`). Changing email or password should ask for the current
+  password and end the user's other sessions. Link it from the star menu next to Settings.
