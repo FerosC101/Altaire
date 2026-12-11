@@ -1,0 +1,109 @@
+erDiagram
+    users ||--o{ sessions : "signs in with"
+    users ||--o{ projects : owns
+    projects ||--o{ datasets : contains
+    datasets ||--o| dataset_profiles : "profiled as"
+    projects ||--o{ agent_runs : records
+    agents ||--o{ agent_runs : "executed as"
+    projects ||--o{ recommendations : issues
+    projects ||--o{ experiments : runs
+    datasets ||--o{ experiments : "trained on"
+    experiments ||--o{ experiment_models : compares
+    experiment_models ||--o{ experiment_metrics : measures
+    projects ||--o{ reflection_runs : audits
+    experiments ||--o{ reflection_runs : "evidence for"
+    projects ||--o{ reports : produces
+    users {
+        string id PK
+        string email UK
+        string password_hash
+        bool is_admin
+    }
+    sessions {
+        string id PK
+        string token_hash UK
+        string user_id FK
+        datetime expires_at
+    }
+    projects {
+        string id PK
+        string owner_id FK
+        string status
+        string detected_task
+        int current_iteration
+    }
+    datasets {
+        string id PK
+        string project_id FK
+        string content_hash
+        string target_column
+        string profiling_status
+    }
+    dataset_profiles {
+        string id PK
+        string dataset_id FK
+        json profile
+        json warnings
+    }
+    agents {
+        string id PK
+        string key UK
+        json tools
+    }
+    agent_runs {
+        string id PK
+        string project_id FK
+        string agent_id FK
+        int iteration
+        string reasoning_source
+        json output
+        json tool_calls
+    }
+    recommendations {
+        string id PK
+        string project_id FK
+        int iteration
+        string stage
+        float confidence
+        json score_breakdown
+        string adversarial_verdict
+        bool superseded
+    }
+    experiments {
+        string id PK
+        string project_id FK
+        string dataset_id FK
+        string primary_metric
+        int random_seed
+        int cv_folds
+    }
+    experiment_models {
+        string id PK
+        string experiment_id FK
+        string algorithm_key
+        float cv_mean
+        float cv_std
+        float holdout_score
+        int rank
+    }
+    experiment_metrics {
+        string id PK
+        string experiment_model_id FK
+        string name
+        string split
+        float value
+    }
+    reflection_runs {
+        string id PK
+        string project_id FK
+        string experiment_id FK
+        string verdict
+        string failure_mode
+    }
+    reports {
+        string id PK
+        string project_id FK
+        int version
+        text markdown
+        bool decision_changed
+    }

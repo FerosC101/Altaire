@@ -1,0 +1,36 @@
+flowchart TB
+    subgraph Client
+        B["Browser"]
+    end
+    subgraph Frontend["Next.js 15 frontend"]
+        UI["App Router pages<br/>dashboard, project workspace"]
+        AC["src/lib/api.ts<br/>fetch with session cookie"]
+    end
+    subgraph Backend["FastAPI backend"]
+        R["API routers<br/>app/api"]
+        AU["Authentication<br/>app/auth.py"]
+        S["Services<br/>datasets, pipeline, experiments, reports"]
+        O["AgentOrchestrator<br/>self-reflective loop"]
+        AG["Seven specialist agents<br/>app/agents"]
+        T["MCP-compatible tool registry<br/>14 tools, app/mcp"]
+        C["Deterministic engines<br/>dataset_io, profiling, algorithms, experiments"]
+        SC["Recommendation fusion<br/>core/scoring.py"]
+        L["LLMClient and adapters<br/>app/llm/provider.py"]
+    end
+    DB[("PostgreSQL 16<br/>SQLite fallback")]
+    FS[("Content-addressed<br/>CSV storage")]
+    LLM["Anthropic, OpenAI or<br/>OpenAI-compatible endpoint"]
+    ML[("MLflow, optional")]
+    B --> UI --> AC -->|"JSON over HTTP"| R
+    R --> AU
+    R --> S
+    S -->|"background thread"| O
+    O --> AG
+    AG -->|"registry.call"| T
+    T --> C
+    O --> SC
+    AG -.->|"optional interpretation"| L -.-> LLM
+    S --> DB
+    O --> DB
+    C --> FS
+    S -.-> ML

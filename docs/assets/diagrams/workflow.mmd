@@ -1,0 +1,18 @@
+flowchart TD
+    U["CSV upload"] --> V{"Validate upload"}
+    V -- "rejected" --> E["Error response<br/>extension, MIME, size or parse failure"]
+    V -- "accepted" --> P["Deterministic profiling<br/>core/profiling.py"]
+    P --> DA["Dataset Analyst"]
+    DA --> TC["Task Classifier"]
+    TC -- "unsupported task" --> X["Project marked failed<br/>with the reason"]
+    TC -- "binary, multiclass or regression" --> AS["Algorithm Selection<br/>rule-based suitability scores"]
+    AS --> RA["Research Agent<br/>catalogue analysis and library choice"]
+    RA --> IR["Initial recommendation<br/>3-component fusion"]
+    IR --> SK{"Skeptic verdict"}
+    SK -- "REJECT and iterations remain" --> AS
+    SK -- "PASS, or REJECT on the last iteration" --> EX["Experiment Agent<br/>pipelines, stratified k-fold CV, held-out split"]
+    EX -- "no model could be measured" --> UF["Project marked failed<br/>recommendation unvalidated"]
+    EX --> RF{"Self-Reflection<br/>was the recommendation supported?"}
+    RF -- "revise to an untried candidate and iterations remain" --> AS
+    RF -- "validated, converged or budget exhausted" --> FR["Final recommendation<br/>5-component fusion"]
+    FR --> RP["Report generated from persisted records"]

@@ -1,0 +1,15 @@
+flowchart TD
+    A["Proposed recommendation<br/>for this iteration"] --> D["Deterministic checks<br/>evidence basis, sample size, dimensionality,<br/>scale, imbalance, leakage, missingness,<br/>placeholders, encoding, duplicates,<br/>target and task certainty"]
+    A --> L["Optional LLM critique<br/>validated JSON, severity normalised,<br/>never blocking"]
+    D --> V{"Any blocking challenge?"}
+    L --> REC["Recorded with the findings"]
+    V -- "yes" --> REJ["REJECT"]
+    V -- "no" --> PASS["PASS"]
+    REJ -- "iterations remain" --> BACK["Revision directive recorded,<br/>return to Algorithm Selection"]
+    REJ -- "last iteration" --> EXP["Experiment Agent"]
+    PASS --> EXP
+    EXP --> RF{"Self-Reflection"}
+    RF -- "not supported" --> REV["Revise the ranking<br/>failure mode: candidate failed,<br/>beaten beyond CV noise,<br/>or a simpler model ties"]
+    RF -- "supported by the evidence" --> FIN["Final recommendation"]
+    REV -- "new candidate and iterations remain" --> BACK
+    REV -- "candidate already measured, or budget exhausted" --> FIN

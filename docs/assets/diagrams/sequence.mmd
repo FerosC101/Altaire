@@ -1,0 +1,27 @@
+sequenceDiagram
+    autonumber
+    participant API as API router
+    participant P as pipeline.py
+    participant O as AgentOrchestrator
+    participant A as Agent
+    participant T as Tool registry
+    participant S as scoring.py
+    participant DB as Database
+    API->>P: start_pipeline_async(project_id)
+    P-->>API: 202 Accepted
+    P->>O: run() in a background thread
+    loop each agent in order
+        O->>DB: insert agent_runs row (running)
+        O->>A: execute(AgentContext)
+        A->>T: call_tool(name, arguments)
+        T-->>A: result and ToolCall record
+        opt LLM provider configured
+            A->>A: augment() asks the LLM to interpret findings
+        end
+        A-->>O: AgentOutput
+        O->>DB: update agent_runs (complete or failed)
+    end
+    O->>S: build_recommendation(stage = initial or final)
+    S-->>O: confidence and score breakdown
+    O->>DB: recommendations and reflection_runs
+    P->>DB: reports (generated when the run completes)
